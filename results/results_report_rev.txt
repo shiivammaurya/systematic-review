@@ -1,0 +1,1124 @@
+
+######## PART A: Edge-IIoTset
+
+===== NN   (EWC form: explicit; strength chosen on validation data)
+EWC grid, validation macro-F1: {'ewc_lam10': 0.123, 'ewc_lam100': 0.104, 'ewc_lam1000': 0.071, 'ewc_lam10000': 0.063, 'ewc_lam100000': 0.061}
+EWC grid, test macro-F1      : {'ewc_lam10': 0.121, 'ewc_lam100': 0.102, 'ewc_lam1000': 0.071, 'ewc_lam10000': 0.063, 'ewc_lam100000': 0.06}
+chosen on validation: ewc_lam10 | the test-best strength would be ewc_lam10 (test 0.121 against 0.121)
+Fine-tune                                F1 0.164±0.045  F 0.570  BWT -0.570  samples 0.20M  buf 0 rec (0.00 MB) params 3855 ewc_extra 0 KB  fisher_samples 0
+EWC (best λ: ewc_lam10)                  F1 0.121±0.035  F 0.628  BWT -0.628  samples 0.20M  buf 0 rec (0.00 MB) params 3855 ewc_extra 31 KB  fisher_samples 10000
+Replay m=50                              F1 0.499±0.008  F 0.238  BWT -0.223  samples 0.21M  buf 750 rec (0.13 MB) params 3855 ewc_extra 0 KB  fisher_samples 0
+Replay m=200                             F1 0.622±0.014  F 0.164  BWT -0.150  samples 0.23M  buf 3000 rec (0.53 MB) params 3855 ewc_extra 0 KB  fisher_samples 0
+Replay m=1000                            F1 0.743±0.006  F 0.077  BWT -0.075  samples 0.34M  buf 13760 rec (2.42 MB) params 3855 ewc_extra 0 KB  fisher_samples 0
+Full retraining                          F1 0.773±0.009  F 0.036  BWT -0.033  samples 0.61M  buf 0 rec (0.00 MB) params 3855 ewc_extra 0 KB  fisher_samples 0
+Retraining, class-balanced               F1 0.758±0.009  F 0.052  BWT -0.051  samples 0.61M  buf 0 rec (0.00 MB) params 3855 ewc_extra 0 KB  fisher_samples 0
+-- paired tests, same seeds: mean diff [95% CI], t p, Wilcoxon p
+  replay_m200 − finetune: +0.459 [+0.424,+0.494]  t p=0.0000  W p=0.0020
+  replay_m200 − ewc_lam10: +0.501 [+0.472,+0.530]  t p=0.0000  W p=0.0020
+  replay_m200 − joint: -0.151 [-0.166,-0.135]  t p=0.0000  W p=0.0020
+  replay_m1000 − joint: -0.030 [-0.036,-0.023]  t p=0.0000  W p=0.0020
+  replay_m200 − replay_m50: +0.124 [+0.109,+0.138]  t p=0.0000  W p=0.0020
+  replay_m200 − joint_bal: -0.135 [-0.150,-0.121]  t p=0.0000  W p=0.0020
+-- per-class final P/R/F1 (mean over seeds)
+  Fine-tune                  | Normal 0.20/0.02/0.04 | DDoS_UDP 0.70/0.58/0.62 | DDoS_ICMP 0.00/0.00/0.00 | DDoS_TCP 0.20/0.06/0.08 | DDoS_HTTP 0.00/0.00/0.00 | Port_Scanning 0.00/0.00/0.00 | Vulnerability_scanner 0.50/0.07/0.11 | Fingerprinting 0.12/0.14/0.05 | MITM 0.70/0.38/0.47 | SQL_injection 0.42/0.04/0.07 | XSS 0.14/0.04/0.06 | Uploading 0.00/0.00/0.00 | Password 0.17/1.00/0.29 | Backdoor 0.33/0.84/0.47 | Ransomware 0.13/0.41/0.20
+  EWC                        | Normal 0.00/0.00/0.00 | DDoS_UDP 0.20/0.18/0.19 | DDoS_ICMP 0.00/0.00/0.00 | DDoS_TCP 0.60/0.22/0.29 | DDoS_HTTP 0.00/0.00/0.00 | Port_Scanning 0.00/0.00/0.00 | Vulnerability_scanner 0.10/0.03/0.05 | Fingerprinting 0.13/0.10/0.06 | MITM 0.20/0.06/0.09 | SQL_injection 0.23/0.05/0.07 | XSS 0.11/0.04/0.06 | Uploading 0.10/0.02/0.03 | Password 0.16/1.00/0.27 | Backdoor 0.36/0.80/0.48 | Ransomware 0.15/0.47/0.23
+  Replay m=200               | Normal 1.00/0.45/0.62 | DDoS_UDP 1.00/1.00/1.00 | DDoS_ICMP 1.00/0.99/1.00 | DDoS_TCP 1.00/0.99/0.99 | DDoS_HTTP 0.80/0.10/0.16 | Port_Scanning 0.98/0.97/0.97 | Vulnerability_scanner 0.98/0.74/0.84 | Fingerprinting 0.94/0.69/0.79 | MITM 0.98/1.00/0.99 | SQL_injection 0.55/0.08/0.13 | XSS 0.71/0.06/0.10 | Uploading 0.94/0.20/0.32 | Password 0.22/1.00/0.35 | Backdoor 0.54/0.82/0.65 | Ransomware 0.39/0.44/0.41
+  Full retraining            | Normal 0.97/0.98/0.98 | DDoS_UDP 1.00/1.00/1.00 | DDoS_ICMP 1.00/1.00/1.00 | DDoS_TCP 1.00/1.00/1.00 | DDoS_HTTP 0.57/0.86/0.68 | Port_Scanning 0.91/1.00/0.96 | Vulnerability_scanner 0.96/0.87/0.91 | Fingerprinting 0.97/0.68/0.80 | MITM 1.00/0.98/0.99 | SQL_injection 0.51/0.63/0.55 | XSS 0.51/0.53/0.51 | Uploading 0.85/0.40/0.53 | Password 0.52/0.36/0.41 | Backdoor 0.68/0.75/0.71 | Ransomware 0.65/0.53/0.58
+  Retraining, class-balanced | Normal 1.00/0.96/0.98 | DDoS_UDP 1.00/1.00/1.00 | DDoS_ICMP 1.00/0.99/1.00 | DDoS_TCP 1.00/1.00/1.00 | DDoS_HTTP 0.57/0.86/0.68 | Port_Scanning 0.95/1.00/0.98 | Vulnerability_scanner 0.95/0.87/0.91 | Fingerprinting 0.48/0.91/0.62 | MITM 1.00/1.00/1.00 | SQL_injection 0.50/0.58/0.52 | XSS 0.45/0.53/0.48 | Uploading 0.85/0.38/0.52 | Password 0.50/0.34/0.39 | Backdoor 0.70/0.71/0.70 | Ransomware 0.70/0.54/0.60
+
+===== LR   (EWC form: proximal; strength chosen on validation data)
+EWC grid, validation macro-F1: {'ewc_lam10_prox1': 0.344, 'ewc_lam100_prox1': 0.354, 'ewc_lam1000_prox1': 0.382, 'ewc_lam10000_prox1': 0.524, 'ewc_lam100000_prox1': 0.39}
+EWC grid, test macro-F1      : {'ewc_lam10_prox1': 0.344, 'ewc_lam100_prox1': 0.354, 'ewc_lam1000_prox1': 0.382, 'ewc_lam10000_prox1': 0.523, 'ewc_lam100000_prox1': 0.392}
+chosen on validation: ewc_lam10000_prox1 | the test-best strength would be ewc_lam10000_prox1 (test 0.523 against 0.523)
+Fine-tune                                F1 0.298±0.005  F 0.440  BWT -0.440  samples 0.20M  buf 0 rec (0.00 MB) params 675 ewc_extra 0 KB  fisher_samples 0
+EWC (best λ: ewc_lam10000_prox1)         F1 0.523±0.028  F 0.175  BWT -0.175  samples 0.20M  buf 0 rec (0.00 MB) params 675 ewc_extra 5 KB  fisher_samples 10000
+Replay m=50                              F1 0.475±0.005  F 0.224  BWT -0.224  samples 0.21M  buf 750 rec (0.13 MB) params 675 ewc_extra 0 KB  fisher_samples 0
+Replay m=200                             F1 0.494±0.010  F 0.246  BWT -0.244  samples 0.23M  buf 3000 rec (0.53 MB) params 675 ewc_extra 0 KB  fisher_samples 0
+Replay m=1000                            F1 0.599±0.015  F 0.146  BWT -0.146  samples 0.34M  buf 13760 rec (2.42 MB) params 675 ewc_extra 0 KB  fisher_samples 0
+Full retraining                          F1 0.627±0.007  F 0.093  BWT -0.093  samples 0.61M  buf 0 rec (0.00 MB) params 675 ewc_extra 0 KB  fisher_samples 0
+Retraining, class-balanced               F1 0.641±0.012  F 0.094  BWT -0.094  samples 0.61M  buf 0 rec (0.00 MB) params 675 ewc_extra 0 KB  fisher_samples 0
+-- paired tests, same seeds: mean diff [95% CI], t p, Wilcoxon p
+  replay_m200 − finetune: +0.197 [+0.191,+0.203]  t p=0.0000  W p=0.0020
+  replay_m200 − ewc_lam10000_prox1: -0.029 [-0.048,-0.010]  t p=0.0078  W p=0.0098
+  replay_m200 − joint: -0.132 [-0.139,-0.125]  t p=0.0000  W p=0.0020
+  replay_m1000 − joint: -0.027 [-0.036,-0.018]  t p=0.0001  W p=0.0020
+  replay_m200 − replay_m50: +0.020 [+0.014,+0.025]  t p=0.0000  W p=0.0020
+  replay_m200 − joint_bal: -0.147 [-0.158,-0.136]  t p=0.0000  W p=0.0020
+-- per-class final P/R/F1 (mean over seeds)
+  Fine-tune                  | Normal 1.00/0.21/0.35 | DDoS_UDP 0.99/1.00/1.00 | DDoS_ICMP 0.00/0.00/0.00 | DDoS_TCP 1.00/0.57/0.73 | DDoS_HTTP 0.00/0.00/0.00 | Port_Scanning 0.90/0.01/0.02 | Vulnerability_scanner 0.00/0.00/0.00 | Fingerprinting 0.11/0.69/0.18 | MITM 0.97/0.92/0.94 | SQL_injection 0.39/0.08/0.14 | XSS 0.10/0.05/0.06 | Uploading 0.00/0.00/0.00 | Password 0.19/1.00/0.32 | Backdoor 0.40/0.85/0.55 | Ransomware 0.13/0.30/0.18
+  EWC                        | Normal 0.93/0.68/0.78 | DDoS_UDP 0.99/1.00/1.00 | DDoS_ICMP 1.00/0.45/0.57 | DDoS_TCP 0.97/0.97/0.97 | DDoS_HTTP 0.45/0.20/0.26 | Port_Scanning 0.72/1.00/0.84 | Vulnerability_scanner 0.80/0.79/0.79 | Fingerprinting 0.20/0.69/0.31 | MITM 0.97/0.92/0.94 | SQL_injection 0.00/0.00/0.00 | XSS 1.00/0.03/0.06 | Uploading 0.68/0.18/0.28 | Password 0.22/0.92/0.35 | Backdoor 0.50/0.90/0.64 | Ransomware 0.65/0.04/0.07
+  Replay m=200               | Normal 1.00/0.24/0.38 | DDoS_UDP 1.00/1.00/1.00 | DDoS_ICMP 0.97/1.00/0.98 | DDoS_TCP 1.00/0.57/0.73 | DDoS_HTTP 0.00/0.00/0.00 | Port_Scanning 0.96/0.55/0.70 | Vulnerability_scanner 0.98/0.53/0.69 | Fingerprinting 0.83/0.50/0.62 | MITM 0.97/0.95/0.96 | SQL_injection 0.26/0.05/0.08 | XSS 0.98/0.03/0.06 | Uploading 0.61/0.05/0.09 | Password 0.19/1.00/0.32 | Backdoor 0.50/0.90/0.64 | Ransomware 0.11/0.23/0.15
+  Full retraining            | Normal 0.85/0.69/0.76 | DDoS_UDP 0.99/1.00/1.00 | DDoS_ICMP 0.97/1.00/0.98 | DDoS_TCP 0.97/0.95/0.96 | DDoS_HTTP 0.42/0.61/0.50 | Port_Scanning 0.87/1.00/0.93 | Vulnerability_scanner 0.93/0.84/0.88 | Fingerprinting 1.00/0.48/0.65 | MITM 1.00/0.92/0.95 | SQL_injection 0.34/0.57/0.42 | XSS 0.66/0.05/0.08 | Uploading 0.31/0.28/0.29 | Password 0.29/0.24/0.25 | Backdoor 0.49/0.86/0.62 | Ransomware 0.25/0.10/0.12
+  Retraining, class-balanced | Normal 1.00/0.59/0.74 | DDoS_UDP 1.00/1.00/1.00 | DDoS_ICMP 1.00/1.00/1.00 | DDoS_TCP 1.00/0.92/0.95 | DDoS_HTTP 0.42/0.61/0.49 | Port_Scanning 0.82/1.00/0.90 | Vulnerability_scanner 0.92/0.84/0.88 | Fingerprinting 0.44/0.84/0.58 | MITM 0.98/1.00/0.99 | SQL_injection 0.35/0.57/0.43 | XSS 0.64/0.09/0.14 | Uploading 0.31/0.28/0.29 | Password 0.31/0.24/0.26 | Backdoor 0.54/0.76/0.62 | Ransomware 0.44/0.33/0.35
+
+######## PART C: LwF, Edge-IIoTset
+
+===== NN  LwF (setting chosen on validation data)
+LwF grid, validation macro-F1: {'lwf_alpha1': 0.081, 'lwf_alpha10': 0.087, 'lwf_alpha100': 0.072, 'lwf_alpha1000': 0.058}
+LwF grid, test macro-F1      : {'lwf_alpha1': 0.078, 'lwf_alpha10': 0.083, 'lwf_alpha100': 0.07, 'lwf_alpha1000': 0.058}
+chosen on validation: lwf_alpha10 | the test-best strength would be lwf_alpha10 (test 0.083 against 0.083)
+LwF (lwf_alpha10)  F1 0.083±0.023  F 0.655  BWT -0.655  samples 0.20M  buf 0 rec  params 3855  teacher copy 15 KB
+-- the other strategies, same seeds (for reference)
+   Fine-tune                          F1 0.164±0.045  F 0.570  BWT -0.570
+   EWC (ewc_lam10)                    F1 0.121±0.035  F 0.628  BWT -0.628
+   Replay m=200                       F1 0.622±0.014  F 0.164  BWT -0.150
+   Full retraining                    F1 0.773±0.009  F 0.036  BWT -0.033
+-- paired tests, same seeds: mean diff [95% CI], t p, Wilcoxon p
+  LwF − finetune: -0.081 [-0.113,-0.048]  t p=0.0003  W p=0.0020
+  LwF − ewc_lam10: -0.038 [-0.064,-0.012]  t p=0.0089  W p=0.0098
+  LwF − replay_m200: -0.539 [-0.563,-0.516]  t p=0.0000  W p=0.0020
+  LwF − joint: -0.690 [-0.709,-0.672]  t p=0.0000  W p=0.0020
+-- per-class final P/R/F1 (mean over seeds)
+  LwF                        | Normal 0.00/0.00/0.00 | DDoS_UDP 0.00/0.00/0.00 | DDoS_ICMP 0.00/0.00/0.00 | DDoS_TCP 0.00/0.00/0.00 | DDoS_HTTP 0.00/0.00/0.00 | Port_Scanning 0.00/0.00/0.00 | Vulnerability_scanner 0.00/0.00/0.00 | Fingerprinting 0.34/0.18/0.15 | MITM 0.20/0.09/0.10 | SQL_injection 0.01/0.00/0.00 | XSS 0.39/0.04/0.06 | Uploading 0.20/0.02/0.03 | Password 0.16/1.00/0.28 | Backdoor 0.31/0.83/0.45 | Ransomware 0.11/0.42/0.17
+
+===== LR  LwF (setting chosen on validation data)
+LwF grid, validation macro-F1: {'lwf_alpha1': 0.411, 'lwf_alpha10': 0.364, 'lwf_alpha100': 0.223, 'lwf_alpha1000': 0.072}
+LwF grid, test macro-F1      : {'lwf_alpha1': 0.41, 'lwf_alpha10': 0.364, 'lwf_alpha100': 0.22, 'lwf_alpha1000': 0.07}
+chosen on validation: lwf_alpha1 | the test-best strength would be lwf_alpha1 (test 0.410 against 0.410)
+LwF (lwf_alpha1)  F1 0.410±0.014  F 0.308  BWT -0.308  samples 0.20M  buf 0 rec  params 675  teacher copy 3 KB
+-- the other strategies, same seeds (for reference)
+   Fine-tune                          F1 0.298±0.005  F 0.440  BWT -0.440
+   EWC (ewc_lam10000_prox1)           F1 0.523±0.028  F 0.175  BWT -0.175
+   Replay m=200                       F1 0.494±0.010  F 0.246  BWT -0.244
+   Full retraining                    F1 0.627±0.007  F 0.093  BWT -0.093
+-- paired tests, same seeds: mean diff [95% CI], t p, Wilcoxon p
+  LwF − finetune: +0.113 [+0.105,+0.121]  t p=0.0000  W p=0.0020
+  LwF − ewc_lam10000_prox1: -0.113 [-0.131,-0.095]  t p=0.0000  W p=0.0020
+  LwF − replay_m200: -0.084 [-0.093,-0.074]  t p=0.0000  W p=0.0020
+  LwF − joint: -0.216 [-0.230,-0.202]  t p=0.0000  W p=0.0020
+-- per-class final P/R/F1 (mean over seeds)
+  LwF                        | Normal 1.00/0.21/0.35 | DDoS_UDP 0.99/1.00/1.00 | DDoS_ICMP 1.00/0.65/0.78 | DDoS_TCP 1.00/0.57/0.73 | DDoS_HTTP 0.00/0.00/0.00 | Port_Scanning 1.00/0.49/0.66 | Vulnerability_scanner 0.20/0.00/0.00 | Fingerprinting 0.27/0.69/0.38 | MITM 0.97/0.92/0.94 | SQL_injection 0.33/0.08/0.13 | XSS 0.07/0.03/0.04 | Uploading 0.00/0.00/0.00 | Password 0.19/1.00/0.32 | Backdoor 0.51/0.85/0.64 | Ransomware 0.13/0.30/0.18
+
+######## PART D: Expansion, Edge-IIoTset
+
+===== NN  Expand (setting chosen on validation data)
+Expand grid, validation macro-F1: {'expand_u16': 0.078, 'expand_u64': 0.061}
+Expand grid, test macro-F1      : {'expand_u16': 0.079, 'expand_u64': 0.06}
+chosen on validation: expand_u16 | the test-best strength would be expand_u16 (test 0.079 against 0.079)
+Expand (expand_u16)  F1 0.079±0.022  F 0.656  BWT -0.656  samples 0.20M  buf 0 rec  params 7695  dense parameter count (network: units added per stage; linear model: one head per stage, allocated from the start)
+-- the other strategies, same seeds (for reference)
+   Fine-tune                          F1 0.164±0.045  F 0.570  BWT -0.570
+   EWC (ewc_lam10)                    F1 0.121±0.035  F 0.628  BWT -0.628
+   Replay m=200                       F1 0.622±0.014  F 0.164  BWT -0.150
+   Full retraining                    F1 0.773±0.009  F 0.036  BWT -0.033
+-- paired tests, same seeds: mean diff [95% CI], t p, Wilcoxon p
+  Expand − finetune: -0.085 [-0.123,-0.046]  t p=0.0008  W p=0.0020
+  Expand − ewc_lam10: -0.042 [-0.068,-0.017]  t p=0.0047  W p=0.0098
+  Expand − replay_m200: -0.544 [-0.565,-0.522]  t p=0.0000  W p=0.0020
+  Expand − joint: -0.694 [-0.712,-0.677]  t p=0.0000  W p=0.0020
+-- per-class final P/R/F1 (mean over seeds)
+  Expand                     | Normal 0.00/0.00/0.00 | DDoS_UDP 0.00/0.00/0.00 | DDoS_ICMP 0.00/0.00/0.00 | DDoS_TCP 0.00/0.00/0.00 | DDoS_HTTP 0.00/0.00/0.00 | Port_Scanning 0.00/0.00/0.00 | Vulnerability_scanner 0.00/0.00/0.00 | Fingerprinting 0.12/0.23/0.10 | MITM 0.20/0.09/0.12 | SQL_injection 0.05/0.01/0.01 | XSS 0.40/0.02/0.04 | Uploading 0.00/0.00/0.00 | Password 0.17/1.00/0.29 | Backdoor 0.30/0.83/0.43 | Ransomware 0.12/0.42/0.18
+
+===== LR  Expand (setting chosen on validation data)
+Expand grid, validation macro-F1: {'expand_u16': 0.381, 'expand_u64': 0.381}
+Expand grid, test macro-F1      : {'expand_u16': 0.381, 'expand_u64': 0.381}
+chosen on validation: expand_u16 | the test-best strength would be expand_u16 (test 0.381 against 0.381)
+Expand (expand_u16)  F1 0.381±0.006  F 0.351  BWT -0.351  samples 0.20M  buf 0 rec  params 675  dense parameter count (network: units added per stage; linear model: one head per stage, allocated from the start)
+-- the other strategies, same seeds (for reference)
+   Fine-tune                          F1 0.298±0.005  F 0.440  BWT -0.440
+   EWC (ewc_lam10000_prox1)           F1 0.523±0.028  F 0.175  BWT -0.175
+   Replay m=200                       F1 0.494±0.010  F 0.246  BWT -0.244
+   Full retraining                    F1 0.627±0.007  F 0.093  BWT -0.093
+-- paired tests, same seeds: mean diff [95% CI], t p, Wilcoxon p
+  Expand − finetune: +0.083 [+0.081,+0.086]  t p=0.0000  W p=0.0020
+  Expand − ewc_lam10000_prox1: -0.142 [-0.163,-0.122]  t p=0.0000  W p=0.0020
+  Expand − replay_m200: -0.113 [-0.120,-0.107]  t p=0.0000  W p=0.0020
+  Expand − joint: -0.246 [-0.253,-0.238]  t p=0.0000  W p=0.0020
+-- per-class final P/R/F1 (mean over seeds)
+  Expand                     | Normal 1.00/0.21/0.35 | DDoS_UDP 1.00/1.00/1.00 | DDoS_ICMP 0.00/0.00/0.00 | DDoS_TCP 1.00/0.58/0.73 | DDoS_HTTP 0.00/0.00/0.00 | Port_Scanning 0.80/0.53/0.64 | Vulnerability_scanner 1.00/0.36/0.53 | Fingerprinting 0.11/0.69/0.18 | MITM 0.97/0.92/0.94 | SQL_injection 0.36/0.08/0.14 | XSS 0.41/0.03/0.06 | Uploading 0.00/0.00/0.00 | Password 0.19/1.00/0.32 | Backdoor 0.52/0.85/0.64 | Ransomware 0.15/0.31/0.20
+
+######## E1 diagnostics, NSL-KDD
+
+===== NSL  NN   (tuned strategies: setting with the best validation macro-F1)
+strategy                                macro-F1  PR-AUC benign P benign R false alarm attacks missed  weakest classes (F1)
+Fine-tuning                        0.185±0.028   0.432    0.637    0.014       0.986          0.001  U2R 0.01, Normal 0.03, R2L 0.27
+Fine-tuning, matched samples       0.143±0.028   0.419    0.843    0.031       0.969          0.002  U2R 0.01, R2L 0.03, Normal 0.06
+EWC                                0.447±0.021   0.534    0.872    0.785       0.215          0.089  U2R 0.00, Probe 0.40, DoS 0.47
+LwF                                0.338±0.047   0.516    0.794    0.708       0.292          0.134  U2R 0.00, R2L 0.28, DoS 0.30
+Expansion                          0.231±0.032   0.539    0.848    0.152       0.848          0.020  U2R 0.00, Normal 0.25, R2L 0.25
+Replay m=50                        0.524±0.045   0.595    0.931    0.793       0.207          0.045  U2R 0.27, Probe 0.41, R2L 0.53
+Replay m=200                       0.596±0.039   0.662    0.809    0.874       0.126          0.158  U2R 0.21, R2L 0.49, Probe 0.61
+Replay m=1000                      0.641±0.025   0.664    0.740    0.915       0.085          0.244  U2R 0.34, R2L 0.44, Probe 0.71
+DER-style replay (α=2)             0.632±0.029   0.653    0.786    0.893       0.107          0.187  U2R 0.40, R2L 0.48, Probe 0.61
+Full retraining                    0.595±0.021   0.656    0.694    0.961       0.039          0.320  R2L 0.17, U2R 0.31, Probe 0.78
+Retraining, class-balanced         0.571±0.018   0.629    0.722    0.935       0.065          0.272  U2R 0.11, R2L 0.28, Probe 0.78
+-- paired differences in final macro-F1 (same seeds): mean [95% CI], t p, Wilcoxon p
+  DER-style replay (α=2)             − Replay m=200                 +0.036 [+0.008,+0.064]  t p=0.0183  W p=0.0137
+  DER-style replay (α=2)             − Fine-tuning                  +0.447 [+0.417,+0.478]  t p=0.0000  W p=0.0020
+  Replay m=200                       − Fine-tuning, matched samples +0.453 [+0.415,+0.491]  t p=0.0000  W p=0.0020
+  Fine-tuning, matched samples       − Fine-tuning                  -0.042 [-0.060,-0.025]  t p=0.0004  W p=0.0039
+  Replay m=200                       − Fine-tuning                  +0.411 [+0.377,+0.445]  t p=0.0000  W p=0.0020
+  Replay m=200                       − EWC                          +0.149 [+0.112,+0.185]  t p=0.0000  W p=0.0020
+  Replay m=200                       − LwF                          +0.258 [+0.211,+0.305]  t p=0.0000  W p=0.0020
+  Replay m=200                       − Expansion                    +0.365 [+0.341,+0.389]  t p=0.0000  W p=0.0020
+  Replay m=200                       − Full retraining              +0.001 [-0.030,+0.032]  t p=0.9285  W p=1.0000
+   (Bonferroni threshold for the main contrasts: 0.05/8 = 0.00625)
+-- per-class final precision / recall / F1 for replay m=200 (mean over seeds)
+   Normal                     P 0.81  R 0.87  F1 0.84  (test records 9711)
+   DoS                        P 0.94  R 0.74  F1 0.83  (test records 7460)
+   Probe                      P 0.50  R 0.77  F1 0.61  (test records 2421)
+   R2L                        P 0.64  R 0.40  F1 0.49  (test records 2885)
+   U2R                        P 0.17  R 0.49  F1 0.21  (test records 67)
+
+===== NSL  LR   (tuned strategies: setting with the best validation macro-F1)
+strategy                                macro-F1  PR-AUC benign P benign R false alarm attacks missed  weakest classes (F1)
+Fine-tuning                        0.508±0.001   0.665    0.744    0.871       0.129          0.227  U2R 0.15, R2L 0.48, Probe 0.50
+Fine-tuning, matched samples       0.447±0.003   0.632    0.779    0.852       0.148          0.183  U2R 0.06, R2L 0.33, Probe 0.48
+EWC                                0.600±0.019   0.613    0.664    0.930       0.070          0.356  R2L 0.18, U2R 0.52, Probe 0.66
+LwF                                0.430±0.036   0.520    0.725    0.904       0.096          0.261  U2R 0.02, R2L 0.27, Probe 0.49
+Expansion                          0.615±0.004   0.649    0.722    0.889       0.111          0.260  U2R 0.49, R2L 0.50, Probe 0.56
+Replay m=50                        0.664±0.035   0.667    0.737    0.873       0.127          0.237  U2R 0.51, R2L 0.55, Probe 0.65
+Replay m=200                       0.674±0.017   0.660    0.723    0.901       0.099          0.262  U2R 0.46, R2L 0.50, Probe 0.73
+Replay m=1000                      0.641±0.015   0.648    0.701    0.915       0.085          0.296  R2L 0.39, U2R 0.40, Probe 0.74
+DER-style replay (α=0.1)           0.675±0.016   0.668    0.716    0.905       0.095          0.271  U2R 0.46, R2L 0.52, Probe 0.74
+Full retraining                    0.503±0.016   0.557    0.650    0.928       0.072          0.378  R2L 0.01, U2R 0.15, Probe 0.71
+Retraining, class-balanced         0.600±0.027   0.639    0.756    0.904       0.096          0.221  U2R 0.14, R2L 0.43, Probe 0.72
+-- paired differences in final macro-F1 (same seeds): mean [95% CI], t p, Wilcoxon p
+  DER-style replay (α=0.1)           − Replay m=200                 +0.001 [-0.005,+0.007]  t p=0.7101  W p=1.0000
+  DER-style replay (α=0.1)           − Fine-tuning                  +0.167 [+0.155,+0.179]  t p=0.0000  W p=0.0020
+  Replay m=200                       − Fine-tuning, matched samples +0.227 [+0.215,+0.239]  t p=0.0000  W p=0.0020
+  Fine-tuning, matched samples       − Fine-tuning                  -0.061 [-0.063,-0.059]  t p=0.0000  W p=0.0020
+  Replay m=200                       − Fine-tuning                  +0.166 [+0.154,+0.178]  t p=0.0000  W p=0.0020
+  Replay m=200                       − EWC                          +0.074 [+0.051,+0.098]  t p=0.0000  W p=0.0020
+  Replay m=200                       − LwF                          +0.244 [+0.219,+0.270]  t p=0.0000  W p=0.0020
+  Replay m=200                       − Expansion                    +0.060 [+0.047,+0.072]  t p=0.0000  W p=0.0020
+  Replay m=200                       − Full retraining              +0.172 [+0.156,+0.187]  t p=0.0000  W p=0.0020
+   (Bonferroni threshold for the main contrasts: 0.05/8 = 0.00625)
+-- per-class final precision / recall / F1 for replay m=200 (mean over seeds)
+   Normal                     P 0.72  R 0.90  F1 0.80  (test records 9711)
+   DoS                        P 0.96  R 0.80  F1 0.87  (test records 7460)
+   Probe                      P 0.66  R 0.82  F1 0.73  (test records 2421)
+   R2L                        P 0.88  R 0.35  F1 0.50  (test records 2885)
+   U2R                        P 0.53  R 0.42  F1 0.46  (test records 67)
+
+######## E1 diagnostics, CICIoT2023
+
+===== CICIOT  NN   (tuned strategies: setting with the best validation macro-F1)
+strategy                                macro-F1  PR-AUC benign P benign R false alarm attacks missed  weakest classes (F1)
+Fine-tuning                        0.078±0.021   0.332    0.000    0.000       1.000          0.000  Benign_Final 0.00, DDoS-ICMP_Flood 0.00, DDoS-UDP_Flood 0.00
+Fine-tuning, matched samples       0.067±0.026   0.313    0.000    0.000       1.000          0.000  Benign_Final 0.00, DDoS-ICMP_Flood 0.00, DDoS-UDP_Flood 0.00
+EWC                                0.144±0.041   0.364    0.000    0.000       1.000          0.000  Benign_Final 0.00, DDoS-ICMP_Flood 0.00, DDoS-UDP_Flood 0.00
+LwF                                0.050±0.012   0.275    0.000    0.000       1.000          0.000  Benign_Final 0.00, DDoS-ICMP_Flood 0.00, DDoS-UDP_Flood 0.00
+Expansion                          0.034±0.003   0.351    0.000    0.000       1.000          0.000  Benign_Final 0.00, DDoS-ICMP_Flood 0.00, DDoS-UDP_Flood 0.00
+Replay m=50                        0.468±0.008   0.544    0.000    0.000       1.000          0.000  Benign_Final 0.00, MITM-ArpSpoofing 0.00, DNS_Spoofing 0.00
+Replay m=200                       0.491±0.007   0.574    0.293    0.005       0.995          0.000  VulnerabilityScan 0.00, Uploading_Attack 0.01, Benign_Final 0.01
+Replay m=1000                      0.546±0.012   0.601    0.450    0.368       0.632          0.015  Uploading_Attack 0.01, Recon-OSScan 0.04, VulnerabilityScan 0.05
+DER-style replay (α=0.1)           0.490±0.012   0.569    0.221    0.001       0.999          0.000  VulnerabilityScan 0.00, Benign_Final 0.00, Uploading_Attack 0.00
+Full retraining                    0.542±0.011   0.596    0.349    0.512       0.488          0.032  Uploading_Attack 0.01, Recon-OSScan 0.13, Backdoor_Malware 0.13
+Retraining, class-balanced         0.546±0.011   0.594    0.367    0.483       0.517          0.028  Recon-OSScan 0.10, Uploading_Attack 0.14, Backdoor_Malware 0.16
+-- paired differences in final macro-F1 (same seeds): mean [95% CI], t p, Wilcoxon p
+  DER-style replay (α=0.1)           − Replay m=200                 -0.001 [-0.007,+0.005]  t p=0.7785  W p=0.8457
+  DER-style replay (α=0.1)           − Fine-tuning                  +0.412 [+0.400,+0.424]  t p=0.0000  W p=0.0020
+  Replay m=200                       − Fine-tuning, matched samples +0.424 [+0.406,+0.441]  t p=0.0000  W p=0.0020
+  Fine-tuning, matched samples       − Fine-tuning                  -0.011 [-0.019,-0.003]  t p=0.0133  W p=0.0020
+  Replay m=200                       − Fine-tuning                  +0.413 [+0.398,+0.427]  t p=0.0000  W p=0.0020
+  Replay m=200                       − EWC                          +0.347 [+0.317,+0.377]  t p=0.0000  W p=0.0020
+  Replay m=200                       − LwF                          +0.441 [+0.432,+0.449]  t p=0.0000  W p=0.0020
+  Replay m=200                       − Expansion                    +0.457 [+0.452,+0.462]  t p=0.0000  W p=0.0020
+  Replay m=200                       − Full retraining              -0.051 [-0.062,-0.040]  t p=0.0000  W p=0.0020
+   (Bonferroni threshold for the main contrasts: 0.05/8 = 0.00625)
+-- per-class final precision / recall / F1 for replay m=200 (mean over seeds)
+   Benign_Final               P 0.29  R 0.01  F1 0.01  (test records 1499)
+   DDoS-ICMP_Flood            P 1.00  R 1.00  F1 1.00  (test records 1415)
+   DDoS-UDP_Flood             P 0.66  R 0.68  F1 0.65  (test records 1395)
+   DDoS-SYN_Flood             P 0.41  R 0.34  F1 0.33  (test records 1311)
+   DDoS-TCP_Flood             P 0.61  R 0.51  F1 0.49  (test records 1306)
+   DDoS-ACK_Fragmentation     P 0.99  R 0.98  F1 0.99  (test records 1500)
+   DDoS-HTTP_Flood            P 0.84  R 0.70  F1 0.76  (test records 1500)
+   DDoS-ICMP_Fragmentation    P 1.00  R 0.98  F1 0.99  (test records 1499)
+   DDoS-PSHACK_FLOOD          P 0.99  R 1.00  F1 0.99  (test records 1445)
+   DDoS-RSTFINFLOOD           P 1.00  R 1.00  F1 1.00  (test records 1430)
+   DDoS-SlowLoris             P 0.87  R 0.93  F1 0.90  (test records 1500)
+   DDoS-SynonymousIP_Flood    P 0.44  R 0.58  F1 0.46  (test records 1315)
+   DDoS-UDP_Fragmentation     P 0.99  R 0.98  F1 0.98  (test records 1500)
+   DoS-HTTP_Flood             P 0.74  R 0.84  F1 0.79  (test records 1499)
+   DoS-SYN_Flood              P 0.56  R 0.34  F1 0.38  (test records 1330)
+   DoS-TCP_Flood              P 0.58  R 0.61  F1 0.54  (test records 1321)
+   DoS-UDP_Flood              P 0.67  R 0.63  F1 0.63  (test records 1417)
+   Mirai-greeth_flood         P 0.75  R 0.53  F1 0.52  (test records 1500)
+   Mirai-greip_flood          P 0.65  R 0.68  F1 0.59  (test records 1500)
+   Mirai-udpplain             P 1.00  R 0.99  F1 0.99  (test records 1498)
+   Recon-HostDiscovery        P 0.67  R 0.46  F1 0.55  (test records 1491)
+   Recon-OSScan               P 0.28  R 0.01  F1 0.02  (test records 1488)
+   Recon-PingSweep            P 0.72  R 0.07  F1 0.13  (test records 678)
+   Recon-PortScan             P 0.54  R 0.16  F1 0.25  (test records 1484)
+   VulnerabilityScan          P 0.24  R 0.00  F1 0.00  (test records 1498)
+   MITM-ArpSpoofing           P 0.83  R 0.03  F1 0.06  (test records 1411)
+   DNS_Spoofing               P 0.69  R 0.07  F1 0.12  (test records 1478)
+   BrowserHijacking           P 0.18  R 0.59  F1 0.28  (test records 1470)
+   CommandInjection           P 0.26  R 0.43  F1 0.32  (test records 1494)
+   DictionaryBruteForce       P 0.26  R 0.53  F1 0.34  (test records 1498)
+   SqlInjection               P 0.21  R 0.67  F1 0.32  (test records 1499)
+   Uploading_Attack           P 0.06  R 0.01  F1 0.01  (test records 376)
+   XSS                        P 0.14  R 0.21  F1 0.16  (test records 1152)
+   Backdoor_Malware           P 0.20  R 0.11  F1 0.14  (test records 961)
+   where true Benign flows go (replay m=200, mean share): BrowserHijacking 0.36, DictionaryBruteForce 0.24, SqlInjection 0.16, CommandInjection 0.11
+   which classes are labelled Benign (share of all flows predicted Benign): Benign_Final 0.50, Recon-OSScan 0.10, DNS_Spoofing 0.08, MITM-ArpSpoofing 0.08
+
+===== CICIOT  LR   (tuned strategies: setting with the best validation macro-F1)
+strategy                                macro-F1  PR-AUC benign P benign R false alarm attacks missed  weakest classes (F1)
+Fine-tuning                        0.274±0.005   0.428    0.000    0.000       1.000          0.000  Benign_Final 0.00, DDoS-ICMP_Flood 0.00, DDoS-UDP_Flood 0.00
+Fine-tuning, matched samples       0.275±0.005   0.418    0.000    0.000       1.000          0.000  Benign_Final 0.00, DDoS-ICMP_Flood 0.00, DDoS-UDP_Flood 0.00
+EWC                                0.346±0.007   0.460    0.039    0.003       0.997          0.001  DDoS-SYN_Flood 0.00, DDoS-UDP_Flood 0.00, DDoS-TCP_Flood 0.00
+LwF                                0.305±0.005   0.458    0.000    0.000       1.000          0.000  Benign_Final 0.00, DDoS-UDP_Flood 0.00, DDoS-SYN_Flood 0.00
+Expansion                          0.321±0.005   0.451    0.000    0.000       1.000          0.000  Benign_Final 0.00, DDoS-UDP_Flood 0.00, DDoS-SYN_Flood 0.00
+Replay m=50                        0.432±0.005   0.497    0.000    0.000       1.000          0.000  Benign_Final 0.00, Uploading_Attack 0.00, Recon-OSScan 0.00
+Replay m=200                       0.465±0.003   0.527    0.178    0.001       0.999          0.000  VulnerabilityScan 0.00, Uploading_Attack 0.00, Recon-OSScan 0.00
+Replay m=1000                      0.500±0.004   0.544    0.381    0.236       0.764          0.013  Uploading_Attack 0.00, VulnerabilityScan 0.00, Recon-OSScan 0.01
+DER-style replay (α=0.1)           0.445±0.007   0.532    0.321    0.004       0.996          0.000  VulnerabilityScan 0.00, Uploading_Attack 0.00, Recon-OSScan 0.00
+Full retraining                    0.509±0.002   0.543    0.232    0.480       0.520          0.053  Uploading_Attack 0.00, Backdoor_Malware 0.04, Recon-OSScan 0.06
+Retraining, class-balanced         0.511±0.003   0.544    0.265    0.434       0.566          0.040  Recon-OSScan 0.05, XSS 0.07, Backdoor_Malware 0.10
+-- paired differences in final macro-F1 (same seeds): mean [95% CI], t p, Wilcoxon p
+  DER-style replay (α=0.1)           − Replay m=200                 -0.020 [-0.025,-0.015]  t p=0.0000  W p=0.0020
+  DER-style replay (α=0.1)           − Fine-tuning                  +0.171 [+0.167,+0.176]  t p=0.0000  W p=0.0020
+  Replay m=200                       − Fine-tuning, matched samples +0.190 [+0.186,+0.194]  t p=0.0000  W p=0.0020
+  Fine-tuning, matched samples       − Fine-tuning                  +0.001 [-0.004,+0.007]  t p=0.5942  W p=0.6250
+  Replay m=200                       − Fine-tuning                  +0.192 [+0.189,+0.194]  t p=0.0000  W p=0.0020
+  Replay m=200                       − EWC                          +0.119 [+0.114,+0.125]  t p=0.0000  W p=0.0020
+  Replay m=200                       − LwF                          +0.160 [+0.157,+0.163]  t p=0.0000  W p=0.0020
+  Replay m=200                       − Expansion                    +0.144 [+0.141,+0.148]  t p=0.0000  W p=0.0020
+  Replay m=200                       − Full retraining              -0.043 [-0.046,-0.041]  t p=0.0000  W p=0.0020
+   (Bonferroni threshold for the main contrasts: 0.05/8 = 0.00625)
+-- per-class final precision / recall / F1 for replay m=200 (mean over seeds)
+   Benign_Final               P 0.18  R 0.00  F1 0.00  (test records 1499)
+   DDoS-ICMP_Flood            P 0.99  R 1.00  F1 1.00  (test records 1415)
+   DDoS-UDP_Flood             P 0.59  R 0.57  F1 0.57  (test records 1395)
+   DDoS-SYN_Flood             P 0.35  R 0.25  F1 0.25  (test records 1311)
+   DDoS-TCP_Flood             P 0.56  R 0.61  F1 0.58  (test records 1306)
+   DDoS-ACK_Fragmentation     P 0.99  R 0.97  F1 0.98  (test records 1500)
+   DDoS-HTTP_Flood            P 0.74  R 0.69  F1 0.71  (test records 1500)
+   DDoS-ICMP_Fragmentation    P 1.00  R 0.98  F1 0.99  (test records 1499)
+   DDoS-PSHACK_FLOOD          P 0.98  R 0.99  F1 0.98  (test records 1445)
+   DDoS-RSTFINFLOOD           P 1.00  R 1.00  F1 1.00  (test records 1430)
+   DDoS-SlowLoris             P 0.85  R 0.81  F1 0.83  (test records 1500)
+   DDoS-SynonymousIP_Flood    P 0.42  R 0.75  F1 0.52  (test records 1315)
+   DDoS-UDP_Fragmentation     P 0.99  R 0.98  F1 0.99  (test records 1500)
+   DoS-HTTP_Flood             P 0.70  R 0.78  F1 0.74  (test records 1499)
+   DoS-SYN_Flood              P 0.60  R 0.26  F1 0.35  (test records 1330)
+   DoS-TCP_Flood              P 0.57  R 0.51  F1 0.53  (test records 1321)
+   DoS-UDP_Flood              P 0.58  R 0.61  F1 0.59  (test records 1417)
+   Mirai-greeth_flood         P 0.59  R 0.55  F1 0.52  (test records 1500)
+   Mirai-greip_flood          P 0.58  R 0.54  F1 0.51  (test records 1500)
+   Mirai-udpplain             P 0.99  R 0.99  F1 0.99  (test records 1498)
+   Recon-HostDiscovery        P 0.54  R 0.49  F1 0.51  (test records 1491)
+   Recon-OSScan               P 0.07  R 0.00  F1 0.00  (test records 1488)
+   Recon-PingSweep            P 0.72  R 0.06  F1 0.12  (test records 678)
+   Recon-PortScan             P 0.56  R 0.09  F1 0.15  (test records 1484)
+   VulnerabilityScan          P 0.00  R 0.00  F1 0.00  (test records 1498)
+   MITM-ArpSpoofing           P 0.13  R 0.00  F1 0.00  (test records 1411)
+   DNS_Spoofing               P 0.22  R 0.00  F1 0.01  (test records 1478)
+   BrowserHijacking           P 0.16  R 0.59  F1 0.25  (test records 1470)
+   CommandInjection           P 0.27  R 0.39  F1 0.32  (test records 1494)
+   DictionaryBruteForce       P 0.29  R 0.43  F1 0.35  (test records 1498)
+   SqlInjection               P 0.18  R 0.70  F1 0.29  (test records 1499)
+   Uploading_Attack           P 0.00  R 0.00  F1 0.00  (test records 376)
+   XSS                        P 0.13  R 0.18  F1 0.15  (test records 1152)
+   Backdoor_Malware           P 0.07  R 0.04  F1 0.05  (test records 961)
+
+######## E1 diagnostics, Edge-IIoTset
+
+===== EDGE  NN   (tuned strategies: setting with the best validation macro-F1)
+strategy                                macro-F1  PR-AUC benign P benign R false alarm attacks missed  weakest classes (F1)
+Fine-tuning                        0.164±0.045   0.483    0.200    0.022       0.978          0.000  DDoS_ICMP 0.00, DDoS_HTTP 0.00, Port_Scanning 0.00
+Fine-tuning, matched samples       0.150±0.037   0.479    0.200    0.022       0.978          0.000  DDoS_ICMP 0.00, DDoS_HTTP 0.00, Port_Scanning 0.00
+EWC                                0.121±0.035   0.493    0.000    0.000       1.000          0.000  Normal 0.00, DDoS_ICMP 0.00, Port_Scanning 0.00
+LwF                                0.083±0.023   0.461    0.000    0.000       1.000          0.000  Normal 0.00, DDoS_UDP 0.00, DDoS_ICMP 0.00
+Expansion                          0.079±0.022   0.397    0.000    0.000       1.000          0.000  Normal 0.00, DDoS_UDP 0.00, DDoS_ICMP 0.00
+Replay m=50                        0.499±0.008   0.661    1.000    0.232       0.768          0.000  DDoS_HTTP 0.00, Uploading 0.03, SQL_injection 0.08
+Replay m=200                       0.622±0.014   0.732    1.000    0.446       0.554          0.000  XSS 0.10, SQL_injection 0.13, DDoS_HTTP 0.16
+Replay m=1000                      0.743±0.006   0.827    0.998    0.951       0.049          0.000  XSS 0.27, SQL_injection 0.28, Password 0.42
+DER-style replay (α=0.1)           0.621±0.011   0.734    1.000    0.464       0.536          0.000  XSS 0.09, DDoS_HTTP 0.12, SQL_injection 0.15
+Full retraining                    0.773±0.009   0.826    0.973    0.985       0.015          0.002  Password 0.41, XSS 0.51, Uploading 0.53
+Retraining, class-balanced         0.758±0.009   0.823    0.995    0.962       0.038          0.000  Password 0.39, XSS 0.48, Uploading 0.52
+-- paired differences in final macro-F1 (same seeds): mean [95% CI], t p, Wilcoxon p
+  DER-style replay (α=0.1)           − Replay m=200                 -0.002 [-0.008,+0.005]  t p=0.6129  W p=0.7695
+  DER-style replay (α=0.1)           − Fine-tuning                  +0.457 [+0.421,+0.493]  t p=0.0000  W p=0.0020
+  Replay m=200                       − Fine-tuning, matched samples +0.472 [+0.443,+0.501]  t p=0.0000  W p=0.0020
+  Fine-tuning, matched samples       − Fine-tuning                  -0.013 [-0.028,+0.001]  t p=0.0687  W p=0.1309
+  Replay m=200                       − Fine-tuning                  +0.459 [+0.424,+0.494]  t p=0.0000  W p=0.0020
+  Replay m=200                       − EWC                          +0.501 [+0.472,+0.530]  t p=0.0000  W p=0.0020
+  Replay m=200                       − LwF                          +0.539 [+0.516,+0.563]  t p=0.0000  W p=0.0020
+  Replay m=200                       − Expansion                    +0.544 [+0.522,+0.565]  t p=0.0000  W p=0.0020
+  Replay m=200                       − Full retraining              -0.151 [-0.166,-0.135]  t p=0.0000  W p=0.0020
+   (Bonferroni threshold for the main contrasts: 0.05/8 = 0.00625)
+-- per-class final precision / recall / F1 for replay m=200 (mean over seeds)
+   Normal                     P 1.00  R 0.45  F1 0.62  (test records 1493)
+   DDoS_UDP                   P 1.00  R 1.00  F1 1.00  (test records 1499)
+   DDoS_ICMP                  P 1.00  R 0.99  F1 1.00  (test records 1462)
+   DDoS_TCP                   P 1.00  R 0.99  F1 0.99  (test records 1500)
+   DDoS_HTTP                  P 0.80  R 0.10  F1 0.16  (test records 1482)
+   Port_Scanning              P 0.98  R 0.97  F1 0.97  (test records 1329)
+   Vulnerability_scanner      P 0.98  R 0.74  F1 0.84  (test records 1498)
+   Fingerprinting             P 0.94  R 0.69  F1 0.79  (test records 255)
+   MITM                       P 0.98  R 1.00  F1 0.99  (test records 107)
+   SQL_injection              P 0.55  R 0.08  F1 0.13  (test records 1490)
+   XSS                        P 0.71  R 0.06  F1 0.10  (test records 1426)
+   Uploading                  P 0.94  R 0.20  F1 0.32  (test records 1492)
+   Password                   P 0.22  R 1.00  F1 0.35  (test records 1492)
+   Backdoor                   P 0.54  R 0.82  F1 0.65  (test records 1452)
+   Ransomware                 P 0.39  R 0.44  F1 0.41  (test records 1331)
+   where true Benign flows go (replay m=200, mean share): Normal 0.45, Ransomware 0.37, Backdoor 0.19, MITM 0.00
+   which classes are labelled Benign (share of all flows predicted Benign): Normal 1.00, Vulnerability_scanner 0.00, DDoS_ICMP 0.00, DDoS_UDP 0.00
+
+===== EDGE  LR   (tuned strategies: setting with the best validation macro-F1)
+strategy                                macro-F1  PR-AUC benign P benign R false alarm attacks missed  weakest classes (F1)
+Fine-tuning                        0.298±0.005   0.558    1.000    0.214       0.786          0.000  DDoS_ICMP 0.00, DDoS_HTTP 0.00, Vulnerability_scanner 0.00
+Fine-tuning, matched samples       0.298±0.006   0.553    1.000    0.214       0.786          0.000  DDoS_ICMP 0.00, DDoS_HTTP 0.00, Vulnerability_scanner 0.00
+EWC                                0.523±0.028   0.667    0.935    0.675       0.325          0.005  SQL_injection 0.00, XSS 0.06, Ransomware 0.07
+LwF                                0.410±0.014   0.587    1.000    0.214       0.786          0.000  DDoS_HTTP 0.00, Uploading 0.00, Vulnerability_scanner 0.00
+Expansion                          0.381±0.006   0.614    1.000    0.214       0.786          0.000  DDoS_ICMP 0.00, DDoS_HTTP 0.00, Uploading 0.00
+Replay m=50                        0.475±0.005   0.611    1.000    0.215       0.785          0.000  DDoS_HTTP 0.00, Uploading 0.01, XSS 0.06
+Replay m=200                       0.494±0.010   0.672    1.000    0.237       0.763          0.000  DDoS_HTTP 0.00, XSS 0.06, SQL_injection 0.08
+Replay m=1000                      0.599±0.015   0.713    1.000    0.428       0.572          0.000  XSS 0.07, Ransomware 0.18, SQL_injection 0.22
+DER-style replay (α=0.5)           0.546±0.011   0.676    1.000    0.306       0.694          0.000  DDoS_HTTP 0.00, XSS 0.06, SQL_injection 0.14
+Full retraining                    0.627±0.007   0.712    0.852    0.685       0.315          0.010  XSS 0.08, Ransomware 0.12, Password 0.25
+Retraining, class-balanced         0.641±0.012   0.716    0.997    0.587       0.413          0.000  XSS 0.14, Password 0.26, Uploading 0.29
+-- paired differences in final macro-F1 (same seeds): mean [95% CI], t p, Wilcoxon p
+  DER-style replay (α=0.5)           − Replay m=200                 +0.051 [+0.044,+0.059]  t p=0.0000  W p=0.0020
+  DER-style replay (α=0.5)           − Fine-tuning                  +0.248 [+0.241,+0.256]  t p=0.0000  W p=0.0020
+  Replay m=200                       − Fine-tuning, matched samples +0.197 [+0.188,+0.206]  t p=0.0000  W p=0.0020
+  Fine-tuning, matched samples       − Fine-tuning                  +0.000 [-0.006,+0.006]  t p=0.9853  W p=1.0000
+  Replay m=200                       − Fine-tuning                  +0.197 [+0.191,+0.203]  t p=0.0000  W p=0.0020
+  Replay m=200                       − EWC                          -0.029 [-0.048,-0.010]  t p=0.0078  W p=0.0098
+  Replay m=200                       − LwF                          +0.084 [+0.074,+0.093]  t p=0.0000  W p=0.0020
+  Replay m=200                       − Expansion                    +0.113 [+0.107,+0.120]  t p=0.0000  W p=0.0020
+  Replay m=200                       − Full retraining              -0.132 [-0.139,-0.125]  t p=0.0000  W p=0.0020
+   (Bonferroni threshold for the main contrasts: 0.05/8 = 0.00625)
+-- per-class final precision / recall / F1 for replay m=200 (mean over seeds)
+   Normal                     P 1.00  R 0.24  F1 0.38  (test records 1493)
+   DDoS_UDP                   P 1.00  R 1.00  F1 1.00  (test records 1499)
+   DDoS_ICMP                  P 0.97  R 1.00  F1 0.98  (test records 1462)
+   DDoS_TCP                   P 1.00  R 0.57  F1 0.73  (test records 1500)
+   DDoS_HTTP                  P 0.00  R 0.00  F1 0.00  (test records 1482)
+   Port_Scanning              P 0.96  R 0.55  F1 0.70  (test records 1329)
+   Vulnerability_scanner      P 0.98  R 0.53  F1 0.69  (test records 1498)
+   Fingerprinting             P 0.83  R 0.50  F1 0.62  (test records 255)
+   MITM                       P 0.97  R 0.95  F1 0.96  (test records 107)
+   SQL_injection              P 0.26  R 0.05  F1 0.08  (test records 1490)
+   XSS                        P 0.98  R 0.03  F1 0.06  (test records 1426)
+   Uploading                  P 0.61  R 0.05  F1 0.09  (test records 1492)
+   Password                   P 0.19  R 1.00  F1 0.32  (test records 1492)
+   Backdoor                   P 0.50  R 0.90  F1 0.64  (test records 1452)
+   Ransomware                 P 0.11  R 0.23  F1 0.15  (test records 1331)
+
+######## E2 measured cost, NSL-KDD
+
+===== NSL  measured cost per run (one process at a time; mean over seeds)
+strategy                           kind run time s  train s infer ms/1k peak extra MB samples M  model KB retained data MB validation MB extras KB total MB
+Fine-tuning                        nn          3.4      2.9        1.46            36      0.57        33             0.00          6.15         0     6.18
+Fine-tuning, matched samples       nn          3.5      3.0        1.48            36      0.57        33             0.00          6.15         0     6.18
+EWC                                nn          3.3      2.8        1.48            37      0.57        33             0.00          6.15        66     6.25
+LwF                                nn          3.6      3.2        1.48            36      0.57        33             0.00          6.15        33     6.21
+Expansion                          nn          4.8      4.2        1.83            36      0.57        57             0.00          6.15         0     6.21
+Replay m=50                        nn          3.3      2.8        1.55            36      0.57        33             0.12          6.15         0     6.30
+Replay m=200                       nn          3.3      2.9        1.48            36      0.58        33             0.41          6.15         0     6.59
+Replay m=1000                      nn          3.8      3.3        1.61            36      0.61        33             1.92          6.15         0     8.10
+DER-style replay (α=0.5)           nn          3.3      2.9        1.46            36      0.58        33             0.41          6.15         0     6.59
+Full retraining                    nn         10.9     10.4        1.53            36      2.21        33            55.33          6.15         0    61.51
+Retraining, class-balanced         nn         11.5     11.0        1.47            36      2.21        33            55.33          6.15         0    61.51
+Fine-tuning                        lr          0.7      0.5        0.60            21      0.57         2             0.00          6.15         0     6.15
+Fine-tuning, matched samples       lr          0.7      0.5        0.57            22      0.57         2             0.00          6.15         0     6.15
+EWC                                lr          0.8      0.5        0.60            22      0.57         2             0.00          6.15         5     6.16
+LwF                                lr          0.7      0.6        0.55            21      0.57         2             0.00          6.15         2     6.15
+Expansion                          lr          0.8      0.6        0.57            22      0.57         2             0.00          6.15         0     6.15
+Replay m=50                        lr          0.7      0.5        0.58            21      0.57         2             0.12          6.15         0     6.27
+Replay m=200                       lr          0.7      0.5        0.58            21      0.58         2             0.41          6.15         0     6.56
+Replay m=1000                      lr          0.8      0.6        0.57            21      0.61         2             1.92          6.15         0     8.07
+DER-style replay (α=0.5)           lr          0.8      0.6        0.58            21      0.58         2             0.41          6.15         0     6.56
+Full retraining                    lr          2.2      2.0        0.61            21      2.21         2            55.33          6.15         0    61.48
+Retraining, class-balanced         lr          2.4      2.2        0.57            22      2.21         2            55.33          6.15         0    61.48
+   run time includes evaluation after every stage; model/retained/validation/extras are the analytic account (float32); peak extra MB is the measured process peak above the loaded data.
+
+######## E2 measured cost, CICIoT2023
+
+===== CICIOT  measured cost per run (one process at a time; mean over seeds)
+strategy                           kind run time s  train s infer ms/1k peak extra MB samples M  model KB retained data MB validation MB extras KB total MB
+Fine-tuning                        nn          3.1      1.9        1.98            62      0.49        19             0.00          1.70         0     1.72
+Fine-tuning, matched samples       nn          3.3      2.2        1.81            62      0.57        19             0.00          1.70         0     1.72
+EWC                                nn          3.2      2.0        2.32            62      0.49        19             0.00          1.70        38     1.76
+LwF                                nn          4.2      3.1        1.72            62      0.49        19             0.00          1.70        19     1.74
+Expansion                          nn          4.2      2.9        2.79           177      0.49        38             0.00          1.70         0     1.74
+Replay m=50                        nn          3.0      2.0        1.71            62      0.51        19             0.27          1.70         0     1.98
+Replay m=200                       nn          3.3      2.1        1.80            62      0.55        19             1.06          1.70         0     2.78
+Replay m=1000                      nn          4.2      3.1        1.73            62      0.81        19             5.27          1.70         0     6.99
+DER-style replay (α=0.5)           nn          3.5      2.4        1.89           101      0.55        19             1.06          1.70         0     2.78
+Full retraining                    nn          6.5      5.4        1.79            62      1.46        19            15.28          1.70         0    17.00
+Retraining, class-balanced         nn          6.6      5.5        1.69            62      1.46        19            15.28          1.70         0    17.00
+Fine-tuning                        lr          1.3      0.6        0.64            20      0.49         5             0.00          1.70         0     1.70
+Fine-tuning, matched samples       lr          1.3      0.6        0.51            20      0.57         5             0.00          1.70         0     1.70
+EWC                                lr          1.3      0.6        0.51            20      0.49         5             0.00          1.70        11     1.71
+LwF                                lr          1.8      1.1        0.53            20      0.49         5             0.00          1.70         5     1.71
+Expansion                          lr          1.3      0.6        0.54            20      0.49         5             0.00          1.70         0     1.70
+Replay m=50                        lr          1.3      0.6        0.51            20      0.51         5             0.27          1.70         0     1.97
+Replay m=200                       lr          1.3      0.6        0.52            20      0.55         5             1.06          1.70         0     2.76
+Replay m=1000                      lr          1.6      0.9        0.52            20      0.81         5             5.27          1.70         0     6.97
+DER-style replay (α=0.5)           lr          1.6      0.8        0.47            20      0.55         5             1.06          1.70         0     2.76
+Full retraining                    lr          2.2      1.5        0.57            20      1.46         5            15.28          1.70         0    16.99
+Retraining, class-balanced         lr          2.4      1.7        0.51            20      1.46         5            15.28          1.70         0    16.99
+   run time includes evaluation after every stage; model/retained/validation/extras are the analytic account (float32); peak extra MB is the measured process peak above the loaded data.
+
+######## E2 measured cost, Edge-IIoTset
+
+===== EDGE  measured cost per run (one process at a time; mean over seeds)
+strategy                           kind run time s  train s infer ms/1k peak extra MB samples M  model KB retained data MB validation MB extras KB total MB
+Fine-tuning                        nn          1.1      0.8        1.25            24      0.20        15             0.00          0.79         0     0.81
+Fine-tuning, matched samples       nn          1.2      0.8        1.16            24      0.23        15             0.00          0.79         0     0.81
+EWC                                nn          1.2      0.8        1.16            25      0.20        15             0.00          0.79        31     0.84
+LwF                                nn          1.5      1.1        1.26            24      0.20        15             0.00          0.79        15     0.82
+Expansion                          nn          1.6      1.1        1.56            34      0.20        31             0.00          0.79         0     0.82
+Replay m=50                        nn          1.2      0.8        1.17            24      0.21        15             0.13          0.79         0     0.94
+Replay m=200                       nn          1.2      0.9        1.18            24      0.23        15             0.53          0.79         0     1.34
+Replay m=1000                      nn          1.6      1.2        1.24            24      0.34        15             2.42          0.79         0     3.23
+DER-style replay (α=0.5)           nn          1.3      0.9        1.28            24      0.23        15             0.53          0.79         0     1.34
+Full retraining                    nn          2.4      2.1        1.23            24      0.61        15             7.14          0.79         0     7.94
+Retraining, class-balanced         nn          2.5      2.1        1.17            24      0.61        15             7.14          0.79         0     7.94
+Fine-tuning                        lr          0.4      0.2        0.31            11      0.20         3             0.00          0.79         0     0.80
+Fine-tuning, matched samples       lr          0.5      0.3        0.32            12      0.23         3             0.00          0.79         0     0.80
+EWC                                lr          0.5      0.3        0.32            12      0.20         3             0.00          0.79         5     0.80
+LwF                                lr          0.7      0.5        0.34            11      0.20         3             0.00          0.79         3     0.80
+Expansion                          lr          0.5      0.3        0.32            12      0.20         3             0.00          0.79         0     0.80
+Replay m=50                        lr          0.4      0.2        0.32            11      0.21         3             0.13          0.79         0     0.93
+Replay m=200                       lr          0.5      0.3        0.31            11      0.23         3             0.53          0.79         0     1.32
+Replay m=1000                      lr          0.6      0.4        0.31            12      0.34         3             2.42          0.79         0     3.22
+DER-style replay (α=0.5)           lr          0.6      0.3        0.32            11      0.23         3             0.53          0.79         0     1.32
+Full retraining                    lr          0.8      0.6        0.33            11      0.61         3             7.14          0.79         0     7.93
+Retraining, class-balanced         lr          0.9      0.7        0.33            12      0.61         3             7.14          0.79         0     7.93
+   run time includes evaluation after every stage; model/retained/validation/extras are the analytic account (float32); peak extra MB is the measured process peak above the loaded data.
+
+######## E3 deeper networks, NSL-KDD
+
+===== NSL  deeper networks
+-- nn2
+   Fine-tuning                        macro-F1 0.059±0.018  samples 0.57M
+   Replay m=200                       macro-F1 0.590±0.028  samples 0.58M
+   Replay m=1000                      macro-F1 0.644±0.035  samples 0.61M
+   DER-style replay (α=0.5)           macro-F1 0.621±0.050  samples 0.58M
+   Full retraining                    macro-F1 0.603±0.023  samples 2.21M
+      Replay m=200 − Fine-tuning: +0.531 [+0.504,+0.559]  t p=0.0000
+      DER-style replay (α=0.5) − Replay m=200: +0.031 [-0.015,+0.077]  t p=0.1632
+      Replay m=200 − Full retraining: -0.013 [-0.042,+0.017]  t p=0.3477
+-- nn3
+   Fine-tuning                        macro-F1 0.045±0.000  samples 0.57M
+   Replay m=200                       macro-F1 0.595±0.022  samples 0.58M
+   Replay m=1000                      macro-F1 0.626±0.046  samples 0.61M
+   DER-style replay (α=0.1)           macro-F1 0.608±0.032  samples 0.58M
+   Full retraining                    macro-F1 0.597±0.013  samples 2.21M
+      Replay m=200 − Fine-tuning: +0.549 [+0.532,+0.566]  t p=0.0000
+      DER-style replay (α=0.1) − Replay m=200: +0.014 [-0.007,+0.035]  t p=0.1736
+      Replay m=200 − Full retraining: -0.003 [-0.021,+0.016]  t p=0.7535
+
+######## E3 deeper networks, CICIoT2023
+
+===== CICIOT  deeper networks
+-- nn2
+   Fine-tuning                        macro-F1 0.045±0.011  samples 0.49M
+   Replay m=200                       macro-F1 0.504±0.011  samples 0.55M
+   Replay m=1000                      macro-F1 0.563±0.009  samples 0.81M
+   DER-style replay (α=0.1)           macro-F1 0.501±0.013  samples 0.55M
+   Full retraining                    macro-F1 0.560±0.014  samples 1.46M
+      Replay m=200 − Fine-tuning: +0.459 [+0.445,+0.473]  t p=0.0000
+      DER-style replay (α=0.1) − Replay m=200: -0.003 [-0.010,+0.004]  t p=0.3707
+      Replay m=200 − Full retraining: -0.056 [-0.066,-0.045]  t p=0.0000
+-- nn3
+   Fine-tuning                        macro-F1 0.031±0.009  samples 0.49M
+   Replay m=200                       macro-F1 0.507±0.014  samples 0.55M
+   Replay m=1000                      macro-F1 0.574±0.006  samples 0.81M
+   DER-style replay (α=0.1)           macro-F1 0.514±0.018  samples 0.55M
+   Full retraining                    macro-F1 0.568±0.013  samples 1.46M
+      Replay m=200 − Fine-tuning: +0.476 [+0.468,+0.484]  t p=0.0000
+      DER-style replay (α=0.1) − Replay m=200: +0.006 [-0.004,+0.017]  t p=0.2100
+      Replay m=200 − Full retraining: -0.061 [-0.078,-0.045]  t p=0.0000
+
+######## E3 deeper networks, Edge-IIoTset
+
+===== EDGE  deeper networks
+-- nn2
+   Fine-tuning                        macro-F1 0.063±0.006  samples 0.20M
+   Replay m=200                       macro-F1 0.714±0.009  samples 0.23M
+   Replay m=1000                      macro-F1 0.823±0.010  samples 0.34M
+   DER-style replay (α=0.1)           macro-F1 0.709±0.010  samples 0.23M
+   Full retraining                    macro-F1 0.840±0.012  samples 0.61M
+      Replay m=200 − Fine-tuning: +0.652 [+0.646,+0.657]  t p=0.0000
+      DER-style replay (α=0.1) − Replay m=200: -0.005 [-0.012,+0.002]  t p=0.1140
+      Replay m=200 − Full retraining: -0.125 [-0.134,-0.117]  t p=0.0000
+-- nn3
+   Fine-tuning                        macro-F1 0.063±0.005  samples 0.20M
+   Replay m=200                       macro-F1 0.748±0.014  samples 0.23M
+   Replay m=1000                      macro-F1 0.862±0.012  samples 0.34M
+   DER-style replay (α=0.1)           macro-F1 0.727±0.013  samples 0.23M
+   Full retraining                    macro-F1 0.865±0.008  samples 0.61M
+      Replay m=200 − Fine-tuning: +0.685 [+0.677,+0.693]  t p=0.0000
+      DER-style replay (α=0.1) − Replay m=200: -0.020 [-0.032,-0.008]  t p=0.0044
+      Replay m=200 − Full retraining: -0.117 [-0.128,-0.107]  t p=0.0000
+
+######## E4 preprocessing, Edge-IIoTset
+
+===== EDGE  preprocessing from stage-1 statistics only, against statistics over all stages (Part A)
+   nn Fine-tuning            stage-1 statistics 0.196±0.023   all-stage statistics 0.164±0.045   difference +0.032
+   nn Replay m=200           stage-1 statistics 0.590±0.010   all-stage statistics 0.622±0.014   difference -0.032
+   nn Full retraining        stage-1 statistics 0.735±0.015   all-stage statistics 0.773±0.009   difference -0.037
+   lr Fine-tuning            stage-1 statistics 0.296±0.007   all-stage statistics 0.298±0.005   difference -0.002
+   lr Replay m=200           stage-1 statistics 0.525±0.017   all-stage statistics 0.494±0.010   difference +0.030
+   lr Full retraining        stage-1 statistics 0.603±0.014   all-stage statistics 0.627±0.007   difference -0.024
+
+######## PART A: Edge-IIoTset
+
+===== NN   (EWC form: explicit; strength chosen on validation data)
+EWC grid, validation macro-F1: {'ewc_lam10': 0.123, 'ewc_lam100': 0.104, 'ewc_lam1000': 0.071, 'ewc_lam10000': 0.063, 'ewc_lam100000': 0.061}
+EWC grid, test macro-F1      : {'ewc_lam10': 0.121, 'ewc_lam100': 0.102, 'ewc_lam1000': 0.071, 'ewc_lam10000': 0.063, 'ewc_lam100000': 0.06}
+chosen on validation: ewc_lam10 | the test-best strength would be ewc_lam10 (test 0.121 against 0.121)
+Fine-tune                                F1 0.164±0.045  F 0.570  BWT -0.570  samples 0.20M  buf 0 rec (0.00 MB) params 3855 ewc_extra 0 KB  fisher_samples 0
+EWC (best λ: ewc_lam10)                  F1 0.121±0.035  F 0.628  BWT -0.628  samples 0.20M  buf 0 rec (0.00 MB) params 3855 ewc_extra 31 KB  fisher_samples 10000
+Replay m=50                              F1 0.499±0.008  F 0.238  BWT -0.223  samples 0.21M  buf 750 rec (0.13 MB) params 3855 ewc_extra 0 KB  fisher_samples 0
+Replay m=200                             F1 0.622±0.014  F 0.164  BWT -0.150  samples 0.23M  buf 3000 rec (0.53 MB) params 3855 ewc_extra 0 KB  fisher_samples 0
+Replay m=1000                            F1 0.743±0.006  F 0.077  BWT -0.075  samples 0.34M  buf 13760 rec (2.42 MB) params 3855 ewc_extra 0 KB  fisher_samples 0
+Full retraining                          F1 0.773±0.009  F 0.036  BWT -0.033  samples 0.61M  buf 0 rec (0.00 MB) params 3855 ewc_extra 0 KB  fisher_samples 0
+Retraining, class-balanced               F1 0.758±0.009  F 0.052  BWT -0.051  samples 0.61M  buf 0 rec (0.00 MB) params 3855 ewc_extra 0 KB  fisher_samples 0
+-- paired tests, same seeds: mean diff [95% CI], t p, Wilcoxon p
+  replay_m200 − finetune: +0.459 [+0.424,+0.494]  t p=0.0000  W p=0.0020
+  replay_m200 − ewc_lam10: +0.501 [+0.472,+0.530]  t p=0.0000  W p=0.0020
+  replay_m200 − joint: -0.151 [-0.166,-0.135]  t p=0.0000  W p=0.0020
+  replay_m1000 − joint: -0.030 [-0.036,-0.023]  t p=0.0000  W p=0.0020
+  replay_m200 − replay_m50: +0.124 [+0.109,+0.138]  t p=0.0000  W p=0.0020
+  replay_m200 − joint_bal: -0.135 [-0.150,-0.121]  t p=0.0000  W p=0.0020
+-- per-class final P/R/F1 (mean over seeds)
+  Fine-tune                  | Normal 0.20/0.02/0.04 | DDoS_UDP 0.70/0.58/0.62 | DDoS_ICMP 0.00/0.00/0.00 | DDoS_TCP 0.20/0.06/0.08 | DDoS_HTTP 0.00/0.00/0.00 | Port_Scanning 0.00/0.00/0.00 | Vulnerability_scanner 0.50/0.07/0.11 | Fingerprinting 0.12/0.14/0.05 | MITM 0.70/0.38/0.47 | SQL_injection 0.42/0.04/0.07 | XSS 0.14/0.04/0.06 | Uploading 0.00/0.00/0.00 | Password 0.17/1.00/0.29 | Backdoor 0.33/0.84/0.47 | Ransomware 0.13/0.41/0.20
+  EWC                        | Normal 0.00/0.00/0.00 | DDoS_UDP 0.20/0.18/0.19 | DDoS_ICMP 0.00/0.00/0.00 | DDoS_TCP 0.60/0.22/0.29 | DDoS_HTTP 0.00/0.00/0.00 | Port_Scanning 0.00/0.00/0.00 | Vulnerability_scanner 0.10/0.03/0.05 | Fingerprinting 0.13/0.10/0.06 | MITM 0.20/0.06/0.09 | SQL_injection 0.23/0.05/0.07 | XSS 0.11/0.04/0.06 | Uploading 0.10/0.02/0.03 | Password 0.16/1.00/0.27 | Backdoor 0.36/0.80/0.48 | Ransomware 0.15/0.47/0.23
+  Replay m=200               | Normal 1.00/0.45/0.62 | DDoS_UDP 1.00/1.00/1.00 | DDoS_ICMP 1.00/0.99/1.00 | DDoS_TCP 1.00/0.99/0.99 | DDoS_HTTP 0.80/0.10/0.16 | Port_Scanning 0.98/0.97/0.97 | Vulnerability_scanner 0.98/0.74/0.84 | Fingerprinting 0.94/0.69/0.79 | MITM 0.98/1.00/0.99 | SQL_injection 0.55/0.08/0.13 | XSS 0.71/0.06/0.10 | Uploading 0.94/0.20/0.32 | Password 0.22/1.00/0.35 | Backdoor 0.54/0.82/0.65 | Ransomware 0.39/0.44/0.41
+  Full retraining            | Normal 0.97/0.98/0.98 | DDoS_UDP 1.00/1.00/1.00 | DDoS_ICMP 1.00/1.00/1.00 | DDoS_TCP 1.00/1.00/1.00 | DDoS_HTTP 0.57/0.86/0.68 | Port_Scanning 0.91/1.00/0.96 | Vulnerability_scanner 0.96/0.87/0.91 | Fingerprinting 0.97/0.68/0.80 | MITM 1.00/0.98/0.99 | SQL_injection 0.51/0.63/0.55 | XSS 0.51/0.53/0.51 | Uploading 0.85/0.40/0.53 | Password 0.52/0.36/0.41 | Backdoor 0.68/0.75/0.71 | Ransomware 0.65/0.53/0.58
+  Retraining, class-balanced | Normal 1.00/0.96/0.98 | DDoS_UDP 1.00/1.00/1.00 | DDoS_ICMP 1.00/0.99/1.00 | DDoS_TCP 1.00/1.00/1.00 | DDoS_HTTP 0.57/0.86/0.68 | Port_Scanning 0.95/1.00/0.98 | Vulnerability_scanner 0.95/0.87/0.91 | Fingerprinting 0.48/0.91/0.62 | MITM 1.00/1.00/1.00 | SQL_injection 0.50/0.58/0.52 | XSS 0.45/0.53/0.48 | Uploading 0.85/0.38/0.52 | Password 0.50/0.34/0.39 | Backdoor 0.70/0.71/0.70 | Ransomware 0.70/0.54/0.60
+
+===== LR   (EWC form: proximal; strength chosen on validation data)
+EWC grid, validation macro-F1: {'ewc_lam10_prox1': 0.344, 'ewc_lam100_prox1': 0.354, 'ewc_lam1000_prox1': 0.382, 'ewc_lam10000_prox1': 0.524, 'ewc_lam100000_prox1': 0.39}
+EWC grid, test macro-F1      : {'ewc_lam10_prox1': 0.344, 'ewc_lam100_prox1': 0.354, 'ewc_lam1000_prox1': 0.382, 'ewc_lam10000_prox1': 0.523, 'ewc_lam100000_prox1': 0.392}
+chosen on validation: ewc_lam10000_prox1 | the test-best strength would be ewc_lam10000_prox1 (test 0.523 against 0.523)
+Fine-tune                                F1 0.298±0.005  F 0.440  BWT -0.440  samples 0.20M  buf 0 rec (0.00 MB) params 675 ewc_extra 0 KB  fisher_samples 0
+EWC (best λ: ewc_lam10000_prox1)         F1 0.523±0.028  F 0.175  BWT -0.175  samples 0.20M  buf 0 rec (0.00 MB) params 675 ewc_extra 5 KB  fisher_samples 10000
+Replay m=50                              F1 0.475±0.005  F 0.224  BWT -0.224  samples 0.21M  buf 750 rec (0.13 MB) params 675 ewc_extra 0 KB  fisher_samples 0
+Replay m=200                             F1 0.494±0.010  F 0.246  BWT -0.244  samples 0.23M  buf 3000 rec (0.53 MB) params 675 ewc_extra 0 KB  fisher_samples 0
+Replay m=1000                            F1 0.599±0.015  F 0.146  BWT -0.146  samples 0.34M  buf 13760 rec (2.42 MB) params 675 ewc_extra 0 KB  fisher_samples 0
+Full retraining                          F1 0.627±0.007  F 0.093  BWT -0.093  samples 0.61M  buf 0 rec (0.00 MB) params 675 ewc_extra 0 KB  fisher_samples 0
+Retraining, class-balanced               F1 0.641±0.012  F 0.094  BWT -0.094  samples 0.61M  buf 0 rec (0.00 MB) params 675 ewc_extra 0 KB  fisher_samples 0
+-- paired tests, same seeds: mean diff [95% CI], t p, Wilcoxon p
+  replay_m200 − finetune: +0.197 [+0.191,+0.203]  t p=0.0000  W p=0.0020
+  replay_m200 − ewc_lam10000_prox1: -0.029 [-0.048,-0.010]  t p=0.0078  W p=0.0098
+  replay_m200 − joint: -0.132 [-0.139,-0.125]  t p=0.0000  W p=0.0020
+  replay_m1000 − joint: -0.027 [-0.036,-0.018]  t p=0.0001  W p=0.0020
+  replay_m200 − replay_m50: +0.020 [+0.014,+0.025]  t p=0.0000  W p=0.0020
+  replay_m200 − joint_bal: -0.147 [-0.158,-0.136]  t p=0.0000  W p=0.0020
+-- per-class final P/R/F1 (mean over seeds)
+  Fine-tune                  | Normal 1.00/0.21/0.35 | DDoS_UDP 0.99/1.00/1.00 | DDoS_ICMP 0.00/0.00/0.00 | DDoS_TCP 1.00/0.57/0.73 | DDoS_HTTP 0.00/0.00/0.00 | Port_Scanning 0.90/0.01/0.02 | Vulnerability_scanner 0.00/0.00/0.00 | Fingerprinting 0.11/0.69/0.18 | MITM 0.97/0.92/0.94 | SQL_injection 0.39/0.08/0.14 | XSS 0.10/0.05/0.06 | Uploading 0.00/0.00/0.00 | Password 0.19/1.00/0.32 | Backdoor 0.40/0.85/0.55 | Ransomware 0.13/0.30/0.18
+  EWC                        | Normal 0.93/0.68/0.78 | DDoS_UDP 0.99/1.00/1.00 | DDoS_ICMP 1.00/0.45/0.57 | DDoS_TCP 0.97/0.97/0.97 | DDoS_HTTP 0.45/0.20/0.26 | Port_Scanning 0.72/1.00/0.84 | Vulnerability_scanner 0.80/0.79/0.79 | Fingerprinting 0.20/0.69/0.31 | MITM 0.97/0.92/0.94 | SQL_injection 0.00/0.00/0.00 | XSS 1.00/0.03/0.06 | Uploading 0.68/0.18/0.28 | Password 0.22/0.92/0.35 | Backdoor 0.50/0.90/0.64 | Ransomware 0.65/0.04/0.07
+  Replay m=200               | Normal 1.00/0.24/0.38 | DDoS_UDP 1.00/1.00/1.00 | DDoS_ICMP 0.97/1.00/0.98 | DDoS_TCP 1.00/0.57/0.73 | DDoS_HTTP 0.00/0.00/0.00 | Port_Scanning 0.96/0.55/0.70 | Vulnerability_scanner 0.98/0.53/0.69 | Fingerprinting 0.83/0.50/0.62 | MITM 0.97/0.95/0.96 | SQL_injection 0.26/0.05/0.08 | XSS 0.98/0.03/0.06 | Uploading 0.61/0.05/0.09 | Password 0.19/1.00/0.32 | Backdoor 0.50/0.90/0.64 | Ransomware 0.11/0.23/0.15
+  Full retraining            | Normal 0.85/0.69/0.76 | DDoS_UDP 0.99/1.00/1.00 | DDoS_ICMP 0.97/1.00/0.98 | DDoS_TCP 0.97/0.95/0.96 | DDoS_HTTP 0.42/0.61/0.50 | Port_Scanning 0.87/1.00/0.93 | Vulnerability_scanner 0.93/0.84/0.88 | Fingerprinting 1.00/0.48/0.65 | MITM 1.00/0.92/0.95 | SQL_injection 0.34/0.57/0.42 | XSS 0.66/0.05/0.08 | Uploading 0.31/0.28/0.29 | Password 0.29/0.24/0.25 | Backdoor 0.49/0.86/0.62 | Ransomware 0.25/0.10/0.12
+  Retraining, class-balanced | Normal 1.00/0.59/0.74 | DDoS_UDP 1.00/1.00/1.00 | DDoS_ICMP 1.00/1.00/1.00 | DDoS_TCP 1.00/0.92/0.95 | DDoS_HTTP 0.42/0.61/0.49 | Port_Scanning 0.82/1.00/0.90 | Vulnerability_scanner 0.92/0.84/0.88 | Fingerprinting 0.44/0.84/0.58 | MITM 0.98/1.00/0.99 | SQL_injection 0.35/0.57/0.43 | XSS 0.64/0.09/0.14 | Uploading 0.31/0.28/0.29 | Password 0.31/0.24/0.26 | Backdoor 0.54/0.76/0.62 | Ransomware 0.44/0.33/0.35
+
+######## PART C: LwF, Edge-IIoTset
+
+===== NN  LwF (setting chosen on validation data)
+LwF grid, validation macro-F1: {'lwf_alpha1': 0.081, 'lwf_alpha10': 0.087, 'lwf_alpha100': 0.072, 'lwf_alpha1000': 0.058}
+LwF grid, test macro-F1      : {'lwf_alpha1': 0.078, 'lwf_alpha10': 0.083, 'lwf_alpha100': 0.07, 'lwf_alpha1000': 0.058}
+chosen on validation: lwf_alpha10 | the test-best strength would be lwf_alpha10 (test 0.083 against 0.083)
+LwF (lwf_alpha10)  F1 0.083±0.023  F 0.655  BWT -0.655  samples 0.20M  buf 0 rec  params 3855  teacher copy 15 KB
+-- the other strategies, same seeds (for reference)
+   Fine-tune                          F1 0.164±0.045  F 0.570  BWT -0.570
+   EWC (ewc_lam10)                    F1 0.121±0.035  F 0.628  BWT -0.628
+   Replay m=200                       F1 0.622±0.014  F 0.164  BWT -0.150
+   Full retraining                    F1 0.773±0.009  F 0.036  BWT -0.033
+-- paired tests, same seeds: mean diff [95% CI], t p, Wilcoxon p
+  LwF − finetune: -0.081 [-0.113,-0.048]  t p=0.0003  W p=0.0020
+  LwF − ewc_lam10: -0.038 [-0.064,-0.012]  t p=0.0089  W p=0.0098
+  LwF − replay_m200: -0.539 [-0.563,-0.516]  t p=0.0000  W p=0.0020
+  LwF − joint: -0.690 [-0.709,-0.672]  t p=0.0000  W p=0.0020
+-- per-class final P/R/F1 (mean over seeds)
+  LwF                        | Normal 0.00/0.00/0.00 | DDoS_UDP 0.00/0.00/0.00 | DDoS_ICMP 0.00/0.00/0.00 | DDoS_TCP 0.00/0.00/0.00 | DDoS_HTTP 0.00/0.00/0.00 | Port_Scanning 0.00/0.00/0.00 | Vulnerability_scanner 0.00/0.00/0.00 | Fingerprinting 0.34/0.18/0.15 | MITM 0.20/0.09/0.10 | SQL_injection 0.01/0.00/0.00 | XSS 0.39/0.04/0.06 | Uploading 0.20/0.02/0.03 | Password 0.16/1.00/0.28 | Backdoor 0.31/0.83/0.45 | Ransomware 0.11/0.42/0.17
+
+===== LR  LwF (setting chosen on validation data)
+LwF grid, validation macro-F1: {'lwf_alpha1': 0.411, 'lwf_alpha10': 0.364, 'lwf_alpha100': 0.223, 'lwf_alpha1000': 0.072}
+LwF grid, test macro-F1      : {'lwf_alpha1': 0.41, 'lwf_alpha10': 0.364, 'lwf_alpha100': 0.22, 'lwf_alpha1000': 0.07}
+chosen on validation: lwf_alpha1 | the test-best strength would be lwf_alpha1 (test 0.410 against 0.410)
+LwF (lwf_alpha1)  F1 0.410±0.014  F 0.308  BWT -0.308  samples 0.20M  buf 0 rec  params 675  teacher copy 3 KB
+-- the other strategies, same seeds (for reference)
+   Fine-tune                          F1 0.298±0.005  F 0.440  BWT -0.440
+   EWC (ewc_lam10000_prox1)           F1 0.523±0.028  F 0.175  BWT -0.175
+   Replay m=200                       F1 0.494±0.010  F 0.246  BWT -0.244
+   Full retraining                    F1 0.627±0.007  F 0.093  BWT -0.093
+-- paired tests, same seeds: mean diff [95% CI], t p, Wilcoxon p
+  LwF − finetune: +0.113 [+0.105,+0.121]  t p=0.0000  W p=0.0020
+  LwF − ewc_lam10000_prox1: -0.113 [-0.131,-0.095]  t p=0.0000  W p=0.0020
+  LwF − replay_m200: -0.084 [-0.093,-0.074]  t p=0.0000  W p=0.0020
+  LwF − joint: -0.216 [-0.230,-0.202]  t p=0.0000  W p=0.0020
+-- per-class final P/R/F1 (mean over seeds)
+  LwF                        | Normal 1.00/0.21/0.35 | DDoS_UDP 0.99/1.00/1.00 | DDoS_ICMP 1.00/0.65/0.78 | DDoS_TCP 1.00/0.57/0.73 | DDoS_HTTP 0.00/0.00/0.00 | Port_Scanning 1.00/0.49/0.66 | Vulnerability_scanner 0.20/0.00/0.00 | Fingerprinting 0.27/0.69/0.38 | MITM 0.97/0.92/0.94 | SQL_injection 0.33/0.08/0.13 | XSS 0.07/0.03/0.04 | Uploading 0.00/0.00/0.00 | Password 0.19/1.00/0.32 | Backdoor 0.51/0.85/0.64 | Ransomware 0.13/0.30/0.18
+
+######## PART D: Expansion, Edge-IIoTset
+
+===== NN  Expand (setting chosen on validation data)
+Expand grid, validation macro-F1: {'expand_u16': 0.078, 'expand_u64': 0.061}
+Expand grid, test macro-F1      : {'expand_u16': 0.079, 'expand_u64': 0.06}
+chosen on validation: expand_u16 | the test-best strength would be expand_u16 (test 0.079 against 0.079)
+Expand (expand_u16)  F1 0.079±0.022  F 0.656  BWT -0.656  samples 0.20M  buf 0 rec  params 7695  dense parameter count (network: units added per stage; linear model: one head per stage, allocated from the start)
+-- the other strategies, same seeds (for reference)
+   Fine-tune                          F1 0.164±0.045  F 0.570  BWT -0.570
+   EWC (ewc_lam10)                    F1 0.121±0.035  F 0.628  BWT -0.628
+   Replay m=200                       F1 0.622±0.014  F 0.164  BWT -0.150
+   Full retraining                    F1 0.773±0.009  F 0.036  BWT -0.033
+-- paired tests, same seeds: mean diff [95% CI], t p, Wilcoxon p
+  Expand − finetune: -0.085 [-0.123,-0.046]  t p=0.0008  W p=0.0020
+  Expand − ewc_lam10: -0.042 [-0.068,-0.017]  t p=0.0047  W p=0.0098
+  Expand − replay_m200: -0.544 [-0.565,-0.522]  t p=0.0000  W p=0.0020
+  Expand − joint: -0.694 [-0.712,-0.677]  t p=0.0000  W p=0.0020
+-- per-class final P/R/F1 (mean over seeds)
+  Expand                     | Normal 0.00/0.00/0.00 | DDoS_UDP 0.00/0.00/0.00 | DDoS_ICMP 0.00/0.00/0.00 | DDoS_TCP 0.00/0.00/0.00 | DDoS_HTTP 0.00/0.00/0.00 | Port_Scanning 0.00/0.00/0.00 | Vulnerability_scanner 0.00/0.00/0.00 | Fingerprinting 0.12/0.23/0.10 | MITM 0.20/0.09/0.12 | SQL_injection 0.05/0.01/0.01 | XSS 0.40/0.02/0.04 | Uploading 0.00/0.00/0.00 | Password 0.17/1.00/0.29 | Backdoor 0.30/0.83/0.43 | Ransomware 0.12/0.42/0.18
+
+===== LR  Expand (setting chosen on validation data)
+Expand grid, validation macro-F1: {'expand_u16': 0.381, 'expand_u64': 0.381}
+Expand grid, test macro-F1      : {'expand_u16': 0.381, 'expand_u64': 0.381}
+chosen on validation: expand_u16 | the test-best strength would be expand_u16 (test 0.381 against 0.381)
+Expand (expand_u16)  F1 0.381±0.006  F 0.351  BWT -0.351  samples 0.20M  buf 0 rec  params 675  dense parameter count (network: units added per stage; linear model: one head per stage, allocated from the start)
+-- the other strategies, same seeds (for reference)
+   Fine-tune                          F1 0.298±0.005  F 0.440  BWT -0.440
+   EWC (ewc_lam10000_prox1)           F1 0.523±0.028  F 0.175  BWT -0.175
+   Replay m=200                       F1 0.494±0.010  F 0.246  BWT -0.244
+   Full retraining                    F1 0.627±0.007  F 0.093  BWT -0.093
+-- paired tests, same seeds: mean diff [95% CI], t p, Wilcoxon p
+  Expand − finetune: +0.083 [+0.081,+0.086]  t p=0.0000  W p=0.0020
+  Expand − ewc_lam10000_prox1: -0.142 [-0.163,-0.122]  t p=0.0000  W p=0.0020
+  Expand − replay_m200: -0.113 [-0.120,-0.107]  t p=0.0000  W p=0.0020
+  Expand − joint: -0.246 [-0.253,-0.238]  t p=0.0000  W p=0.0020
+-- per-class final P/R/F1 (mean over seeds)
+  Expand                     | Normal 1.00/0.21/0.35 | DDoS_UDP 1.00/1.00/1.00 | DDoS_ICMP 0.00/0.00/0.00 | DDoS_TCP 1.00/0.58/0.73 | DDoS_HTTP 0.00/0.00/0.00 | Port_Scanning 0.80/0.53/0.64 | Vulnerability_scanner 1.00/0.36/0.53 | Fingerprinting 0.11/0.69/0.18 | MITM 0.97/0.92/0.94 | SQL_injection 0.36/0.08/0.14 | XSS 0.41/0.03/0.06 | Uploading 0.00/0.00/0.00 | Password 0.19/1.00/0.32 | Backdoor 0.52/0.85/0.64 | Ransomware 0.15/0.31/0.20
+
+######## E1 diagnostics, NSL-KDD
+
+===== NSL  NN   (tuned strategies: setting with the best validation macro-F1)
+strategy                                macro-F1  PR-AUC benign P benign R false alarm attacks missed  weakest classes (F1)
+Fine-tuning                        0.185±0.028   0.432    0.637    0.014       0.986          0.001  U2R 0.01, Normal 0.03, R2L 0.27
+Fine-tuning, matched samples       0.143±0.028   0.419    0.843    0.031       0.969          0.002  U2R 0.01, R2L 0.03, Normal 0.06
+EWC                                0.447±0.021   0.534    0.872    0.785       0.215          0.089  U2R 0.00, Probe 0.40, DoS 0.47
+LwF                                0.338±0.047   0.516    0.794    0.708       0.292          0.134  U2R 0.00, R2L 0.28, DoS 0.30
+Expansion                          0.231±0.032   0.539    0.848    0.152       0.848          0.020  U2R 0.00, Normal 0.25, R2L 0.25
+Replay m=50                        0.524±0.045   0.595    0.931    0.793       0.207          0.045  U2R 0.27, Probe 0.41, R2L 0.53
+Replay m=200                       0.596±0.039   0.662    0.809    0.874       0.126          0.158  U2R 0.21, R2L 0.49, Probe 0.61
+Replay m=1000                      0.641±0.025   0.664    0.740    0.915       0.085          0.244  U2R 0.34, R2L 0.44, Probe 0.71
+DER-style replay (α=2)             0.632±0.029   0.653    0.786    0.893       0.107          0.187  U2R 0.40, R2L 0.48, Probe 0.61
+Full retraining                    0.595±0.021   0.656    0.694    0.961       0.039          0.320  R2L 0.17, U2R 0.31, Probe 0.78
+Retraining, class-balanced         0.571±0.018   0.629    0.722    0.935       0.065          0.272  U2R 0.11, R2L 0.28, Probe 0.78
+-- paired differences in final macro-F1 (same seeds): mean [95% CI], t p, Wilcoxon p
+  DER-style replay (α=2)             − Replay m=200                 +0.036 [+0.008,+0.064]  t p=0.0183  W p=0.0137
+  DER-style replay (α=2)             − Fine-tuning                  +0.447 [+0.417,+0.478]  t p=0.0000  W p=0.0020
+  Replay m=200                       − Fine-tuning, matched samples +0.453 [+0.415,+0.491]  t p=0.0000  W p=0.0020
+  Fine-tuning, matched samples       − Fine-tuning                  -0.042 [-0.060,-0.025]  t p=0.0004  W p=0.0039
+  Replay m=200                       − Fine-tuning                  +0.411 [+0.377,+0.445]  t p=0.0000  W p=0.0020
+  Replay m=200                       − EWC                          +0.149 [+0.112,+0.185]  t p=0.0000  W p=0.0020
+  Replay m=200                       − LwF                          +0.258 [+0.211,+0.305]  t p=0.0000  W p=0.0020
+  Replay m=200                       − Expansion                    +0.365 [+0.341,+0.389]  t p=0.0000  W p=0.0020
+  Replay m=200                       − Full retraining              +0.001 [-0.030,+0.032]  t p=0.9285  W p=1.0000
+   (Bonferroni threshold for the main contrasts: 0.05/8 = 0.00625)
+-- per-class final precision / recall / F1 for replay m=200 (mean over seeds)
+   Normal                     P 0.81  R 0.87  F1 0.84  (test records 9711)
+   DoS                        P 0.94  R 0.74  F1 0.83  (test records 7460)
+   Probe                      P 0.50  R 0.77  F1 0.61  (test records 2421)
+   R2L                        P 0.64  R 0.40  F1 0.49  (test records 2885)
+   U2R                        P 0.17  R 0.49  F1 0.21  (test records 67)
+
+===== NSL  LR   (tuned strategies: setting with the best validation macro-F1)
+strategy                                macro-F1  PR-AUC benign P benign R false alarm attacks missed  weakest classes (F1)
+Fine-tuning                        0.508±0.001   0.665    0.744    0.871       0.129          0.227  U2R 0.15, R2L 0.48, Probe 0.50
+Fine-tuning, matched samples       0.447±0.003   0.632    0.779    0.852       0.148          0.183  U2R 0.06, R2L 0.33, Probe 0.48
+EWC                                0.600±0.019   0.613    0.664    0.930       0.070          0.356  R2L 0.18, U2R 0.52, Probe 0.66
+LwF                                0.430±0.036   0.520    0.725    0.904       0.096          0.261  U2R 0.02, R2L 0.27, Probe 0.49
+Expansion                          0.615±0.004   0.649    0.722    0.889       0.111          0.260  U2R 0.49, R2L 0.50, Probe 0.56
+Replay m=50                        0.664±0.035   0.667    0.737    0.873       0.127          0.237  U2R 0.51, R2L 0.55, Probe 0.65
+Replay m=200                       0.674±0.017   0.660    0.723    0.901       0.099          0.262  U2R 0.46, R2L 0.50, Probe 0.73
+Replay m=1000                      0.641±0.015   0.648    0.701    0.915       0.085          0.296  R2L 0.39, U2R 0.40, Probe 0.74
+DER-style replay (α=0.1)           0.675±0.016   0.668    0.716    0.905       0.095          0.271  U2R 0.46, R2L 0.52, Probe 0.74
+Full retraining                    0.503±0.016   0.557    0.650    0.928       0.072          0.378  R2L 0.01, U2R 0.15, Probe 0.71
+Retraining, class-balanced         0.600±0.027   0.639    0.756    0.904       0.096          0.221  U2R 0.14, R2L 0.43, Probe 0.72
+-- paired differences in final macro-F1 (same seeds): mean [95% CI], t p, Wilcoxon p
+  DER-style replay (α=0.1)           − Replay m=200                 +0.001 [-0.005,+0.007]  t p=0.7101  W p=1.0000
+  DER-style replay (α=0.1)           − Fine-tuning                  +0.167 [+0.155,+0.179]  t p=0.0000  W p=0.0020
+  Replay m=200                       − Fine-tuning, matched samples +0.227 [+0.215,+0.239]  t p=0.0000  W p=0.0020
+  Fine-tuning, matched samples       − Fine-tuning                  -0.061 [-0.063,-0.059]  t p=0.0000  W p=0.0020
+  Replay m=200                       − Fine-tuning                  +0.166 [+0.154,+0.178]  t p=0.0000  W p=0.0020
+  Replay m=200                       − EWC                          +0.074 [+0.051,+0.098]  t p=0.0000  W p=0.0020
+  Replay m=200                       − LwF                          +0.244 [+0.219,+0.270]  t p=0.0000  W p=0.0020
+  Replay m=200                       − Expansion                    +0.060 [+0.047,+0.072]  t p=0.0000  W p=0.0020
+  Replay m=200                       − Full retraining              +0.172 [+0.156,+0.187]  t p=0.0000  W p=0.0020
+   (Bonferroni threshold for the main contrasts: 0.05/8 = 0.00625)
+-- per-class final precision / recall / F1 for replay m=200 (mean over seeds)
+   Normal                     P 0.72  R 0.90  F1 0.80  (test records 9711)
+   DoS                        P 0.96  R 0.80  F1 0.87  (test records 7460)
+   Probe                      P 0.66  R 0.82  F1 0.73  (test records 2421)
+   R2L                        P 0.88  R 0.35  F1 0.50  (test records 2885)
+   U2R                        P 0.53  R 0.42  F1 0.46  (test records 67)
+
+######## E1 diagnostics, CICIoT2023
+
+===== CICIOT  NN   (tuned strategies: setting with the best validation macro-F1)
+strategy                                macro-F1  PR-AUC benign P benign R false alarm attacks missed  weakest classes (F1)
+Fine-tuning                        0.078±0.021   0.332    0.000    0.000       1.000          0.000  Benign_Final 0.00, DDoS-ICMP_Flood 0.00, DDoS-UDP_Flood 0.00
+Fine-tuning, matched samples       0.067±0.026   0.313    0.000    0.000       1.000          0.000  Benign_Final 0.00, DDoS-ICMP_Flood 0.00, DDoS-UDP_Flood 0.00
+EWC                                0.144±0.041   0.364    0.000    0.000       1.000          0.000  Benign_Final 0.00, DDoS-ICMP_Flood 0.00, DDoS-UDP_Flood 0.00
+LwF                                0.050±0.012   0.275    0.000    0.000       1.000          0.000  Benign_Final 0.00, DDoS-ICMP_Flood 0.00, DDoS-UDP_Flood 0.00
+Expansion                          0.034±0.003   0.351    0.000    0.000       1.000          0.000  Benign_Final 0.00, DDoS-ICMP_Flood 0.00, DDoS-UDP_Flood 0.00
+Replay m=50                        0.468±0.008   0.544    0.000    0.000       1.000          0.000  Benign_Final 0.00, MITM-ArpSpoofing 0.00, DNS_Spoofing 0.00
+Replay m=200                       0.491±0.007   0.574    0.293    0.005       0.995          0.000  VulnerabilityScan 0.00, Uploading_Attack 0.01, Benign_Final 0.01
+Replay m=1000                      0.546±0.012   0.601    0.450    0.368       0.632          0.015  Uploading_Attack 0.01, Recon-OSScan 0.04, VulnerabilityScan 0.05
+DER-style replay (α=0.1)           0.490±0.012   0.569    0.221    0.001       0.999          0.000  VulnerabilityScan 0.00, Benign_Final 0.00, Uploading_Attack 0.00
+Full retraining                    0.542±0.011   0.596    0.349    0.512       0.488          0.032  Uploading_Attack 0.01, Recon-OSScan 0.13, Backdoor_Malware 0.13
+Retraining, class-balanced         0.546±0.011   0.594    0.367    0.483       0.517          0.028  Recon-OSScan 0.10, Uploading_Attack 0.14, Backdoor_Malware 0.16
+-- paired differences in final macro-F1 (same seeds): mean [95% CI], t p, Wilcoxon p
+  DER-style replay (α=0.1)           − Replay m=200                 -0.001 [-0.007,+0.005]  t p=0.7785  W p=0.8457
+  DER-style replay (α=0.1)           − Fine-tuning                  +0.412 [+0.400,+0.424]  t p=0.0000  W p=0.0020
+  Replay m=200                       − Fine-tuning, matched samples +0.424 [+0.406,+0.441]  t p=0.0000  W p=0.0020
+  Fine-tuning, matched samples       − Fine-tuning                  -0.011 [-0.019,-0.003]  t p=0.0133  W p=0.0020
+  Replay m=200                       − Fine-tuning                  +0.413 [+0.398,+0.427]  t p=0.0000  W p=0.0020
+  Replay m=200                       − EWC                          +0.347 [+0.317,+0.377]  t p=0.0000  W p=0.0020
+  Replay m=200                       − LwF                          +0.441 [+0.432,+0.449]  t p=0.0000  W p=0.0020
+  Replay m=200                       − Expansion                    +0.457 [+0.452,+0.462]  t p=0.0000  W p=0.0020
+  Replay m=200                       − Full retraining              -0.051 [-0.062,-0.040]  t p=0.0000  W p=0.0020
+   (Bonferroni threshold for the main contrasts: 0.05/8 = 0.00625)
+-- per-class final precision / recall / F1 for replay m=200 (mean over seeds)
+   Benign_Final               P 0.29  R 0.01  F1 0.01  (test records 1499)
+   DDoS-ICMP_Flood            P 1.00  R 1.00  F1 1.00  (test records 1415)
+   DDoS-UDP_Flood             P 0.66  R 0.68  F1 0.65  (test records 1395)
+   DDoS-SYN_Flood             P 0.41  R 0.34  F1 0.33  (test records 1311)
+   DDoS-TCP_Flood             P 0.61  R 0.51  F1 0.49  (test records 1306)
+   DDoS-ACK_Fragmentation     P 0.99  R 0.98  F1 0.99  (test records 1500)
+   DDoS-HTTP_Flood            P 0.84  R 0.70  F1 0.76  (test records 1500)
+   DDoS-ICMP_Fragmentation    P 1.00  R 0.98  F1 0.99  (test records 1499)
+   DDoS-PSHACK_FLOOD          P 0.99  R 1.00  F1 0.99  (test records 1445)
+   DDoS-RSTFINFLOOD           P 1.00  R 1.00  F1 1.00  (test records 1430)
+   DDoS-SlowLoris             P 0.87  R 0.93  F1 0.90  (test records 1500)
+   DDoS-SynonymousIP_Flood    P 0.44  R 0.58  F1 0.46  (test records 1315)
+   DDoS-UDP_Fragmentation     P 0.99  R 0.98  F1 0.98  (test records 1500)
+   DoS-HTTP_Flood             P 0.74  R 0.84  F1 0.79  (test records 1499)
+   DoS-SYN_Flood              P 0.56  R 0.34  F1 0.38  (test records 1330)
+   DoS-TCP_Flood              P 0.58  R 0.61  F1 0.54  (test records 1321)
+   DoS-UDP_Flood              P 0.67  R 0.63  F1 0.63  (test records 1417)
+   Mirai-greeth_flood         P 0.75  R 0.53  F1 0.52  (test records 1500)
+   Mirai-greip_flood          P 0.65  R 0.68  F1 0.59  (test records 1500)
+   Mirai-udpplain             P 1.00  R 0.99  F1 0.99  (test records 1498)
+   Recon-HostDiscovery        P 0.67  R 0.46  F1 0.55  (test records 1491)
+   Recon-OSScan               P 0.28  R 0.01  F1 0.02  (test records 1488)
+   Recon-PingSweep            P 0.72  R 0.07  F1 0.13  (test records 678)
+   Recon-PortScan             P 0.54  R 0.16  F1 0.25  (test records 1484)
+   VulnerabilityScan          P 0.24  R 0.00  F1 0.00  (test records 1498)
+   MITM-ArpSpoofing           P 0.83  R 0.03  F1 0.06  (test records 1411)
+   DNS_Spoofing               P 0.69  R 0.07  F1 0.12  (test records 1478)
+   BrowserHijacking           P 0.18  R 0.59  F1 0.28  (test records 1470)
+   CommandInjection           P 0.26  R 0.43  F1 0.32  (test records 1494)
+   DictionaryBruteForce       P 0.26  R 0.53  F1 0.34  (test records 1498)
+   SqlInjection               P 0.21  R 0.67  F1 0.32  (test records 1499)
+   Uploading_Attack           P 0.06  R 0.01  F1 0.01  (test records 376)
+   XSS                        P 0.14  R 0.21  F1 0.16  (test records 1152)
+   Backdoor_Malware           P 0.20  R 0.11  F1 0.14  (test records 961)
+   where true Benign flows go (replay m=200, mean share): BrowserHijacking 0.36, DictionaryBruteForce 0.24, SqlInjection 0.16, CommandInjection 0.11
+   which classes are labelled Benign (share of all flows predicted Benign): Benign_Final 0.50, Recon-OSScan 0.10, DNS_Spoofing 0.08, MITM-ArpSpoofing 0.08
+
+===== CICIOT  LR   (tuned strategies: setting with the best validation macro-F1)
+strategy                                macro-F1  PR-AUC benign P benign R false alarm attacks missed  weakest classes (F1)
+Fine-tuning                        0.274±0.005   0.428    0.000    0.000       1.000          0.000  Benign_Final 0.00, DDoS-ICMP_Flood 0.00, DDoS-UDP_Flood 0.00
+Fine-tuning, matched samples       0.275±0.005   0.418    0.000    0.000       1.000          0.000  Benign_Final 0.00, DDoS-ICMP_Flood 0.00, DDoS-UDP_Flood 0.00
+EWC                                0.346±0.007   0.460    0.039    0.003       0.997          0.001  DDoS-SYN_Flood 0.00, DDoS-UDP_Flood 0.00, DDoS-TCP_Flood 0.00
+LwF                                0.305±0.005   0.458    0.000    0.000       1.000          0.000  Benign_Final 0.00, DDoS-UDP_Flood 0.00, DDoS-SYN_Flood 0.00
+Expansion                          0.321±0.005   0.451    0.000    0.000       1.000          0.000  Benign_Final 0.00, DDoS-UDP_Flood 0.00, DDoS-SYN_Flood 0.00
+Replay m=50                        0.432±0.005   0.497    0.000    0.000       1.000          0.000  Benign_Final 0.00, Uploading_Attack 0.00, Recon-OSScan 0.00
+Replay m=200                       0.465±0.003   0.527    0.178    0.001       0.999          0.000  VulnerabilityScan 0.00, Uploading_Attack 0.00, Recon-OSScan 0.00
+Replay m=1000                      0.500±0.004   0.544    0.381    0.236       0.764          0.013  Uploading_Attack 0.00, VulnerabilityScan 0.00, Recon-OSScan 0.01
+DER-style replay (α=0.1)           0.445±0.007   0.532    0.321    0.004       0.996          0.000  VulnerabilityScan 0.00, Uploading_Attack 0.00, Recon-OSScan 0.00
+Full retraining                    0.509±0.002   0.543    0.232    0.480       0.520          0.053  Uploading_Attack 0.00, Backdoor_Malware 0.04, Recon-OSScan 0.06
+Retraining, class-balanced         0.511±0.003   0.544    0.265    0.434       0.566          0.040  Recon-OSScan 0.05, XSS 0.07, Backdoor_Malware 0.10
+-- paired differences in final macro-F1 (same seeds): mean [95% CI], t p, Wilcoxon p
+  DER-style replay (α=0.1)           − Replay m=200                 -0.020 [-0.025,-0.015]  t p=0.0000  W p=0.0020
+  DER-style replay (α=0.1)           − Fine-tuning                  +0.171 [+0.167,+0.176]  t p=0.0000  W p=0.0020
+  Replay m=200                       − Fine-tuning, matched samples +0.190 [+0.186,+0.194]  t p=0.0000  W p=0.0020
+  Fine-tuning, matched samples       − Fine-tuning                  +0.001 [-0.004,+0.007]  t p=0.5942  W p=0.6250
+  Replay m=200                       − Fine-tuning                  +0.192 [+0.189,+0.194]  t p=0.0000  W p=0.0020
+  Replay m=200                       − EWC                          +0.119 [+0.114,+0.125]  t p=0.0000  W p=0.0020
+  Replay m=200                       − LwF                          +0.160 [+0.157,+0.163]  t p=0.0000  W p=0.0020
+  Replay m=200                       − Expansion                    +0.144 [+0.141,+0.148]  t p=0.0000  W p=0.0020
+  Replay m=200                       − Full retraining              -0.043 [-0.046,-0.041]  t p=0.0000  W p=0.0020
+   (Bonferroni threshold for the main contrasts: 0.05/8 = 0.00625)
+-- per-class final precision / recall / F1 for replay m=200 (mean over seeds)
+   Benign_Final               P 0.18  R 0.00  F1 0.00  (test records 1499)
+   DDoS-ICMP_Flood            P 0.99  R 1.00  F1 1.00  (test records 1415)
+   DDoS-UDP_Flood             P 0.59  R 0.57  F1 0.57  (test records 1395)
+   DDoS-SYN_Flood             P 0.35  R 0.25  F1 0.25  (test records 1311)
+   DDoS-TCP_Flood             P 0.56  R 0.61  F1 0.58  (test records 1306)
+   DDoS-ACK_Fragmentation     P 0.99  R 0.97  F1 0.98  (test records 1500)
+   DDoS-HTTP_Flood            P 0.74  R 0.69  F1 0.71  (test records 1500)
+   DDoS-ICMP_Fragmentation    P 1.00  R 0.98  F1 0.99  (test records 1499)
+   DDoS-PSHACK_FLOOD          P 0.98  R 0.99  F1 0.98  (test records 1445)
+   DDoS-RSTFINFLOOD           P 1.00  R 1.00  F1 1.00  (test records 1430)
+   DDoS-SlowLoris             P 0.85  R 0.81  F1 0.83  (test records 1500)
+   DDoS-SynonymousIP_Flood    P 0.42  R 0.75  F1 0.52  (test records 1315)
+   DDoS-UDP_Fragmentation     P 0.99  R 0.98  F1 0.99  (test records 1500)
+   DoS-HTTP_Flood             P 0.70  R 0.78  F1 0.74  (test records 1499)
+   DoS-SYN_Flood              P 0.60  R 0.26  F1 0.35  (test records 1330)
+   DoS-TCP_Flood              P 0.57  R 0.51  F1 0.53  (test records 1321)
+   DoS-UDP_Flood              P 0.58  R 0.61  F1 0.59  (test records 1417)
+   Mirai-greeth_flood         P 0.59  R 0.55  F1 0.52  (test records 1500)
+   Mirai-greip_flood          P 0.58  R 0.54  F1 0.51  (test records 1500)
+   Mirai-udpplain             P 0.99  R 0.99  F1 0.99  (test records 1498)
+   Recon-HostDiscovery        P 0.54  R 0.49  F1 0.51  (test records 1491)
+   Recon-OSScan               P 0.07  R 0.00  F1 0.00  (test records 1488)
+   Recon-PingSweep            P 0.72  R 0.06  F1 0.12  (test records 678)
+   Recon-PortScan             P 0.56  R 0.09  F1 0.15  (test records 1484)
+   VulnerabilityScan          P 0.00  R 0.00  F1 0.00  (test records 1498)
+   MITM-ArpSpoofing           P 0.13  R 0.00  F1 0.00  (test records 1411)
+   DNS_Spoofing               P 0.22  R 0.00  F1 0.01  (test records 1478)
+   BrowserHijacking           P 0.16  R 0.59  F1 0.25  (test records 1470)
+   CommandInjection           P 0.27  R 0.39  F1 0.32  (test records 1494)
+   DictionaryBruteForce       P 0.29  R 0.43  F1 0.35  (test records 1498)
+   SqlInjection               P 0.18  R 0.70  F1 0.29  (test records 1499)
+   Uploading_Attack           P 0.00  R 0.00  F1 0.00  (test records 376)
+   XSS                        P 0.13  R 0.18  F1 0.15  (test records 1152)
+   Backdoor_Malware           P 0.07  R 0.04  F1 0.05  (test records 961)
+
+######## E1 diagnostics, Edge-IIoTset
+
+===== EDGE  NN   (tuned strategies: setting with the best validation macro-F1)
+strategy                                macro-F1  PR-AUC benign P benign R false alarm attacks missed  weakest classes (F1)
+Fine-tuning                        0.164±0.045   0.483    0.200    0.022       0.978          0.000  DDoS_ICMP 0.00, DDoS_HTTP 0.00, Port_Scanning 0.00
+Fine-tuning, matched samples       0.150±0.037   0.479    0.200    0.022       0.978          0.000  DDoS_ICMP 0.00, DDoS_HTTP 0.00, Port_Scanning 0.00
+EWC                                0.121±0.035   0.493    0.000    0.000       1.000          0.000  Normal 0.00, DDoS_ICMP 0.00, Port_Scanning 0.00
+LwF                                0.083±0.023   0.461    0.000    0.000       1.000          0.000  Normal 0.00, DDoS_UDP 0.00, DDoS_ICMP 0.00
+Expansion                          0.079±0.022   0.397    0.000    0.000       1.000          0.000  Normal 0.00, DDoS_UDP 0.00, DDoS_ICMP 0.00
+Replay m=50                        0.499±0.008   0.661    1.000    0.232       0.768          0.000  DDoS_HTTP 0.00, Uploading 0.03, SQL_injection 0.08
+Replay m=200                       0.622±0.014   0.732    1.000    0.446       0.554          0.000  XSS 0.10, SQL_injection 0.13, DDoS_HTTP 0.16
+Replay m=1000                      0.743±0.006   0.827    0.998    0.951       0.049          0.000  XSS 0.27, SQL_injection 0.28, Password 0.42
+DER-style replay (α=0.1)           0.621±0.011   0.734    1.000    0.464       0.536          0.000  XSS 0.09, DDoS_HTTP 0.12, SQL_injection 0.15
+Full retraining                    0.773±0.009   0.826    0.973    0.985       0.015          0.002  Password 0.41, XSS 0.51, Uploading 0.53
+Retraining, class-balanced         0.758±0.009   0.823    0.995    0.962       0.038          0.000  Password 0.39, XSS 0.48, Uploading 0.52
+-- paired differences in final macro-F1 (same seeds): mean [95% CI], t p, Wilcoxon p
+  DER-style replay (α=0.1)           − Replay m=200                 -0.002 [-0.008,+0.005]  t p=0.6129  W p=0.7695
+  DER-style replay (α=0.1)           − Fine-tuning                  +0.457 [+0.421,+0.493]  t p=0.0000  W p=0.0020
+  Replay m=200                       − Fine-tuning, matched samples +0.472 [+0.443,+0.501]  t p=0.0000  W p=0.0020
+  Fine-tuning, matched samples       − Fine-tuning                  -0.013 [-0.028,+0.001]  t p=0.0687  W p=0.1309
+  Replay m=200                       − Fine-tuning                  +0.459 [+0.424,+0.494]  t p=0.0000  W p=0.0020
+  Replay m=200                       − EWC                          +0.501 [+0.472,+0.530]  t p=0.0000  W p=0.0020
+  Replay m=200                       − LwF                          +0.539 [+0.516,+0.563]  t p=0.0000  W p=0.0020
+  Replay m=200                       − Expansion                    +0.544 [+0.522,+0.565]  t p=0.0000  W p=0.0020
+  Replay m=200                       − Full retraining              -0.151 [-0.166,-0.135]  t p=0.0000  W p=0.0020
+   (Bonferroni threshold for the main contrasts: 0.05/8 = 0.00625)
+-- per-class final precision / recall / F1 for replay m=200 (mean over seeds)
+   Normal                     P 1.00  R 0.45  F1 0.62  (test records 1493)
+   DDoS_UDP                   P 1.00  R 1.00  F1 1.00  (test records 1499)
+   DDoS_ICMP                  P 1.00  R 0.99  F1 1.00  (test records 1462)
+   DDoS_TCP                   P 1.00  R 0.99  F1 0.99  (test records 1500)
+   DDoS_HTTP                  P 0.80  R 0.10  F1 0.16  (test records 1482)
+   Port_Scanning              P 0.98  R 0.97  F1 0.97  (test records 1329)
+   Vulnerability_scanner      P 0.98  R 0.74  F1 0.84  (test records 1498)
+   Fingerprinting             P 0.94  R 0.69  F1 0.79  (test records 255)
+   MITM                       P 0.98  R 1.00  F1 0.99  (test records 107)
+   SQL_injection              P 0.55  R 0.08  F1 0.13  (test records 1490)
+   XSS                        P 0.71  R 0.06  F1 0.10  (test records 1426)
+   Uploading                  P 0.94  R 0.20  F1 0.32  (test records 1492)
+   Password                   P 0.22  R 1.00  F1 0.35  (test records 1492)
+   Backdoor                   P 0.54  R 0.82  F1 0.65  (test records 1452)
+   Ransomware                 P 0.39  R 0.44  F1 0.41  (test records 1331)
+   where true Benign flows go (replay m=200, mean share): Normal 0.45, Ransomware 0.37, Backdoor 0.19, MITM 0.00
+   which classes are labelled Benign (share of all flows predicted Benign): Normal 1.00, Vulnerability_scanner 0.00, DDoS_ICMP 0.00, DDoS_UDP 0.00
+
+===== EDGE  LR   (tuned strategies: setting with the best validation macro-F1)
+strategy                                macro-F1  PR-AUC benign P benign R false alarm attacks missed  weakest classes (F1)
+Fine-tuning                        0.298±0.005   0.558    1.000    0.214       0.786          0.000  DDoS_ICMP 0.00, DDoS_HTTP 0.00, Vulnerability_scanner 0.00
+Fine-tuning, matched samples       0.298±0.006   0.553    1.000    0.214       0.786          0.000  DDoS_ICMP 0.00, DDoS_HTTP 0.00, Vulnerability_scanner 0.00
+EWC                                0.523±0.028   0.667    0.935    0.675       0.325          0.005  SQL_injection 0.00, XSS 0.06, Ransomware 0.07
+LwF                                0.410±0.014   0.587    1.000    0.214       0.786          0.000  DDoS_HTTP 0.00, Uploading 0.00, Vulnerability_scanner 0.00
+Expansion                          0.381±0.006   0.614    1.000    0.214       0.786          0.000  DDoS_ICMP 0.00, DDoS_HTTP 0.00, Uploading 0.00
+Replay m=50                        0.475±0.005   0.611    1.000    0.215       0.785          0.000  DDoS_HTTP 0.00, Uploading 0.01, XSS 0.06
+Replay m=200                       0.494±0.010   0.672    1.000    0.237       0.763          0.000  DDoS_HTTP 0.00, XSS 0.06, SQL_injection 0.08
+Replay m=1000                      0.599±0.015   0.713    1.000    0.428       0.572          0.000  XSS 0.07, Ransomware 0.18, SQL_injection 0.22
+DER-style replay (α=0.5)           0.546±0.011   0.676    1.000    0.306       0.694          0.000  DDoS_HTTP 0.00, XSS 0.06, SQL_injection 0.14
+Full retraining                    0.627±0.007   0.712    0.852    0.685       0.315          0.010  XSS 0.08, Ransomware 0.12, Password 0.25
+Retraining, class-balanced         0.641±0.012   0.716    0.997    0.587       0.413          0.000  XSS 0.14, Password 0.26, Uploading 0.29
+-- paired differences in final macro-F1 (same seeds): mean [95% CI], t p, Wilcoxon p
+  DER-style replay (α=0.5)           − Replay m=200                 +0.051 [+0.044,+0.059]  t p=0.0000  W p=0.0020
+  DER-style replay (α=0.5)           − Fine-tuning                  +0.248 [+0.241,+0.256]  t p=0.0000  W p=0.0020
+  Replay m=200                       − Fine-tuning, matched samples +0.197 [+0.188,+0.206]  t p=0.0000  W p=0.0020
+  Fine-tuning, matched samples       − Fine-tuning                  +0.000 [-0.006,+0.006]  t p=0.9853  W p=1.0000
+  Replay m=200                       − Fine-tuning                  +0.197 [+0.191,+0.203]  t p=0.0000  W p=0.0020
+  Replay m=200                       − EWC                          -0.029 [-0.048,-0.010]  t p=0.0078  W p=0.0098
+  Replay m=200                       − LwF                          +0.084 [+0.074,+0.093]  t p=0.0000  W p=0.0020
+  Replay m=200                       − Expansion                    +0.113 [+0.107,+0.120]  t p=0.0000  W p=0.0020
+  Replay m=200                       − Full retraining              -0.132 [-0.139,-0.125]  t p=0.0000  W p=0.0020
+   (Bonferroni threshold for the main contrasts: 0.05/8 = 0.00625)
+-- per-class final precision / recall / F1 for replay m=200 (mean over seeds)
+   Normal                     P 1.00  R 0.24  F1 0.38  (test records 1493)
+   DDoS_UDP                   P 1.00  R 1.00  F1 1.00  (test records 1499)
+   DDoS_ICMP                  P 0.97  R 1.00  F1 0.98  (test records 1462)
+   DDoS_TCP                   P 1.00  R 0.57  F1 0.73  (test records 1500)
+   DDoS_HTTP                  P 0.00  R 0.00  F1 0.00  (test records 1482)
+   Port_Scanning              P 0.96  R 0.55  F1 0.70  (test records 1329)
+   Vulnerability_scanner      P 0.98  R 0.53  F1 0.69  (test records 1498)
+   Fingerprinting             P 0.83  R 0.50  F1 0.62  (test records 255)
+   MITM                       P 0.97  R 0.95  F1 0.96  (test records 107)
+   SQL_injection              P 0.26  R 0.05  F1 0.08  (test records 1490)
+   XSS                        P 0.98  R 0.03  F1 0.06  (test records 1426)
+   Uploading                  P 0.61  R 0.05  F1 0.09  (test records 1492)
+   Password                   P 0.19  R 1.00  F1 0.32  (test records 1492)
+   Backdoor                   P 0.50  R 0.90  F1 0.64  (test records 1452)
+   Ransomware                 P 0.11  R 0.23  F1 0.15  (test records 1331)
+
+######## E2 measured cost, NSL-KDD
+
+===== NSL  measured cost per run (one process at a time; mean over seeds)
+strategy                           kind run time s  train s infer ms/1k peak extra MB samples M  model KB retained data MB validation MB extras KB total MB
+Fine-tuning                        nn          3.4      3.0        1.45            36      0.57        33             0.00          6.15         0     6.18
+Fine-tuning, matched samples       nn          3.2      2.8        1.45            36      0.57        33             0.00          6.15         0     6.18
+EWC                                nn          3.5      3.0        1.57            37      0.57        33             0.00          6.15        66     6.25
+LwF                                nn          3.5      3.1        1.50            36      0.57        33             0.00          6.15        33     6.21
+Expansion                          nn          4.7      4.2        1.83            36      0.57        57             0.00          6.15         0     6.21
+Replay m=50                        nn          3.4      3.0        1.49            36      0.57        33             0.12          6.15         0     6.30
+Replay m=200                       nn          3.5      3.0        1.58            36      0.58        33             0.41          6.15         0     6.59
+Replay m=1000                      nn          3.6      3.2        1.46            36      0.61        33             1.92          6.15         0     8.10
+DER-style replay (α=0.5)           nn          3.2      2.8        1.48            36      0.58        33             0.41          6.15         0     6.59
+Full retraining                    nn         10.2      9.8        1.46            36      2.21        33            55.33          6.15         0    61.51
+Retraining, class-balanced         nn         11.5     11.1        1.47            36      2.21        33            55.33          6.15         0    61.51
+Fine-tuning                        lr          0.7      0.5        0.58            21      0.57         2             0.00          6.15         0     6.15
+Fine-tuning, matched samples       lr          0.7      0.5        0.54            22      0.57         2             0.00          6.15         0     6.15
+EWC                                lr          0.7      0.5        0.54            22      0.57         2             0.00          6.15         5     6.16
+LwF                                lr          0.8      0.6        0.57            21      0.57         2             0.00          6.15         2     6.15
+Expansion                          lr          0.7      0.6        0.54            22      0.57         2             0.00          6.15         0     6.15
+Replay m=50                        lr          0.7      0.5        0.57            21      0.57         2             0.12          6.15         0     6.27
+Replay m=200                       lr          0.7      0.5        0.55            21      0.58         2             0.41          6.15         0     6.56
+Replay m=1000                      lr          0.7      0.6        0.55            21      0.61         2             1.92          6.15         0     8.07
+DER-style replay (α=0.5)           lr          0.7      0.5        0.57            21      0.58         2             0.41          6.15         0     6.56
+Full retraining                    lr          2.2      2.0        0.54            21      2.21         2            55.33          6.15         0    61.48
+Retraining, class-balanced         lr          2.3      2.1        0.58            22      2.21         2            55.33          6.15         0    61.48
+   run time includes evaluation after every stage; model/retained/validation/extras are the analytic account (float32); peak extra MB is the measured process peak above the loaded data.
+
+######## E2 measured cost, CICIoT2023
+
+===== CICIOT  measured cost per run (one process at a time; mean over seeds)
+strategy                           kind run time s  train s infer ms/1k peak extra MB samples M  model KB retained data MB validation MB extras KB total MB
+Fine-tuning                        nn          3.0      1.9        1.94            51      0.49        19             0.00          1.70         0     1.72
+Fine-tuning, matched samples       nn          3.3      2.2        2.15            51      0.57        19             0.00          1.70         0     1.72
+EWC                                nn          3.2      2.0        2.04            51      0.49        19             0.00          1.70        38     1.76
+LwF                                nn          4.2      3.1        2.02            51      0.49        19             0.00          1.70        19     1.74
+Expansion                          nn          4.2      2.9        2.73           187      0.49        38             0.00          1.70         0     1.74
+Replay m=50                        nn          3.0      1.9        1.95            51      0.51        19             0.27          1.70         0     1.98
+Replay m=200                       nn          3.3      2.1        2.06            51      0.55        19             1.06          1.70         0     2.78
+Replay m=1000                      nn          4.2      3.1        2.01            51      0.81        19             5.27          1.70         0     6.99
+DER-style replay (α=0.5)           nn          3.5      2.4        1.84            69      0.55        19             1.06          1.70         0     2.78
+Full retraining                    nn          6.6      5.4        1.94            51      1.46        19            15.28          1.70         0    17.00
+Retraining, class-balanced         nn          6.8      5.6        2.14            51      1.46        19            15.28          1.70         0    17.00
+Fine-tuning                        lr          1.3      0.6        0.48            20      0.49         5             0.00          1.70         0     1.70
+Fine-tuning, matched samples       lr          1.4      0.7        0.47            20      0.57         5             0.00          1.70         0     1.70
+EWC                                lr          1.4      0.6        0.49            20      0.49         5             0.00          1.70        11     1.71
+LwF                                lr          1.8      1.1        0.49            20      0.49         5             0.00          1.70         5     1.71
+Expansion                          lr          1.3      0.6        0.47            20      0.49         5             0.00          1.70         0     1.70
+Replay m=50                        lr          1.3      0.6        0.48            20      0.51         5             0.27          1.70         0     1.97
+Replay m=200                       lr          1.3      0.6        0.47            20      0.55         5             1.06          1.70         0     2.76
+Replay m=1000                      lr          1.6      0.9        0.48            20      0.81         5             5.27          1.70         0     6.97
+DER-style replay (α=0.5)           lr          1.6      0.8        0.49            20      0.55         5             1.06          1.70         0     2.76
+Full retraining                    lr          2.2      1.5        0.49            20      1.46         5            15.28          1.70         0    16.99
+Retraining, class-balanced         lr          2.4      1.7        0.49            20      1.46         5            15.28          1.70         0    16.99
+   run time includes evaluation after every stage; model/retained/validation/extras are the analytic account (float32); peak extra MB is the measured process peak above the loaded data.
+
+######## E2 measured cost, Edge-IIoTset
+
+===== EDGE  measured cost per run (one process at a time; mean over seeds)
+strategy                           kind run time s  train s infer ms/1k peak extra MB samples M  model KB retained data MB validation MB extras KB total MB
+Fine-tuning                        nn          1.1      0.8        1.07            24      0.20        15             0.00          0.79         0     0.81
+Fine-tuning, matched samples       nn          1.2      0.8        1.08            24      0.23        15             0.00          0.79         0     0.81
+EWC                                nn          1.2      0.8        1.09            25      0.20        15             0.00          0.79        31     0.84
+LwF                                nn          1.4      1.1        1.09            24      0.20        15             0.00          0.79        15     0.82
+Expansion                          nn          1.6      1.1        1.93            34      0.20        31             0.00          0.79         0     0.82
+Replay m=50                        nn          1.1      0.8        1.08            24      0.21        15             0.13          0.79         0     0.94
+Replay m=200                       nn          1.2      0.9        1.07            24      0.23        15             0.53          0.79         0     1.34
+Replay m=1000                      nn          1.6      1.2        1.15            24      0.34        15             2.42          0.79         0     3.23
+DER-style replay (α=0.5)           nn          1.3      0.9        1.10            24      0.23        15             0.53          0.79         0     1.34
+Full retraining                    nn          2.4      2.0        1.08            24      0.61        15             7.14          0.79         0     7.94
+Retraining, class-balanced         nn          2.5      2.1        1.23            24      0.61        15             7.14          0.79         0     7.94
+Fine-tuning                        lr          0.4      0.2        0.31            11      0.20         3             0.00          0.79         0     0.80
+Fine-tuning, matched samples       lr          0.5      0.3        0.31            12      0.23         3             0.00          0.79         0     0.80
+EWC                                lr          0.5      0.3        0.32            12      0.20         3             0.00          0.79         5     0.80
+LwF                                lr          0.6      0.4        0.31            11      0.20         3             0.00          0.79         3     0.80
+Expansion                          lr          0.5      0.3        0.33            12      0.20         3             0.00          0.79         0     0.80
+Replay m=50                        lr          0.5      0.2        0.31            11      0.21         3             0.13          0.79         0     0.93
+Replay m=200                       lr          0.5      0.3        0.31            11      0.23         3             0.53          0.79         0     1.32
+Replay m=1000                      lr          0.6      0.4        0.32            11      0.34         3             2.42          0.79         0     3.22
+DER-style replay (α=0.5)           lr          0.6      0.4        0.31            11      0.23         3             0.53          0.79         0     1.32
+Full retraining                    lr          0.8      0.6        0.31            11      0.61         3             7.14          0.79         0     7.93
+Retraining, class-balanced         lr          0.9      0.7        0.31            12      0.61         3             7.14          0.79         0     7.93
+   run time includes evaluation after every stage; model/retained/validation/extras are the analytic account (float32); peak extra MB is the measured process peak above the loaded data.
+
+######## E3 deeper networks, NSL-KDD
+
+===== NSL  deeper networks
+-- nn2
+   Fine-tuning                        macro-F1 0.059±0.018  samples 0.57M
+   Replay m=200                       macro-F1 0.590±0.028  samples 0.58M
+   Replay m=1000                      macro-F1 0.644±0.035  samples 0.61M
+   DER-style replay (α=0.5)           macro-F1 0.621±0.050  samples 0.58M
+   Full retraining                    macro-F1 0.603±0.023  samples 2.21M
+      Replay m=200 − Fine-tuning: +0.531 [+0.504,+0.559]  t p=0.0000
+      DER-style replay (α=0.5) − Replay m=200: +0.031 [-0.015,+0.077]  t p=0.1632
+      Replay m=200 − Full retraining: -0.013 [-0.042,+0.017]  t p=0.3477
+-- nn3
+   Fine-tuning                        macro-F1 0.045±0.000  samples 0.57M
+   Replay m=200                       macro-F1 0.595±0.022  samples 0.58M
+   Replay m=1000                      macro-F1 0.626±0.046  samples 0.61M
+   DER-style replay (α=0.1)           macro-F1 0.608±0.032  samples 0.58M
+   Full retraining                    macro-F1 0.597±0.013  samples 2.21M
+      Replay m=200 − Fine-tuning: +0.549 [+0.532,+0.566]  t p=0.0000
+      DER-style replay (α=0.1) − Replay m=200: +0.014 [-0.007,+0.035]  t p=0.1736
+      Replay m=200 − Full retraining: -0.003 [-0.021,+0.016]  t p=0.7535
+
+######## E3 deeper networks, CICIoT2023
+
+===== CICIOT  deeper networks
+-- nn2
+   Fine-tuning                        macro-F1 0.045±0.011  samples 0.49M
+   Replay m=200                       macro-F1 0.504±0.011  samples 0.55M
+   Replay m=1000                      macro-F1 0.563±0.009  samples 0.81M
+   DER-style replay (α=0.1)           macro-F1 0.501±0.013  samples 0.55M
+   Full retraining                    macro-F1 0.560±0.014  samples 1.46M
+      Replay m=200 − Fine-tuning: +0.459 [+0.445,+0.473]  t p=0.0000
+      DER-style replay (α=0.1) − Replay m=200: -0.003 [-0.010,+0.004]  t p=0.3707
+      Replay m=200 − Full retraining: -0.056 [-0.066,-0.045]  t p=0.0000
+-- nn3
+   Fine-tuning                        macro-F1 0.031±0.009  samples 0.49M
+   Replay m=200                       macro-F1 0.507±0.014  samples 0.55M
+   Replay m=1000                      macro-F1 0.574±0.006  samples 0.81M
+   DER-style replay (α=0.1)           macro-F1 0.514±0.018  samples 0.55M
+   Full retraining                    macro-F1 0.568±0.013  samples 1.46M
+      Replay m=200 − Fine-tuning: +0.476 [+0.468,+0.484]  t p=0.0000
+      DER-style replay (α=0.1) − Replay m=200: +0.006 [-0.004,+0.017]  t p=0.2100
+      Replay m=200 − Full retraining: -0.061 [-0.078,-0.045]  t p=0.0000
+
+######## E3 deeper networks, Edge-IIoTset
+
+===== EDGE  deeper networks
+-- nn2
+   Fine-tuning                        macro-F1 0.063±0.006  samples 0.20M
+   Replay m=200                       macro-F1 0.714±0.009  samples 0.23M
+   Replay m=1000                      macro-F1 0.823±0.010  samples 0.34M
+   DER-style replay (α=0.1)           macro-F1 0.709±0.010  samples 0.23M
+   Full retraining                    macro-F1 0.840±0.012  samples 0.61M
+      Replay m=200 − Fine-tuning: +0.652 [+0.646,+0.657]  t p=0.0000
+      DER-style replay (α=0.1) − Replay m=200: -0.005 [-0.012,+0.002]  t p=0.1140
+      Replay m=200 − Full retraining: -0.125 [-0.134,-0.117]  t p=0.0000
+-- nn3
+   Fine-tuning                        macro-F1 0.063±0.005  samples 0.20M
+   Replay m=200                       macro-F1 0.748±0.014  samples 0.23M
+   Replay m=1000                      macro-F1 0.862±0.012  samples 0.34M
+   DER-style replay (α=0.1)           macro-F1 0.727±0.013  samples 0.23M
+   Full retraining                    macro-F1 0.865±0.008  samples 0.61M
+      Replay m=200 − Fine-tuning: +0.685 [+0.677,+0.693]  t p=0.0000
+      DER-style replay (α=0.1) − Replay m=200: -0.020 [-0.032,-0.008]  t p=0.0044
+      Replay m=200 − Full retraining: -0.117 [-0.128,-0.107]  t p=0.0000
+
+######## E4 preprocessing, Edge-IIoTset
+
+===== EDGE  preprocessing from stage-1 statistics only, against statistics over all stages (Part A)
+   nn Fine-tuning            stage-1 statistics 0.196±0.023   all-stage statistics 0.164±0.045   difference +0.032
+   nn Replay m=200           stage-1 statistics 0.590±0.010   all-stage statistics 0.622±0.014   difference -0.032
+   nn Full retraining        stage-1 statistics 0.735±0.015   all-stage statistics 0.773±0.009   difference -0.037
+   lr Fine-tuning            stage-1 statistics 0.296±0.007   all-stage statistics 0.298±0.005   difference -0.002
+   lr Replay m=200           stage-1 statistics 0.525±0.017   all-stage statistics 0.494±0.010   difference +0.030
+   lr Full retraining        stage-1 statistics 0.603±0.014   all-stage statistics 0.627±0.007   difference -0.024

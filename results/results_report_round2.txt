@@ -1,0 +1,270 @@
+
+######## PART G: SI, NSL-KDD
+
+===== NN  SI (setting chosen on validation data)
+SI grid, validation macro-F1: {'si_lam0.1': 0.206, 'si_lam1': 0.321, 'si_lam10': 0.532, 'si_lam100': 0.658, 'si_lam1000': 0.62}
+SI grid, test macro-F1      : {'si_lam0.1': 0.204, 'si_lam1': 0.268, 'si_lam10': 0.502, 'si_lam100': 0.575, 'si_lam1000': 0.454}
+chosen on validation: si_lam100 | the test-best strength would be si_lam100 (test 0.575 against 0.575)
+SI (si_lam100)  F1 0.575±0.023  F 0.021  BWT -0.021  samples 0.57M  buf 0 rec  params 8197  extra memory: teacher or importance vectors 66 KB, buffer 0.00 MB
+-- the other strategies, same seeds (for reference)
+   Fine-tune                          F1 0.185±0.028  F 0.268  BWT -0.242
+   EWC (ewc_lam10000)                 F1 0.447±0.021  F 0.107  BWT -0.107
+   Replay m=200                       F1 0.596±0.039  F 0.022  BWT -0.010
+   Full retraining                    F1 0.595±0.021  F 0.037  BWT -0.033
+-- paired tests, same seeds: mean diff [95% CI], t p, Wilcoxon p
+  SI − finetune: +0.390 [+0.360,+0.421]  t p=0.0000  W p=0.0020
+  SI − ewc_lam10000: +0.128 [+0.106,+0.150]  t p=0.0000  W p=0.0020
+  SI − replay_m200: -0.021 [-0.056,+0.015]  t p=0.2157  W p=0.2754
+  SI − joint: -0.020 [-0.040,+0.001]  t p=0.0549  W p=0.0645
+-- per-class final P/R/F1 (mean over seeds)
+  SI                         | Normal 0.72/0.93/0.81 | DoS 0.93/0.85/0.89 | Probe 0.81/0.71/0.75 | R2L 0.70/0.26/0.38 | U2R 0.28/0.03/0.05
+
+===== LR  SI (setting chosen on validation data)
+SI grid, validation macro-F1: {'si_lam0.1_prox1': 0.596, 'si_lam1_prox1': 0.612, 'si_lam10_prox1': 0.638, 'si_lam100_prox1': 0.694, 'si_lam1000_prox1': 0.578}
+SI grid, test macro-F1      : {'si_lam0.1_prox1': 0.516, 'si_lam1_prox1': 0.576, 'si_lam10_prox1': 0.675, 'si_lam100_prox1': 0.635, 'si_lam1000_prox1': 0.525}
+chosen on validation: si_lam100_prox1 | the test-best strength would be si_lam10_prox1 (test 0.675 against 0.635)
+SI (si_lam100_prox1)  F1 0.635±0.005  F 0.023  BWT -0.023  samples 0.57M  buf 0 rec  params 615  extra memory: teacher or importance vectors 5 KB, buffer 0.00 MB
+-- the other strategies, same seeds (for reference)
+   Fine-tune                          F1 0.508±0.001  F 0.115  BWT -0.115
+   EWC (ewc_lam100000_prox1)          F1 0.600±0.019  F 0.030  BWT -0.030
+   Replay m=200                       F1 0.674±0.017  F 0.045  BWT -0.027
+   Full retraining                    F1 0.503±0.016  F 0.030  BWT -0.030
+-- paired tests, same seeds: mean diff [95% CI], t p, Wilcoxon p
+  SI − finetune: +0.127 [+0.123,+0.130]  t p=0.0000  W p=0.0020
+  SI − ewc_lam100000_prox1: +0.035 [+0.019,+0.051]  t p=0.0010  W p=0.0039
+  SI − replay_m200: -0.039 [-0.053,-0.025]  t p=0.0001  W p=0.0020
+  SI − joint: +0.132 [+0.121,+0.144]  t p=0.0000  W p=0.0020
+-- per-class final P/R/F1 (mean over seeds)
+  SI                         | Normal 0.68/0.93/0.78 | DoS 0.95/0.81/0.88 | Probe 0.73/0.67/0.70 | R2L 0.94/0.19/0.31 | U2R 0.49/0.51/0.50
+
+######## PART G: iCaRL-style, NSL-KDD
+
+===== NN  iCaRL-style (setting chosen on validation data)
+iCaRL-style grid, validation macro-F1: {'icarl_m200_alpha1': 0.583, 'icarl_m200_alpha10': 0.541, 'icarl_m200_alpha100': 0.499}
+iCaRL-style grid, test macro-F1      : {'icarl_m200_alpha1': 0.592, 'icarl_m200_alpha10': 0.522, 'icarl_m200_alpha100': 0.484}
+chosen on validation: icarl_m200_alpha1 | the test-best strength would be icarl_m200_alpha1 (test 0.592 against 0.592)
+iCaRL-style (icarl_m200_alpha1)  F1 0.592±0.038  F 0.027  BWT -0.020  samples 0.58M  buf 847 rec  params 8197  extra memory: teacher or importance vectors 33 KB, buffer 0.41 MB
+-- the other strategies, same seeds (for reference)
+   Fine-tune                          F1 0.185±0.028  F 0.268  BWT -0.242
+   EWC (ewc_lam10000)                 F1 0.447±0.021  F 0.107  BWT -0.107
+   Replay m=200                       F1 0.596±0.039  F 0.022  BWT -0.010
+   Full retraining                    F1 0.595±0.021  F 0.037  BWT -0.033
+-- paired tests, same seeds: mean diff [95% CI], t p, Wilcoxon p
+  iCaRL-style − finetune: +0.407 [+0.377,+0.436]  t p=0.0000  W p=0.0020
+  iCaRL-style − ewc_lam10000: +0.144 [+0.114,+0.175]  t p=0.0000  W p=0.0020
+  iCaRL-style − replay_m200: -0.004 [-0.035,+0.026]  t p=0.7526  W p=0.4316
+  iCaRL-style − joint: -0.003 [-0.036,+0.030]  t p=0.8330  W p=0.9219
+-- per-class final P/R/F1 (mean over seeds)
+  iCaRL-style                | Normal 0.83/0.86/0.84 | DoS 0.98/0.67/0.79 | Probe 0.47/0.82/0.60 | R2L 0.53/0.50/0.51 | U2R 0.16/0.48/0.21
+
+===== LR  iCaRL-style (setting chosen on validation data)
+iCaRL-style grid, validation macro-F1: {'icarl_m200_alpha1': 0.638, 'icarl_m200_alpha10': 0.611, 'icarl_m200_alpha100': 0.509}
+iCaRL-style grid, test macro-F1      : {'icarl_m200_alpha1': 0.661, 'icarl_m200_alpha10': 0.599, 'icarl_m200_alpha100': 0.455}
+chosen on validation: icarl_m200_alpha1 | the test-best strength would be icarl_m200_alpha1 (test 0.661 against 0.661)
+iCaRL-style (icarl_m200_alpha1)  F1 0.661±0.008  F 0.019  BWT 0.004  samples 0.58M  buf 847 rec  params 615  extra memory: teacher or importance vectors 2 KB, buffer 0.41 MB
+-- the other strategies, same seeds (for reference)
+   Fine-tune                          F1 0.508±0.001  F 0.115  BWT -0.115
+   EWC (ewc_lam100000_prox1)          F1 0.600±0.019  F 0.030  BWT -0.030
+   Replay m=200                       F1 0.674±0.017  F 0.045  BWT -0.027
+   Full retraining                    F1 0.503±0.016  F 0.030  BWT -0.030
+-- paired tests, same seeds: mean diff [95% CI], t p, Wilcoxon p
+  iCaRL-style − finetune: +0.153 [+0.147,+0.158]  t p=0.0000  W p=0.0020
+  iCaRL-style − ewc_lam100000_prox1: +0.061 [+0.045,+0.077]  t p=0.0000  W p=0.0020
+  iCaRL-style − replay_m200: -0.013 [-0.024,-0.002]  t p=0.0214  W p=0.0273
+  iCaRL-style − joint: +0.158 [+0.143,+0.173]  t p=0.0000  W p=0.0020
+-- per-class final P/R/F1 (mean over seeds)
+  iCaRL-style                | Normal 0.72/0.90/0.80 | DoS 0.96/0.78/0.86 | Probe 0.63/0.85/0.72 | R2L 0.82/0.33/0.47 | U2R 0.51/0.40/0.45
+
+######## PART G: SI, CICIoT2023
+
+===== NN  SI (setting chosen on validation data)
+SI grid, validation macro-F1: {'si_lam0.1': 0.126, 'si_lam1': 0.196, 'si_lam10': 0.33, 'si_lam100': 0.368, 'si_lam1000': 0.119}
+SI grid, test macro-F1      : {'si_lam0.1': 0.127, 'si_lam1': 0.196, 'si_lam10': 0.331, 'si_lam100': 0.368, 'si_lam1000': 0.12}
+chosen on validation: si_lam100 | the test-best strength would be si_lam100 (test 0.368 against 0.368)
+SI (si_lam100)  F1 0.368±0.016  F 0.250  BWT -0.250  samples 0.49M  buf 0 rec  params 4770  extra memory: teacher or importance vectors 38 KB, buffer 0.00 MB
+-- the other strategies, same seeds (for reference)
+   Fine-tune                          F1 0.078±0.021  F 0.620  BWT -0.620
+   EWC (ewc_lam100000)                F1 0.144±0.041  F 0.545  BWT -0.542
+   Replay m=200                       F1 0.491±0.007  F 0.213  BWT -0.210
+   Full retraining                    F1 0.542±0.011  F 0.147  BWT -0.141
+-- paired tests, same seeds: mean diff [95% CI], t p, Wilcoxon p
+  SI − finetune: +0.290 [+0.274,+0.307]  t p=0.0000  W p=0.0020
+  SI − ewc_lam100000: +0.224 [+0.192,+0.256]  t p=0.0000  W p=0.0020
+  SI − replay_m200: -0.123 [-0.135,-0.110]  t p=0.0000  W p=0.0020
+  SI − joint: -0.174 [-0.186,-0.161]  t p=0.0000  W p=0.0020
+-- per-class final P/R/F1 (mean over seeds)
+  SI                         | Benign_Final 0.11/0.21/0.12 | DDoS-ICMP_Flood 0.99/1.00/1.00 | DDoS-UDP_Flood 0.38/0.15/0.19 | DDoS-SYN_Flood 0.04/0.00/0.00 | DDoS-TCP_Flood 0.46/0.58/0.45 | DDoS-ACK_Fragmentation 0.97/0.95/0.96 | DDoS-HTTP_Flood 0.60/0.21/0.28 | DDoS-ICMP_Fragmentation 1.00/0.97/0.99 | DDoS-PSHACK_FLOOD 0.97/0.93/0.95 | DDoS-RSTFINFLOOD 0.80/0.79/0.79 | DDoS-SlowLoris 0.80/0.40/0.51 | DDoS-SynonymousIP_Flood 0.15/0.00/0.01 | DDoS-UDP_Fragmentation 0.99/0.80/0.84 | DoS-HTTP_Flood 0.37/0.77/0.49 | DoS-SYN_Flood 0.29/0.96/0.44 | DoS-TCP_Flood 0.44/0.42/0.35 | DoS-UDP_Flood 0.43/0.89/0.58 | Mirai-greeth_flood 0.49/0.49/0.44 | Mirai-greip_flood 0.54/0.53/0.47 | Mirai-udpplain 0.85/0.99/0.90 | Recon-HostDiscovery 0.60/0.32/0.41 | Recon-OSScan 0.13/0.01/0.01 | Recon-PingSweep 0.05/0.00/0.00 | Recon-PortScan 0.24/0.04/0.07 | VulnerabilityScan 0.08/0.00/0.00 | MITM-ArpSpoofing 0.33/0.08/0.10 | DNS_Spoofing 0.26/0.07/0.10 | BrowserHijacking 0.14/0.31/0.18 | CommandInjection 0.22/0.26/0.21 | DictionaryBruteForce 0.31/0.37/0.31 | SqlInjection 0.14/0.45/0.21 | Uploading_Attack 0.00/0.00/0.00 | XSS 0.10/0.14/0.11 | Backdoor_Malware 0.09/0.04/0.05
+
+===== LR  SI (setting chosen on validation data)
+SI grid, validation macro-F1: {'si_lam0.1_prox1': 0.279, 'si_lam1_prox1': 0.367, 'si_lam10_prox1': 0.37, 'si_lam100_prox1': 0.36, 'si_lam1000_prox1': 0.174}
+SI grid, test macro-F1      : {'si_lam0.1_prox1': 0.279, 'si_lam1_prox1': 0.367, 'si_lam10_prox1': 0.37, 'si_lam100_prox1': 0.359, 'si_lam1000_prox1': 0.174}
+chosen on validation: si_lam10_prox1 | the test-best strength would be si_lam10_prox1 (test 0.370 against 0.370)
+SI (si_lam10_prox1)  F1 0.370±0.007  F 0.307  BWT -0.307  samples 0.49M  buf 0 rec  params 1360  extra memory: teacher or importance vectors 11 KB, buffer 0.00 MB
+-- the other strategies, same seeds (for reference)
+   Fine-tune                          F1 0.274±0.005  F 0.431  BWT -0.431
+   EWC (ewc_lam10000_prox1)           F1 0.346±0.007  F 0.329  BWT -0.329
+   Replay m=200                       F1 0.465±0.003  F 0.209  BWT -0.202
+   Full retraining                    F1 0.509±0.002  F 0.151  BWT -0.148
+-- paired tests, same seeds: mean diff [95% CI], t p, Wilcoxon p
+  SI − finetune: +0.096 [+0.090,+0.101]  t p=0.0000  W p=0.0020
+  SI − ewc_lam10000_prox1: +0.024 [+0.016,+0.032]  t p=0.0001  W p=0.0020
+  SI − replay_m200: -0.096 [-0.100,-0.091]  t p=0.0000  W p=0.0020
+  SI − joint: -0.139 [-0.144,-0.134]  t p=0.0000  W p=0.0020
+-- per-class final P/R/F1 (mean over seeds)
+  SI                         | Benign_Final 0.02/0.00/0.00 | DDoS-ICMP_Flood 1.00/1.00/1.00 | DDoS-UDP_Flood 0.00/0.00/0.00 | DDoS-SYN_Flood 0.00/0.00/0.00 | DDoS-TCP_Flood 0.00/0.00/0.00 | DDoS-ACK_Fragmentation 0.99/0.97/0.98 | DDoS-HTTP_Flood 0.68/0.01/0.02 | DDoS-ICMP_Fragmentation 1.00/0.98/0.99 | DDoS-PSHACK_FLOOD 0.99/0.98/0.98 | DDoS-RSTFINFLOOD 1.00/1.00/1.00 | DDoS-SlowLoris 0.86/0.52/0.65 | DDoS-SynonymousIP_Flood 0.00/0.00/0.00 | DDoS-UDP_Fragmentation 0.98/0.53/0.68 | DoS-HTTP_Flood 0.37/0.93/0.53 | DoS-SYN_Flood 0.30/0.96/0.46 | DoS-TCP_Flood 0.48/0.99/0.65 | DoS-UDP_Flood 0.37/0.99/0.54 | Mirai-greeth_flood 0.56/0.34/0.37 | Mirai-greip_flood 0.53/0.73/0.60 | Mirai-udpplain 0.61/0.99/0.75 | Recon-HostDiscovery 0.60/0.47/0.53 | Recon-OSScan 0.18/0.01/0.02 | Recon-PingSweep 0.00/0.00/0.00 | Recon-PortScan 0.45/0.12/0.19 | VulnerabilityScan 0.17/0.00/0.00 | MITM-ArpSpoofing 0.30/0.10/0.14 | DNS_Spoofing 0.10/0.08/0.09 | BrowserHijacking 0.17/0.49/0.25 | CommandInjection 0.29/0.33/0.31 | DictionaryBruteForce 0.31/0.41/0.35 | SqlInjection 0.19/0.59/0.29 | Uploading_Attack 0.08/0.00/0.01 | XSS 0.13/0.15/0.14 | Backdoor_Malware 0.07/0.04/0.05
+
+######## PART G: iCaRL-style, CICIoT2023
+
+===== NN  iCaRL-style (setting chosen on validation data)
+iCaRL-style grid, validation macro-F1: {'icarl_m200_alpha1': 0.484, 'icarl_m200_alpha10': 0.428, 'icarl_m200_alpha100': 0.406}
+iCaRL-style grid, test macro-F1      : {'icarl_m200_alpha1': 0.485, 'icarl_m200_alpha10': 0.428, 'icarl_m200_alpha100': 0.405}
+chosen on validation: icarl_m200_alpha1 | the test-best strength would be icarl_m200_alpha1 (test 0.485 against 0.485)
+iCaRL-style (icarl_m200_alpha1)  F1 0.485±0.005  F 0.225  BWT -0.217  samples 0.55M  buf 6800 rec  params 4770  extra memory: teacher or importance vectors 19 KB, buffer 1.06 MB
+-- the other strategies, same seeds (for reference)
+   Fine-tune                          F1 0.078±0.021  F 0.620  BWT -0.620
+   EWC (ewc_lam100000)                F1 0.144±0.041  F 0.545  BWT -0.542
+   Replay m=200                       F1 0.491±0.007  F 0.213  BWT -0.210
+   Full retraining                    F1 0.542±0.011  F 0.147  BWT -0.141
+-- paired tests, same seeds: mean diff [95% CI], t p, Wilcoxon p
+  iCaRL-style − finetune: +0.406 [+0.390,+0.422]  t p=0.0000  W p=0.0020
+  iCaRL-style − ewc_lam100000: +0.340 [+0.311,+0.370]  t p=0.0000  W p=0.0020
+  iCaRL-style − replay_m200: -0.006 [-0.012,-0.001]  t p=0.0286  W p=0.0273
+  iCaRL-style − joint: -0.058 [-0.066,-0.049]  t p=0.0000  W p=0.0020
+-- per-class final P/R/F1 (mean over seeds)
+  iCaRL-style                | Benign_Final 0.00/0.00/0.00 | DDoS-ICMP_Flood 1.00/1.00/1.00 | DDoS-UDP_Flood 0.83/0.42/0.55 | DDoS-SYN_Flood 0.53/0.06/0.11 | DDoS-TCP_Flood 0.69/0.29/0.38 | DDoS-ACK_Fragmentation 1.00/0.98/0.99 | DDoS-HTTP_Flood 0.88/0.64/0.74 | DDoS-ICMP_Fragmentation 1.00/0.98/0.99 | DDoS-PSHACK_FLOOD 1.00/0.99/1.00 | DDoS-RSTFINFLOOD 1.00/1.00/1.00 | DDoS-SlowLoris 0.89/0.88/0.88 | DDoS-SynonymousIP_Flood 0.52/0.39/0.42 | DDoS-UDP_Fragmentation 0.99/0.98/0.99 | DoS-HTTP_Flood 0.69/0.91/0.78 | DoS-SYN_Flood 0.40/0.83/0.54 | DoS-TCP_Flood 0.55/0.86/0.67 | DoS-UDP_Flood 0.61/0.90/0.72 | Mirai-greeth_flood 0.65/0.64/0.57 | Mirai-greip_flood 0.68/0.58/0.58 | Mirai-udpplain 0.99/0.99/0.99 | Recon-HostDiscovery 0.65/0.47/0.54 | Recon-OSScan 0.17/0.00/0.01 | Recon-PingSweep 0.43/0.01/0.02 | Recon-PortScan 0.55/0.17/0.26 | VulnerabilityScan 0.08/0.00/0.00 | MITM-ArpSpoofing 0.79/0.04/0.08 | DNS_Spoofing 0.67/0.07/0.12 | BrowserHijacking 0.18/0.60/0.27 | CommandInjection 0.25/0.44/0.32 | DictionaryBruteForce 0.27/0.50/0.35 | SqlInjection 0.21/0.65/0.32 | Uploading_Attack 0.00/0.00/0.00 | XSS 0.13/0.21/0.16 | Backdoor_Malware 0.19/0.13/0.14
+
+===== LR  iCaRL-style (setting chosen on validation data)
+iCaRL-style grid, validation macro-F1: {'icarl_m200_alpha1': 0.424, 'icarl_m200_alpha10': 0.401, 'icarl_m200_alpha100': 0.334}
+iCaRL-style grid, test macro-F1      : {'icarl_m200_alpha1': 0.424, 'icarl_m200_alpha10': 0.399, 'icarl_m200_alpha100': 0.334}
+chosen on validation: icarl_m200_alpha1 | the test-best strength would be icarl_m200_alpha1 (test 0.424 against 0.424)
+iCaRL-style (icarl_m200_alpha1)  F1 0.424±0.002  F 0.279  BWT -0.268  samples 0.55M  buf 6800 rec  params 1360  extra memory: teacher or importance vectors 5 KB, buffer 1.06 MB
+-- the other strategies, same seeds (for reference)
+   Fine-tune                          F1 0.274±0.005  F 0.431  BWT -0.431
+   EWC (ewc_lam10000_prox1)           F1 0.346±0.007  F 0.329  BWT -0.329
+   Replay m=200                       F1 0.465±0.003  F 0.209  BWT -0.202
+   Full retraining                    F1 0.509±0.002  F 0.151  BWT -0.148
+-- paired tests, same seeds: mean diff [95% CI], t p, Wilcoxon p
+  iCaRL-style − finetune: +0.150 [+0.146,+0.154]  t p=0.0000  W p=0.0020
+  iCaRL-style − ewc_lam10000_prox1: +0.078 [+0.073,+0.083]  t p=0.0000  W p=0.0020
+  iCaRL-style − replay_m200: -0.042 [-0.044,-0.039]  t p=0.0000  W p=0.0020
+  iCaRL-style − joint: -0.085 [-0.087,-0.083]  t p=0.0000  W p=0.0020
+-- per-class final P/R/F1 (mean over seeds)
+  iCaRL-style                | Benign_Final 0.00/0.00/0.00 | DDoS-ICMP_Flood 1.00/1.00/1.00 | DDoS-UDP_Flood 0.69/0.01/0.01 | DDoS-SYN_Flood 0.05/0.01/0.01 | DDoS-TCP_Flood 0.44/0.00/0.00 | DDoS-ACK_Fragmentation 1.00/0.96/0.98 | DDoS-HTTP_Flood 0.79/0.55/0.65 | DDoS-ICMP_Fragmentation 1.00/0.98/0.99 | DDoS-PSHACK_FLOOD 0.98/0.99/0.98 | DDoS-RSTFINFLOOD 1.00/1.00/1.00 | DDoS-SlowLoris 0.86/0.76/0.81 | DDoS-SynonymousIP_Flood 0.51/0.03/0.06 | DDoS-UDP_Fragmentation 1.00/0.98/0.99 | DoS-HTTP_Flood 0.60/0.87/0.71 | DoS-SYN_Flood 0.33/0.95/0.49 | DoS-TCP_Flood 0.50/0.99/0.66 | DoS-UDP_Flood 0.48/1.00/0.65 | Mirai-greeth_flood 0.54/0.66/0.58 | Mirai-greip_flood 0.59/0.43/0.46 | Mirai-udpplain 0.96/0.99/0.97 | Recon-HostDiscovery 0.55/0.50/0.52 | Recon-OSScan 0.37/0.00/0.00 | Recon-PingSweep 0.00/0.00/0.00 | Recon-PortScan 0.54/0.10/0.17 | VulnerabilityScan 0.20/0.00/0.00 | MITM-ArpSpoofing 0.54/0.04/0.08 | DNS_Spoofing 0.46/0.13/0.20 | BrowserHijacking 0.17/0.55/0.25 | CommandInjection 0.26/0.40/0.31 | DictionaryBruteForce 0.29/0.43/0.34 | SqlInjection 0.19/0.68/0.30 | Uploading_Attack 0.00/0.00/0.00 | XSS 0.13/0.20/0.16 | Backdoor_Malware 0.08/0.05/0.06
+
+######## PART G: SI, Edge-IIoTset
+
+===== NN  SI (setting chosen on validation data)
+SI grid, validation macro-F1: {'si_lam0.1': 0.185, 'si_lam1': 0.257, 'si_lam10': 0.285, 'si_lam100': 0.457, 'si_lam1000': 0.31}
+SI grid, test macro-F1      : {'si_lam0.1': 0.186, 'si_lam1': 0.258, 'si_lam10': 0.286, 'si_lam100': 0.456, 'si_lam1000': 0.311}
+chosen on validation: si_lam100 | the test-best strength would be si_lam100 (test 0.456 against 0.456)
+SI (si_lam100)  F1 0.456±0.044  F 0.259  BWT -0.258  samples 0.20M  buf 0 rec  params 3855  extra memory: teacher or importance vectors 31 KB, buffer 0.00 MB
+-- the other strategies, same seeds (for reference)
+   Fine-tune                          F1 0.164±0.045  F 0.570  BWT -0.570
+   EWC (ewc_lam10)                    F1 0.121±0.035  F 0.628  BWT -0.628
+   Replay m=200                       F1 0.622±0.014  F 0.164  BWT -0.150
+   Full retraining                    F1 0.773±0.009  F 0.036  BWT -0.033
+-- paired tests, same seeds: mean diff [95% CI], t p, Wilcoxon p
+  SI − finetune: +0.292 [+0.244,+0.340]  t p=0.0000  W p=0.0020
+  SI − ewc_lam10: +0.335 [+0.287,+0.383]  t p=0.0000  W p=0.0020
+  SI − replay_m200: -0.167 [-0.196,-0.137]  t p=0.0000  W p=0.0020
+  SI − joint: -0.317 [-0.349,-0.285]  t p=0.0000  W p=0.0020
+-- per-class final P/R/F1 (mean over seeds)
+  SI                         | Normal 0.79/0.40/0.47 | DDoS_UDP 1.00/1.00/1.00 | DDoS_ICMP 0.94/0.93/0.91 | DDoS_TCP 0.97/0.78/0.85 | DDoS_HTTP 0.12/0.11/0.10 | Port_Scanning 0.94/0.74/0.79 | Vulnerability_scanner 0.75/0.75/0.74 | Fingerprinting 0.67/0.40/0.35 | MITM 0.60/0.46/0.51 | SQL_injection 0.02/0.00/0.01 | XSS 0.46/0.01/0.03 | Uploading 0.31/0.05/0.09 | Password 0.20/0.91/0.33 | Backdoor 0.36/0.67/0.45 | Ransomware 0.22/0.26/0.22
+
+===== LR  SI (setting chosen on validation data)
+SI grid, validation macro-F1: {'si_lam0.1_prox1': 0.347, 'si_lam1_prox1': 0.396, 'si_lam10_prox1': 0.593, 'si_lam100_prox1': 0.445, 'si_lam1000_prox1': 0.318}
+SI grid, test macro-F1      : {'si_lam0.1_prox1': 0.346, 'si_lam1_prox1': 0.396, 'si_lam10_prox1': 0.591, 'si_lam100_prox1': 0.445, 'si_lam1000_prox1': 0.317}
+chosen on validation: si_lam10_prox1 | the test-best strength would be si_lam10_prox1 (test 0.591 against 0.591)
+SI (si_lam10_prox1)  F1 0.591±0.012  F 0.140  BWT -0.140  samples 0.20M  buf 0 rec  params 675  extra memory: teacher or importance vectors 5 KB, buffer 0.00 MB
+-- the other strategies, same seeds (for reference)
+   Fine-tune                          F1 0.298±0.005  F 0.440  BWT -0.440
+   EWC (ewc_lam10000_prox1)           F1 0.523±0.028  F 0.175  BWT -0.175
+   Replay m=200                       F1 0.494±0.010  F 0.246  BWT -0.244
+   Full retraining                    F1 0.627±0.007  F 0.093  BWT -0.093
+-- paired tests, same seeds: mean diff [95% CI], t p, Wilcoxon p
+  SI − finetune: +0.294 [+0.286,+0.301]  t p=0.0000  W p=0.0020
+  SI − ewc_lam10000_prox1: +0.068 [+0.047,+0.089]  t p=0.0000  W p=0.0020
+  SI − replay_m200: +0.097 [+0.088,+0.105]  t p=0.0000  W p=0.0020
+  SI − joint: -0.035 [-0.045,-0.026]  t p=0.0000  W p=0.0020
+-- per-class final P/R/F1 (mean over seeds)
+  SI                         | Normal 0.79/0.73/0.75 | DDoS_UDP 0.99/1.00/1.00 | DDoS_ICMP 1.00/0.98/0.99 | DDoS_TCP 0.99/0.97/0.98 | DDoS_HTTP 0.38/0.26/0.31 | Port_Scanning 0.79/1.00/0.88 | Vulnerability_scanner 0.77/0.83/0.80 | Fingerprinting 0.85/0.69/0.76 | MITM 0.97/0.92/0.94 | SQL_injection 0.00/0.00/0.00 | XSS 1.00/0.03/0.06 | Uploading 0.69/0.19/0.30 | Password 0.22/0.86/0.35 | Backdoor 0.51/0.89/0.65 | Ransomware 0.71/0.07/0.10
+
+######## PART G: iCaRL-style, Edge-IIoTset
+
+===== NN  iCaRL-style (setting chosen on validation data)
+iCaRL-style grid, validation macro-F1: {'icarl_m200_alpha1': 0.598, 'icarl_m200_alpha10': 0.563, 'icarl_m200_alpha100': 0.539}
+iCaRL-style grid, test macro-F1      : {'icarl_m200_alpha1': 0.598, 'icarl_m200_alpha10': 0.564, 'icarl_m200_alpha100': 0.54}
+chosen on validation: icarl_m200_alpha1 | the test-best strength would be icarl_m200_alpha1 (test 0.598 against 0.598)
+iCaRL-style (icarl_m200_alpha1)  F1 0.598±0.011  F 0.189  BWT -0.174  samples 0.23M  buf 3000 rec  params 3855  extra memory: teacher or importance vectors 15 KB, buffer 0.53 MB
+-- the other strategies, same seeds (for reference)
+   Fine-tune                          F1 0.164±0.045  F 0.570  BWT -0.570
+   EWC (ewc_lam10)                    F1 0.121±0.035  F 0.628  BWT -0.628
+   Replay m=200                       F1 0.622±0.014  F 0.164  BWT -0.150
+   Full retraining                    F1 0.773±0.009  F 0.036  BWT -0.033
+-- paired tests, same seeds: mean diff [95% CI], t p, Wilcoxon p
+  iCaRL-style − finetune: +0.434 [+0.398,+0.470]  t p=0.0000  W p=0.0020
+  iCaRL-style − ewc_lam10: +0.477 [+0.447,+0.507]  t p=0.0000  W p=0.0020
+  iCaRL-style − replay_m200: -0.025 [-0.037,-0.013]  t p=0.0011  W p=0.0020
+  iCaRL-style − joint: -0.175 [-0.184,-0.167]  t p=0.0000  W p=0.0020
+-- per-class final P/R/F1 (mean over seeds)
+  iCaRL-style                | Normal 1.00/0.36/0.53 | DDoS_UDP 1.00/1.00/1.00 | DDoS_ICMP 1.00/0.99/1.00 | DDoS_TCP 1.00/0.99/0.99 | DDoS_HTTP 0.00/0.00/0.00 | Port_Scanning 0.98/0.98/0.98 | Vulnerability_scanner 1.00/0.60/0.75 | Fingerprinting 0.92/0.69/0.78 | MITM 0.99/1.00/0.99 | SQL_injection 0.45/0.08/0.14 | XSS 0.73/0.06/0.10 | Uploading 0.96/0.19/0.32 | Password 0.21/1.00/0.34 | Backdoor 0.52/0.79/0.62 | Ransomware 0.39/0.47/0.42
+
+===== LR  iCaRL-style (setting chosen on validation data)
+iCaRL-style grid, validation macro-F1: {'icarl_m200_alpha1': 0.506, 'icarl_m200_alpha10': 0.509, 'icarl_m200_alpha100': 0.371}
+iCaRL-style grid, test macro-F1      : {'icarl_m200_alpha1': 0.506, 'icarl_m200_alpha10': 0.51, 'icarl_m200_alpha100': 0.368}
+chosen on validation: icarl_m200_alpha10 | the test-best strength would be icarl_m200_alpha10 (test 0.510 against 0.510)
+iCaRL-style (icarl_m200_alpha10)  F1 0.510±0.005  F 0.243  BWT -0.240  samples 0.23M  buf 3000 rec  params 675  extra memory: teacher or importance vectors 3 KB, buffer 0.53 MB
+-- the other strategies, same seeds (for reference)
+   Fine-tune                          F1 0.298±0.005  F 0.440  BWT -0.440
+   EWC (ewc_lam10000_prox1)           F1 0.523±0.028  F 0.175  BWT -0.175
+   Replay m=200                       F1 0.494±0.010  F 0.246  BWT -0.244
+   Full retraining                    F1 0.627±0.007  F 0.093  BWT -0.093
+-- paired tests, same seeds: mean diff [95% CI], t p, Wilcoxon p
+  iCaRL-style − finetune: +0.213 [+0.208,+0.218]  t p=0.0000  W p=0.0020
+  iCaRL-style − ewc_lam10000_prox1: -0.013 [-0.034,+0.008]  t p=0.1827  W p=0.1934
+  iCaRL-style − replay_m200: +0.016 [+0.009,+0.022]  t p=0.0003  W p=0.0020
+  iCaRL-style − joint: -0.116 [-0.120,-0.113]  t p=0.0000  W p=0.0020
+-- per-class final P/R/F1 (mean over seeds)
+  iCaRL-style                | Normal 1.00/0.21/0.35 | DDoS_UDP 0.99/1.00/1.00 | DDoS_ICMP 1.00/0.99/1.00 | DDoS_TCP 1.00/0.67/0.80 | DDoS_HTTP 0.00/0.00/0.00 | Port_Scanning 0.96/0.64/0.77 | Vulnerability_scanner 1.00/0.42/0.59 | Fingerprinting 0.54/0.69/0.60 | MITM 0.97/0.92/0.94 | SQL_injection 0.43/0.08/0.14 | XSS 0.74/0.03/0.06 | Uploading 0.94/0.16/0.28 | Password 0.19/1.00/0.33 | Backdoor 0.50/0.90/0.64 | Ransomware 0.13/0.21/0.16
+
+######## G: false alarms and missed attacks, new baselines
+NSL-KDD       nn SI           (si_lam100) macro-F1 0.575  false alarms 0.074  attacks missed 0.271
+NSL-KDD       lr SI           (si_lam100_prox1) macro-F1 0.635  false alarms 0.070  attacks missed 0.333
+NSL-KDD       nn iCaRL-style  (icarl_m200_alpha1) macro-F1 0.592  false alarms 0.142  attacks missed 0.134
+NSL-KDD       lr iCaRL-style  (icarl_m200_alpha1) macro-F1 0.661  false alarms 0.105  attacks missed 0.258
+CICIoT2023    nn SI           (si_lam100) macro-F1 0.368  false alarms 0.794  attacks missed 0.053
+CICIoT2023    lr SI           (si_lam10_prox1) macro-F1 0.370  false alarms 1.000  attacks missed 0.000
+CICIoT2023    nn iCaRL-style  (icarl_m200_alpha1) macro-F1 0.485  false alarms 1.000  attacks missed 0.000
+CICIoT2023    lr iCaRL-style  (icarl_m200_alpha1) macro-F1 0.424  false alarms 1.000  attacks missed 0.000
+Edge-IIoTset  nn SI           (si_lam100) macro-F1 0.456  false alarms 0.600  attacks missed 0.013
+Edge-IIoTset  lr SI           (si_lam10_prox1) macro-F1 0.591  false alarms 0.275  attacks missed 0.017
+Edge-IIoTset  nn iCaRL-style  (icarl_m200_alpha1) macro-F1 0.598  false alarms 0.640  attacks missed 0.000
+Edge-IIoTset  lr iCaRL-style  (icarl_m200_alpha10) macro-F1 0.510  false alarms 0.785  attacks missed 0.000
+
+######## PART H: budget-aware test, Edge-IIoTset
+
+== EDGE NN: macro-F1 after the last stage; change against replay per stage order (orders where the Wilcoxon p <= 0.0083 are counted as significant)
+policy           mean F1 samples(M)    change vs replay: min..max over orders  signif. orders  retrain share
+replay             0.643       0.23              +0.000 ..+0.000           0/6           0.00
+retrain_at_2       0.651       0.28              -0.008 ..+0.023           1/6           0.25
+retrain_at_3       0.660       0.31              +0.003 ..+0.040           1/6           0.25
+retrain_at_4       0.676       0.35              +0.021 ..+0.055           6/6           0.25
+retrain_at_5       0.767       0.39              +0.095 ..+0.146           6/6           0.25
+retrain_always     0.771       0.62              +0.092 ..+0.151           6/6           1.00
+greedy_0.10        0.665       0.37              +0.000 ..+0.064           4/6           0.27
+greedy_0.05        0.669       0.44              +0.013 ..+0.048           6/6           0.39
+planned_0.10       0.659       0.30              +0.000 ..+0.064           1/6           0.14
+choose_val         0.771       0.44              +0.097 ..+0.152           6/6           0.25
+
+== EDGE LR: macro-F1 after the last stage; change against replay per stage order (orders where the Wilcoxon p <= 0.0083 are counted as significant)
+policy           mean F1 samples(M)    change vs replay: min..max over orders  signif. orders  retrain share
+replay             0.548       0.23              +0.000 ..+0.000           0/6           0.00
+retrain_at_2       0.551       0.28              -0.008 ..+0.010           1/6           0.25
+retrain_at_3       0.553       0.31              -0.005 ..+0.017           1/6           0.25
+retrain_at_4       0.564       0.35              -0.000 ..+0.029           3/6           0.25
+retrain_at_5       0.630       0.39              +0.033 ..+0.137           6/6           0.25
+retrain_always     0.631       0.62              +0.038 ..+0.136           6/6           1.00
+greedy_0.10        0.576       0.41              +0.002 ..+0.143           1/6           0.33
+greedy_0.05        0.562       0.44              +0.003 ..+0.052           1/6           0.39
+planned_0.10       0.574       0.34              -0.003 ..+0.143           1/6           0.21
+choose_val         0.632       0.44              +0.036 ..+0.143           6/6           0.25
