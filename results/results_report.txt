@@ -1,0 +1,310 @@
+
+######## PART A: NSL-KDD
+
+===== NN   (EWC form: explicit; strength chosen on validation data)
+EWC grid, validation macro-F1: {'ewc_lam10': 0.221, 'ewc_lam100': 0.288, 'ewc_lam1000': 0.354, 'ewc_lam10000': 0.474, 'ewc_lam100000': 0.472}
+EWC grid, test macro-F1      : {'ewc_lam10': 0.209, 'ewc_lam100': 0.25, 'ewc_lam1000': 0.295, 'ewc_lam10000': 0.447, 'ewc_lam100000': 0.413}
+chosen on validation: ewc_lam10000 | the test-best strength would be ewc_lam10000 (test 0.447 against 0.447)
+Fine-tune                                F1 0.185±0.028  F 0.268  BWT -0.242  samples 0.57M  buf 0 rec (0.00 MB) params 8197 ewc_extra 0 KB  fisher_samples 0
+EWC (best λ: ewc_lam10000)               F1 0.447±0.021  F 0.107  BWT -0.107  samples 0.57M  buf 0 rec (0.00 MB) params 8197 ewc_extra 66 KB  fisher_samples 4942
+Replay m=50                              F1 0.524±0.045  F 0.026  BWT -0.023  samples 0.57M  buf 247 rec (0.12 MB) params 8197 ewc_extra 0 KB  fisher_samples 0
+Replay m=200                             F1 0.596±0.039  F 0.022  BWT -0.010  samples 0.58M  buf 847 rec (0.41 MB) params 8197 ewc_extra 0 KB  fisher_samples 0
+Replay m=1000                            F1 0.641±0.025  F 0.030  BWT -0.019  samples 0.61M  buf 3942 rec (1.92 MB) params 8197 ewc_extra 0 KB  fisher_samples 0
+Full retraining                          F1 0.595±0.021  F 0.037  BWT -0.033  samples 2.21M  buf 0 rec (0.00 MB) params 8197 ewc_extra 0 KB  fisher_samples 0
+Retraining, class-balanced               F1 0.571±0.018  F 0.072  BWT -0.069  samples 2.21M  buf 0 rec (0.00 MB) params 8197 ewc_extra 0 KB  fisher_samples 0
+-- paired tests, same seeds: mean diff [95% CI], t p, Wilcoxon p
+  replay_m200 − finetune: +0.411 [+0.377,+0.445]  t p=0.0000  W p=0.0020
+  replay_m200 − ewc_lam10000: +0.149 [+0.112,+0.185]  t p=0.0000  W p=0.0020
+  replay_m200 − joint: +0.001 [-0.030,+0.032]  t p=0.9285  W p=1.0000
+  replay_m1000 − joint: +0.046 [+0.018,+0.074]  t p=0.0049  W p=0.0020
+  replay_m200 − replay_m50: +0.072 [+0.026,+0.119]  t p=0.0063  W p=0.0098
+  replay_m200 − joint_bal: +0.025 [-0.004,+0.053]  t p=0.0818  W p=0.0840
+-- per-class final P/R/F1 (mean over seeds)
+  Fine-tune                  | Normal 0.64/0.01/0.03 | DoS 0.87/0.18/0.28 | Probe 0.21/0.91/0.34 | R2L 0.17/0.61/0.27 | U2R 0.10/0.00/0.01
+  EWC                        | Normal 0.87/0.79/0.82 | DoS 0.88/0.33/0.47 | Probe 0.26/0.92/0.40 | R2L 0.62/0.48/0.54 | U2R 0.00/0.00/0.00
+  Replay m=200               | Normal 0.81/0.87/0.84 | DoS 0.94/0.74/0.83 | Probe 0.50/0.77/0.61 | R2L 0.64/0.40/0.49 | U2R 0.17/0.49/0.21
+  Full retraining            | Normal 0.69/0.96/0.81 | DoS 0.94/0.86/0.90 | Probe 0.86/0.72/0.78 | R2L 0.91/0.10/0.17 | U2R 0.83/0.20/0.31
+  Retraining, class-balanced | Normal 0.72/0.93/0.81 | DoS 0.93/0.82/0.87 | Probe 0.83/0.74/0.78 | R2L 0.76/0.17/0.28 | U2R 0.06/0.54/0.11
+
+===== LR   (EWC form: proximal; strength chosen on validation data)
+EWC grid, validation macro-F1: {'ewc_lam10_prox1': 0.609, 'ewc_lam100_prox1': 0.612, 'ewc_lam1000_prox1': 0.612, 'ewc_lam10000_prox1': 0.636, 'ewc_lam100000_prox1': 0.69}
+EWC grid, test macro-F1      : {'ewc_lam10_prox1': 0.524, 'ewc_lam100_prox1': 0.557, 'ewc_lam1000_prox1': 0.631, 'ewc_lam10000_prox1': 0.655, 'ewc_lam100000_prox1': 0.6}
+chosen on validation: ewc_lam100000_prox1 | the test-best strength would be ewc_lam10000_prox1 (test 0.655 against 0.600)
+Fine-tune                                F1 0.508±0.001  F 0.115  BWT -0.115  samples 0.57M  buf 0 rec (0.00 MB) params 615 ewc_extra 0 KB  fisher_samples 0
+EWC (best λ: ewc_lam100000_prox1)        F1 0.600±0.019  F 0.030  BWT -0.030  samples 0.57M  buf 0 rec (0.00 MB) params 615 ewc_extra 5 KB  fisher_samples 4942
+Replay m=50                              F1 0.664±0.035  F 0.034  BWT -0.011  samples 0.57M  buf 247 rec (0.12 MB) params 615 ewc_extra 0 KB  fisher_samples 0
+Replay m=200                             F1 0.674±0.017  F 0.045  BWT -0.027  samples 0.58M  buf 847 rec (0.41 MB) params 615 ewc_extra 0 KB  fisher_samples 0
+Replay m=1000                            F1 0.641±0.015  F 0.027  BWT -0.026  samples 0.61M  buf 3942 rec (1.92 MB) params 615 ewc_extra 0 KB  fisher_samples 0
+Full retraining                          F1 0.503±0.016  F 0.030  BWT -0.030  samples 2.21M  buf 0 rec (0.00 MB) params 615 ewc_extra 0 KB  fisher_samples 0
+Retraining, class-balanced               F1 0.600±0.027  F 0.015  BWT -0.014  samples 2.21M  buf 0 rec (0.00 MB) params 615 ewc_extra 0 KB  fisher_samples 0
+-- paired tests, same seeds: mean diff [95% CI], t p, Wilcoxon p
+  replay_m200 − finetune: +0.166 [+0.154,+0.178]  t p=0.0000  W p=0.0020
+  replay_m200 − ewc_lam100000_prox1: +0.074 [+0.051,+0.098]  t p=0.0000  W p=0.0020
+  replay_m200 − joint: +0.172 [+0.156,+0.187]  t p=0.0000  W p=0.0020
+  replay_m1000 − joint: +0.139 [+0.120,+0.158]  t p=0.0000  W p=0.0020
+  replay_m200 − replay_m50: +0.010 [-0.023,+0.044]  t p=0.4993  W p=0.9219
+  replay_m200 − joint_bal: +0.074 [+0.049,+0.099]  t p=0.0001  W p=0.0020
+-- per-class final P/R/F1 (mean over seeds)
+  Fine-tune                  | Normal 0.74/0.87/0.80 | DoS 0.94/0.45/0.61 | Probe 0.35/0.86/0.50 | R2L 0.79/0.35/0.48 | U2R 0.09/0.58/0.15
+  EWC                        | Normal 0.66/0.93/0.77 | DoS 0.94/0.81/0.87 | Probe 0.71/0.62/0.66 | R2L 0.87/0.10/0.18 | U2R 0.54/0.51/0.52
+  Replay m=200               | Normal 0.72/0.90/0.80 | DoS 0.96/0.80/0.87 | Probe 0.66/0.82/0.73 | R2L 0.88/0.35/0.50 | U2R 0.53/0.42/0.46
+  Full retraining            | Normal 0.65/0.93/0.76 | DoS 0.96/0.81/0.88 | Probe 0.73/0.69/0.71 | R2L 0.73/0.00/0.01 | U2R 0.79/0.09/0.15
+  Retraining, class-balanced | Normal 0.76/0.90/0.82 | DoS 0.94/0.83/0.88 | Probe 0.71/0.74/0.72 | R2L 0.78/0.30/0.43 | U2R 0.09/0.63/0.14
+
+######## PART A: CICIoT2023
+
+===== NN   (EWC form: explicit; strength chosen on validation data)
+EWC grid, validation macro-F1: {'ewc_lam10': 0.062, 'ewc_lam100': 0.042, 'ewc_lam1000': 0.029, 'ewc_lam10000': 0.038, 'ewc_lam100000': 0.144}
+EWC grid, test macro-F1      : {'ewc_lam10': 0.062, 'ewc_lam100': 0.042, 'ewc_lam1000': 0.029, 'ewc_lam10000': 0.038, 'ewc_lam100000': 0.144}
+chosen on validation: ewc_lam100000 | the test-best strength would be ewc_lam100000 (test 0.144 against 0.144)
+Fine-tune                                F1 0.078±0.021  F 0.620  BWT -0.620  samples 0.49M  buf 0 rec (0.00 MB) params 4770 ewc_extra 0 KB  fisher_samples 0
+EWC (best λ: ewc_lam100000)              F1 0.144±0.041  F 0.545  BWT -0.542  samples 0.49M  buf 0 rec (0.00 MB) params 4770 ewc_extra 38 KB  fisher_samples 10000
+Replay m=50                              F1 0.468±0.008  F 0.218  BWT -0.216  samples 0.51M  buf 1700 rec (0.27 MB) params 4770 ewc_extra 0 KB  fisher_samples 0
+Replay m=200                             F1 0.491±0.007  F 0.213  BWT -0.210  samples 0.55M  buf 6800 rec (1.06 MB) params 4770 ewc_extra 0 KB  fisher_samples 0
+Replay m=1000                            F1 0.546±0.012  F 0.149  BWT -0.144  samples 0.81M  buf 33788 rec (5.27 MB) params 4770 ewc_extra 0 KB  fisher_samples 0
+Full retraining                          F1 0.542±0.011  F 0.147  BWT -0.141  samples 1.46M  buf 0 rec (0.00 MB) params 4770 ewc_extra 0 KB  fisher_samples 0
+Retraining, class-balanced               F1 0.546±0.011  F 0.147  BWT -0.140  samples 1.46M  buf 0 rec (0.00 MB) params 4770 ewc_extra 0 KB  fisher_samples 0
+-- paired tests, same seeds: mean diff [95% CI], t p, Wilcoxon p
+  replay_m200 − finetune: +0.413 [+0.398,+0.427]  t p=0.0000  W p=0.0020
+  replay_m200 − ewc_lam100000: +0.347 [+0.317,+0.377]  t p=0.0000  W p=0.0020
+  replay_m200 − joint: -0.051 [-0.062,-0.040]  t p=0.0000  W p=0.0020
+  replay_m1000 − joint: +0.004 [-0.004,+0.012]  t p=0.2820  W p=0.3750
+  replay_m200 − replay_m50: +0.023 [+0.015,+0.030]  t p=0.0001  W p=0.0020
+  replay_m200 − joint_bal: -0.055 [-0.066,-0.044]  t p=0.0000  W p=0.0020
+-- per-class final P/R/F1 (mean over seeds)
+  Fine-tune                  | Benign_Final 0.00/0.00/0.00 | DDoS-ICMP_Flood 0.00/0.00/0.00 | DDoS-UDP_Flood 0.00/0.00/0.00 | DDoS-SYN_Flood 0.00/0.00/0.00 | DDoS-TCP_Flood 0.00/0.00/0.00 | DDoS-ACK_Fragmentation 0.45/0.00/0.01 | DDoS-HTTP_Flood 0.10/0.00/0.00 | DDoS-ICMP_Fragmentation 0.70/0.31/0.32 | DDoS-PSHACK_FLOOD 0.70/0.28/0.32 | DDoS-RSTFINFLOOD 0.30/0.19/0.19 | DDoS-SlowLoris 0.00/0.00/0.00 | DDoS-SynonymousIP_Flood 0.00/0.00/0.00 | DDoS-UDP_Fragmentation 0.00/0.00/0.00 | DoS-HTTP_Flood 0.38/0.20/0.23 | DoS-SYN_Flood 0.00/0.00/0.00 | DoS-TCP_Flood 0.19/0.04/0.05 | DoS-UDP_Flood 0.00/0.00/0.00 | Mirai-greeth_flood 0.35/0.15/0.15 | Mirai-greip_flood 0.64/0.55/0.40 | Mirai-udpplain 0.20/0.01/0.02 | Recon-HostDiscovery 0.00/0.00/0.00 | Recon-OSScan 0.00/0.00/0.00 | Recon-PingSweep 0.00/0.00/0.00 | Recon-PortScan 0.00/0.00/0.00 | VulnerabilityScan 0.00/0.00/0.00 | MITM-ArpSpoofing 0.00/0.00/0.00 | DNS_Spoofing 0.00/0.00/0.00 | BrowserHijacking 0.08/0.59/0.14 | CommandInjection 0.12/0.44/0.18 | DictionaryBruteForce 0.05/0.53/0.09 | SqlInjection 0.19/0.67/0.30 | Uploading_Attack 0.00/0.00/0.00 | XSS 0.11/0.20/0.14 | Backdoor_Malware 0.13/0.10/0.11
+  EWC                        | Benign_Final 0.00/0.00/0.00 | DDoS-ICMP_Flood 0.00/0.00/0.00 | DDoS-UDP_Flood 0.00/0.00/0.00 | DDoS-SYN_Flood 0.00/0.00/0.00 | DDoS-TCP_Flood 0.00/0.00/0.00 | DDoS-ACK_Fragmentation 0.90/0.82/0.86 | DDoS-HTTP_Flood 0.20/0.00/0.00 | DDoS-ICMP_Fragmentation 0.70/0.27/0.33 | DDoS-PSHACK_FLOOD 0.30/0.12/0.15 | DDoS-RSTFINFLOOD 0.00/0.00/0.00 | DDoS-SlowLoris 0.27/0.03/0.05 | DDoS-SynonymousIP_Flood 0.00/0.00/0.00 | DDoS-UDP_Fragmentation 0.60/0.14/0.18 | DoS-HTTP_Flood 0.44/0.71/0.46 | DoS-SYN_Flood 0.32/0.27/0.16 | DoS-TCP_Flood 0.10/0.07/0.07 | DoS-UDP_Flood 0.27/0.46/0.34 | Mirai-greeth_flood 0.42/0.35/0.33 | Mirai-greip_flood 0.43/0.32/0.31 | Mirai-udpplain 0.62/0.74/0.66 | Recon-HostDiscovery 0.25/0.04/0.06 | Recon-OSScan 0.00/0.00/0.00 | Recon-PingSweep 0.00/0.00/0.00 | Recon-PortScan 0.00/0.00/0.00 | VulnerabilityScan 0.00/0.00/0.00 | MITM-ArpSpoofing 0.11/0.01/0.01 | DNS_Spoofing 0.06/0.01/0.01 | BrowserHijacking 0.13/0.54/0.21 | CommandInjection 0.12/0.38/0.18 | DictionaryBruteForce 0.11/0.41/0.15 | SqlInjection 0.13/0.63/0.21 | Uploading_Attack 0.03/0.00/0.00 | XSS 0.10/0.16/0.12 | Backdoor_Malware 0.09/0.06/0.05
+  Replay m=200               | Benign_Final 0.29/0.01/0.01 | DDoS-ICMP_Flood 1.00/1.00/1.00 | DDoS-UDP_Flood 0.66/0.68/0.65 | DDoS-SYN_Flood 0.41/0.34/0.33 | DDoS-TCP_Flood 0.61/0.51/0.49 | DDoS-ACK_Fragmentation 0.99/0.98/0.99 | DDoS-HTTP_Flood 0.84/0.70/0.76 | DDoS-ICMP_Fragmentation 1.00/0.98/0.99 | DDoS-PSHACK_FLOOD 0.99/1.00/0.99 | DDoS-RSTFINFLOOD 1.00/1.00/1.00 | DDoS-SlowLoris 0.87/0.93/0.90 | DDoS-SynonymousIP_Flood 0.44/0.58/0.46 | DDoS-UDP_Fragmentation 0.99/0.98/0.98 | DoS-HTTP_Flood 0.74/0.84/0.79 | DoS-SYN_Flood 0.56/0.34/0.38 | DoS-TCP_Flood 0.58/0.61/0.54 | DoS-UDP_Flood 0.67/0.63/0.63 | Mirai-greeth_flood 0.75/0.53/0.52 | Mirai-greip_flood 0.65/0.68/0.59 | Mirai-udpplain 1.00/0.99/0.99 | Recon-HostDiscovery 0.67/0.46/0.55 | Recon-OSScan 0.28/0.01/0.02 | Recon-PingSweep 0.72/0.07/0.13 | Recon-PortScan 0.54/0.16/0.25 | VulnerabilityScan 0.24/0.00/0.00 | MITM-ArpSpoofing 0.83/0.03/0.06 | DNS_Spoofing 0.69/0.07/0.12 | BrowserHijacking 0.18/0.59/0.28 | CommandInjection 0.26/0.43/0.32 | DictionaryBruteForce 0.26/0.53/0.34 | SqlInjection 0.21/0.67/0.32 | Uploading_Attack 0.06/0.01/0.01 | XSS 0.14/0.21/0.16 | Backdoor_Malware 0.20/0.11/0.14
+  Full retraining            | Benign_Final 0.35/0.51/0.41 | DDoS-ICMP_Flood 1.00/1.00/1.00 | DDoS-UDP_Flood 0.65/0.74/0.68 | DDoS-SYN_Flood 0.45/0.27/0.29 | DDoS-TCP_Flood 0.60/0.62/0.57 | DDoS-ACK_Fragmentation 0.99/0.98/0.99 | DDoS-HTTP_Flood 0.84/0.73/0.78 | DDoS-ICMP_Fragmentation 0.99/0.98/0.99 | DDoS-PSHACK_FLOOD 1.00/1.00/1.00 | DDoS-RSTFINFLOOD 1.00/1.00/1.00 | DDoS-SlowLoris 0.88/0.93/0.90 | DDoS-SynonymousIP_Flood 0.45/0.58/0.49 | DDoS-UDP_Fragmentation 0.99/0.98/0.99 | DoS-HTTP_Flood 0.77/0.85/0.81 | DoS-SYN_Flood 0.50/0.45/0.44 | DoS-TCP_Flood 0.61/0.52/0.52 | DoS-UDP_Flood 0.73/0.58/0.62 | Mirai-greeth_flood 0.65/0.43/0.42 | Mirai-greip_flood 0.63/0.78/0.66 | Mirai-udpplain 1.00/0.99/0.99 | Recon-HostDiscovery 0.50/0.60/0.54 | Recon-OSScan 0.19/0.10/0.13 | Recon-PingSweep 0.50/0.13/0.20 | Recon-PortScan 0.45/0.19/0.25 | VulnerabilityScan 0.23/0.17/0.19 | MITM-ArpSpoofing 0.39/0.51/0.44 | DNS_Spoofing 0.41/0.42/0.41 | BrowserHijacking 0.31/0.42/0.35 | CommandInjection 0.33/0.39/0.35 | DictionaryBruteForce 0.49/0.38/0.42 | SqlInjection 0.25/0.45/0.32 | Uploading_Attack 0.12/0.00/0.01 | XSS 0.16/0.16/0.15 | Backdoor_Malware 0.33/0.09/0.13
+  Retraining, class-balanced | Benign_Final 0.37/0.48/0.41 | DDoS-ICMP_Flood 1.00/1.00/1.00 | DDoS-UDP_Flood 0.65/0.75/0.68 | DDoS-SYN_Flood 0.45/0.27/0.29 | DDoS-TCP_Flood 0.59/0.62/0.57 | DDoS-ACK_Fragmentation 0.99/0.98/0.99 | DDoS-HTTP_Flood 0.84/0.73/0.78 | DDoS-ICMP_Fragmentation 1.00/0.98/0.99 | DDoS-PSHACK_FLOOD 1.00/1.00/1.00 | DDoS-RSTFINFLOOD 1.00/1.00/1.00 | DDoS-SlowLoris 0.88/0.93/0.90 | DDoS-SynonymousIP_Flood 0.45/0.58/0.48 | DDoS-UDP_Fragmentation 0.99/0.98/0.99 | DoS-HTTP_Flood 0.77/0.85/0.81 | DoS-SYN_Flood 0.50/0.45/0.44 | DoS-TCP_Flood 0.60/0.52/0.52 | DoS-UDP_Flood 0.73/0.58/0.62 | Mirai-greeth_flood 0.65/0.42/0.41 | Mirai-greip_flood 0.62/0.78/0.66 | Mirai-udpplain 1.00/0.99/0.99 | Recon-HostDiscovery 0.53/0.58/0.55 | Recon-OSScan 0.20/0.08/0.10 | Recon-PingSweep 0.19/0.25/0.20 | Recon-PortScan 0.47/0.19/0.26 | VulnerabilityScan 0.24/0.16/0.19 | MITM-ArpSpoofing 0.40/0.50/0.44 | DNS_Spoofing 0.44/0.41/0.42 | BrowserHijacking 0.33/0.38/0.35 | CommandInjection 0.54/0.23/0.32 | DictionaryBruteForce 0.60/0.34/0.43 | SqlInjection 0.27/0.40/0.32 | Uploading_Attack 0.09/0.34/0.14 | XSS 0.15/0.20/0.16 | Backdoor_Malware 0.20/0.14/0.16
+
+===== LR   (EWC form: proximal; strength chosen on validation data)
+EWC grid, validation macro-F1: {'ewc_lam10_prox1': 0.306, 'ewc_lam100_prox1': 0.321, 'ewc_lam1000_prox1': 0.344, 'ewc_lam10000_prox1': 0.347, 'ewc_lam100000_prox1': 0.256}
+EWC grid, test macro-F1      : {'ewc_lam10_prox1': 0.305, 'ewc_lam100_prox1': 0.321, 'ewc_lam1000_prox1': 0.342, 'ewc_lam10000_prox1': 0.346, 'ewc_lam100000_prox1': 0.256}
+chosen on validation: ewc_lam10000_prox1 | the test-best strength would be ewc_lam10000_prox1 (test 0.346 against 0.346)
+Fine-tune                                F1 0.274±0.005  F 0.431  BWT -0.431  samples 0.49M  buf 0 rec (0.00 MB) params 1360 ewc_extra 0 KB  fisher_samples 0
+EWC (best λ: ewc_lam10000_prox1)         F1 0.346±0.007  F 0.329  BWT -0.329  samples 0.49M  buf 0 rec (0.00 MB) params 1360 ewc_extra 11 KB  fisher_samples 10000
+Replay m=50                              F1 0.432±0.005  F 0.262  BWT -0.245  samples 0.51M  buf 1700 rec (0.27 MB) params 1360 ewc_extra 0 KB  fisher_samples 0
+Replay m=200                             F1 0.465±0.003  F 0.209  BWT -0.202  samples 0.55M  buf 6800 rec (1.06 MB) params 1360 ewc_extra 0 KB  fisher_samples 0
+Replay m=1000                            F1 0.500±0.004  F 0.169  BWT -0.169  samples 0.81M  buf 33788 rec (5.27 MB) params 1360 ewc_extra 0 KB  fisher_samples 0
+Full retraining                          F1 0.509±0.002  F 0.151  BWT -0.148  samples 1.46M  buf 0 rec (0.00 MB) params 1360 ewc_extra 0 KB  fisher_samples 0
+Retraining, class-balanced               F1 0.511±0.003  F 0.148  BWT -0.144  samples 1.46M  buf 0 rec (0.00 MB) params 1360 ewc_extra 0 KB  fisher_samples 0
+-- paired tests, same seeds: mean diff [95% CI], t p, Wilcoxon p
+  replay_m200 − finetune: +0.192 [+0.189,+0.194]  t p=0.0000  W p=0.0020
+  replay_m200 − ewc_lam10000_prox1: +0.119 [+0.114,+0.125]  t p=0.0000  W p=0.0020
+  replay_m200 − joint: -0.043 [-0.046,-0.041]  t p=0.0000  W p=0.0020
+  replay_m1000 − joint: -0.009 [-0.012,-0.005]  t p=0.0002  W p=0.0039
+  replay_m200 − replay_m50: +0.033 [+0.030,+0.037]  t p=0.0000  W p=0.0020
+  replay_m200 − joint_bal: -0.046 [-0.049,-0.043]  t p=0.0000  W p=0.0020
+-- per-class final P/R/F1 (mean over seeds)
+  Fine-tune                  | Benign_Final 0.00/0.00/0.00 | DDoS-ICMP_Flood 0.00/0.00/0.00 | DDoS-UDP_Flood 0.00/0.00/0.00 | DDoS-SYN_Flood 0.00/0.00/0.00 | DDoS-TCP_Flood 0.00/0.00/0.00 | DDoS-ACK_Fragmentation 1.00/0.95/0.98 | DDoS-HTTP_Flood 0.00/0.00/0.00 | DDoS-ICMP_Fragmentation 0.51/0.98/0.67 | DDoS-PSHACK_FLOOD 0.95/0.98/0.96 | DDoS-RSTFINFLOOD 1.00/1.00/1.00 | DDoS-SlowLoris 0.60/0.02/0.03 | DDoS-SynonymousIP_Flood 0.00/0.00/0.00 | DDoS-UDP_Fragmentation 0.00/0.00/0.00 | DoS-HTTP_Flood 0.32/1.00/0.48 | DoS-SYN_Flood 0.32/0.91/0.47 | DoS-TCP_Flood 0.50/0.99/0.66 | DoS-UDP_Flood 0.50/0.98/0.66 | Mirai-greeth_flood 0.21/0.04/0.06 | Mirai-greip_flood 0.51/0.98/0.67 | Mirai-udpplain 0.50/0.99/0.66 | Recon-HostDiscovery 0.53/0.46/0.49 | Recon-OSScan 0.00/0.00/0.00 | Recon-PingSweep 0.00/0.00/0.00 | Recon-PortScan 0.58/0.06/0.11 | VulnerabilityScan 0.00/0.00/0.00 | MITM-ArpSpoofing 0.02/0.00/0.00 | DNS_Spoofing 0.61/0.01/0.02 | BrowserHijacking 0.16/0.59/0.25 | CommandInjection 0.26/0.40/0.31 | DictionaryBruteForce 0.27/0.44/0.33 | SqlInjection 0.18/0.69/0.29 | Uploading_Attack 0.00/0.00/0.00 | XSS 0.12/0.17/0.14 | Backdoor_Malware 0.07/0.04/0.05
+  EWC                        | Benign_Final 0.04/0.00/0.00 | DDoS-ICMP_Flood 1.00/0.96/0.97 | DDoS-UDP_Flood 0.00/0.00/0.00 | DDoS-SYN_Flood 0.00/0.00/0.00 | DDoS-TCP_Flood 0.00/0.00/0.00 | DDoS-ACK_Fragmentation 0.99/0.97/0.98 | DDoS-HTTP_Flood 0.09/0.00/0.00 | DDoS-ICMP_Fragmentation 0.97/0.98/0.97 | DDoS-PSHACK_FLOOD 0.99/0.98/0.98 | DDoS-RSTFINFLOOD 1.00/1.00/1.00 | DDoS-SlowLoris 0.86/0.48/0.62 | DDoS-SynonymousIP_Flood 0.00/0.00/0.00 | DDoS-UDP_Fragmentation 0.78/0.02/0.03 | DoS-HTTP_Flood 0.38/0.92/0.54 | DoS-SYN_Flood 0.30/0.96/0.46 | DoS-TCP_Flood 0.49/0.99/0.66 | DoS-UDP_Flood 0.36/1.00/0.53 | Mirai-greeth_flood 0.67/0.62/0.49 | Mirai-greip_flood 0.63/0.45/0.39 | Mirai-udpplain 0.48/0.99/0.65 | Recon-HostDiscovery 0.60/0.48/0.53 | Recon-OSScan 0.26/0.01/0.02 | Recon-PingSweep 0.49/0.05/0.09 | Recon-PortScan 0.47/0.11/0.17 | VulnerabilityScan 0.05/0.00/0.00 | MITM-ArpSpoofing 0.30/0.10/0.15 | DNS_Spoofing 0.12/0.08/0.10 | BrowserHijacking 0.17/0.50/0.26 | CommandInjection 0.27/0.36/0.31 | DictionaryBruteForce 0.34/0.39/0.36 | SqlInjection 0.19/0.63/0.29 | Uploading_Attack 0.02/0.00/0.00 | XSS 0.13/0.15/0.14 | Backdoor_Malware 0.07/0.04/0.05
+  Replay m=200               | Benign_Final 0.18/0.00/0.00 | DDoS-ICMP_Flood 0.99/1.00/1.00 | DDoS-UDP_Flood 0.59/0.57/0.57 | DDoS-SYN_Flood 0.35/0.25/0.25 | DDoS-TCP_Flood 0.56/0.61/0.58 | DDoS-ACK_Fragmentation 0.99/0.97/0.98 | DDoS-HTTP_Flood 0.74/0.69/0.71 | DDoS-ICMP_Fragmentation 1.00/0.98/0.99 | DDoS-PSHACK_FLOOD 0.98/0.99/0.98 | DDoS-RSTFINFLOOD 1.00/1.00/1.00 | DDoS-SlowLoris 0.85/0.81/0.83 | DDoS-SynonymousIP_Flood 0.42/0.75/0.52 | DDoS-UDP_Fragmentation 0.99/0.98/0.99 | DoS-HTTP_Flood 0.70/0.78/0.74 | DoS-SYN_Flood 0.60/0.26/0.35 | DoS-TCP_Flood 0.57/0.51/0.53 | DoS-UDP_Flood 0.58/0.61/0.59 | Mirai-greeth_flood 0.59/0.55/0.52 | Mirai-greip_flood 0.58/0.54/0.51 | Mirai-udpplain 0.99/0.99/0.99 | Recon-HostDiscovery 0.54/0.49/0.51 | Recon-OSScan 0.07/0.00/0.00 | Recon-PingSweep 0.72/0.06/0.12 | Recon-PortScan 0.56/0.09/0.15 | VulnerabilityScan 0.00/0.00/0.00 | MITM-ArpSpoofing 0.13/0.00/0.00 | DNS_Spoofing 0.22/0.00/0.01 | BrowserHijacking 0.16/0.59/0.25 | CommandInjection 0.27/0.39/0.32 | DictionaryBruteForce 0.29/0.43/0.35 | SqlInjection 0.18/0.70/0.29 | Uploading_Attack 0.00/0.00/0.00 | XSS 0.13/0.18/0.15 | Backdoor_Malware 0.07/0.04/0.05
+  Full retraining            | Benign_Final 0.23/0.48/0.31 | DDoS-ICMP_Flood 0.99/1.00/1.00 | DDoS-UDP_Flood 0.63/0.68/0.65 | DDoS-SYN_Flood 0.48/0.17/0.23 | DDoS-TCP_Flood 0.55/0.64/0.59 | DDoS-ACK_Fragmentation 0.99/0.97/0.98 | DDoS-HTTP_Flood 0.74/0.69/0.71 | DDoS-ICMP_Fragmentation 1.00/0.98/0.99 | DDoS-PSHACK_FLOOD 0.98/0.99/0.99 | DDoS-RSTFINFLOOD 1.00/1.00/1.00 | DDoS-SlowLoris 0.84/0.83/0.84 | DDoS-SynonymousIP_Flood 0.44/0.58/0.48 | DDoS-UDP_Fragmentation 0.99/0.98/0.98 | DoS-HTTP_Flood 0.72/0.79/0.75 | DoS-SYN_Flood 0.44/0.51/0.44 | DoS-TCP_Flood 0.58/0.47/0.51 | DoS-UDP_Flood 0.65/0.62/0.63 | Mirai-greeth_flood 0.63/0.47/0.50 | Mirai-greip_flood 0.55/0.63/0.57 | Mirai-udpplain 0.96/0.99/0.98 | Recon-HostDiscovery 0.48/0.59/0.53 | Recon-OSScan 0.12/0.04/0.06 | Recon-PingSweep 0.29/0.15/0.19 | Recon-PortScan 0.39/0.15/0.22 | VulnerabilityScan 0.19/0.10/0.13 | MITM-ArpSpoofing 0.26/0.27/0.27 | DNS_Spoofing 0.22/0.43/0.29 | BrowserHijacking 0.24/0.35/0.29 | CommandInjection 0.34/0.31/0.32 | DictionaryBruteForce 0.63/0.33/0.44 | SqlInjection 0.24/0.46/0.32 | Uploading_Attack 0.00/0.00/0.00 | XSS 0.15/0.07/0.09 | Backdoor_Malware 0.35/0.02/0.04
+  Retraining, class-balanced | Benign_Final 0.27/0.43/0.33 | DDoS-ICMP_Flood 1.00/1.00/1.00 | DDoS-UDP_Flood 0.62/0.70/0.65 | DDoS-SYN_Flood 0.48/0.17/0.23 | DDoS-TCP_Flood 0.55/0.67/0.60 | DDoS-ACK_Fragmentation 0.99/0.97/0.98 | DDoS-HTTP_Flood 0.74/0.69/0.72 | DDoS-ICMP_Fragmentation 1.00/0.98/0.99 | DDoS-PSHACK_FLOOD 0.98/0.99/0.98 | DDoS-RSTFINFLOOD 1.00/1.00/1.00 | DDoS-SlowLoris 0.84/0.83/0.83 | DDoS-SynonymousIP_Flood 0.44/0.59/0.48 | DDoS-UDP_Fragmentation 0.99/0.98/0.98 | DoS-HTTP_Flood 0.72/0.78/0.75 | DoS-SYN_Flood 0.43/0.49/0.43 | DoS-TCP_Flood 0.58/0.44/0.49 | DoS-UDP_Flood 0.66/0.59/0.62 | Mirai-greeth_flood 0.62/0.49/0.52 | Mirai-greip_flood 0.56/0.62/0.57 | Mirai-udpplain 0.96/0.99/0.98 | Recon-HostDiscovery 0.51/0.55/0.53 | Recon-OSScan 0.12/0.03/0.05 | Recon-PingSweep 0.12/0.32/0.17 | Recon-PortScan 0.40/0.15/0.22 | VulnerabilityScan 0.22/0.08/0.11 | MITM-ArpSpoofing 0.27/0.28/0.27 | DNS_Spoofing 0.24/0.41/0.31 | BrowserHijacking 0.28/0.30/0.29 | CommandInjection 0.51/0.18/0.26 | DictionaryBruteForce 0.73/0.32/0.44 | SqlInjection 0.27/0.37/0.31 | Uploading_Attack 0.07/0.38/0.12 | XSS 0.13/0.05/0.07 | Backdoor_Malware 0.13/0.08/0.10
+
+######## PART B: NSL-KDD budget-aware test
+
+== NSL NN: macro-F1 after the last stage; change against replay per stage order (orders where the Wilcoxon p <= 0.0083 are counted as significant)
+policy           mean F1 samples(M)    change vs replay: min..max over orders  signif. orders  retrain share
+replay             0.590       0.58              +0.000 ..+0.000           0/6           0.00
+retrain_at_2       0.580       1.08              -0.070 ..+0.036           1/6           0.33
+retrain_at_3       0.585       1.10              -0.064 ..+0.050           0/6           0.33
+retrain_at_4       0.603       1.12              -0.029 ..+0.075           1/6           0.33
+retrain_always     0.604       2.15              -0.029 ..+0.063           1/6           1.00
+greedy_0.10        0.590       0.58              +0.000 ..+0.000           0/6           0.00
+greedy_0.05        0.601       0.75              +0.000 ..+0.037           0/6           0.11
+planned_0.10       0.590       0.58              +0.000 ..+0.000           0/6           0.00
+choose_val         0.602       1.14              -0.028 ..+0.068           2/6           0.33
+
+== NSL LR: macro-F1 after the last stage; change against replay per stage order (orders where the Wilcoxon p <= 0.0083 are counted as significant)
+policy           mean F1 samples(M)    change vs replay: min..max over orders  signif. orders  retrain share
+replay             0.664       0.58              +0.000 ..+0.000           0/6           0.00
+retrain_at_2       0.652       1.08              -0.038 ..+0.005           2/6           0.33
+retrain_at_3       0.633       1.10              -0.052 ..+0.001           4/6           0.33
+retrain_at_4       0.510       1.12              -0.169 ..-0.125           6/6           0.33
+retrain_always     0.510       2.15              -0.166 ..-0.126           6/6           1.00
+greedy_0.10        0.664       0.58              +0.000 ..+0.000           0/6           0.00
+greedy_0.05        0.664       0.58              +0.000 ..+0.000           0/6           0.00
+planned_0.10       0.664       0.58              +0.000 ..+0.000           0/6           0.00
+choose_val         0.513       1.14              -0.167 ..-0.121           6/6           0.33
+
+######## PART B: CICIoT2023 budget-aware test
+
+== CICIOT NN: macro-F1 after the last stage; change against replay per stage order (orders where the Wilcoxon p <= 0.0083 are counted as significant)
+policy           mean F1 samples(M)    change vs replay: min..max over orders  signif. orders  retrain share
+replay             0.490       0.55              +0.000 ..+0.000           0/6           0.00
+retrain_at_2       0.492       0.62              -0.001 ..+0.004           0/6           0.25
+retrain_at_3       0.494       0.72              +0.000 ..+0.006           0/6           0.25
+retrain_at_4       0.501       0.82              +0.009 ..+0.014           2/6           0.25
+retrain_at_5       0.546       0.91              +0.044 ..+0.070           6/6           0.25
+retrain_always     0.548       1.40              +0.045 ..+0.070           6/6           1.00
+greedy_0.10        0.493       0.94              -0.003 ..+0.011           0/6           0.42
+greedy_0.05        0.493       1.08              -0.003 ..+0.011           0/6           0.54
+planned_0.10       0.491       0.77              -0.007 ..+0.008           0/6           0.29
+choose_val         0.547       1.04              +0.044 ..+0.075           6/6           0.25
+
+== CICIOT LR: macro-F1 after the last stage; change against replay per stage order (orders where the Wilcoxon p <= 0.0083 are counted as significant)
+policy           mean F1 samples(M)    change vs replay: min..max over orders  signif. orders  retrain share
+replay             0.432       0.55              +0.000 ..+0.000           0/6           0.00
+retrain_at_2       0.434       0.62              -0.000 ..+0.006           0/6           0.25
+retrain_at_3       0.439       0.72              +0.001 ..+0.011           4/6           0.25
+retrain_at_4       0.448       0.82              +0.005 ..+0.030           5/6           0.25
+retrain_at_5       0.509       0.91              +0.038 ..+0.113           6/6           0.25
+retrain_always     0.509       1.40              +0.037 ..+0.116           6/6           1.00
+greedy_0.10        0.439       0.93              -0.001 ..+0.027           2/6           0.41
+greedy_0.05        0.442       1.07              +0.001 ..+0.027           4/6           0.54
+planned_0.10       0.434       0.77              -0.001 ..+0.006           1/6           0.29
+choose_val         0.508       1.04              +0.037 ..+0.113           6/6           0.25
+
+######## PART C: LwF, NSL-KDD
+
+===== NN  LwF (setting chosen on validation data)
+LwF grid, validation macro-F1: {'lwf_alpha1': 0.216, 'lwf_alpha10': 0.289, 'lwf_alpha100': 0.426, 'lwf_alpha1000': 0.263}
+LwF grid, test macro-F1      : {'lwf_alpha1': 0.211, 'lwf_alpha10': 0.259, 'lwf_alpha100': 0.338, 'lwf_alpha1000': 0.216}
+chosen on validation: lwf_alpha100 | the test-best strength would be lwf_alpha100 (test 0.338 against 0.338)
+LwF (lwf_alpha100)  F1 0.338±0.047  F 0.143  BWT -0.143  samples 0.57M  buf 0 rec  params 8197  teacher copy 33 KB
+-- the other strategies, same seeds (for reference)
+   Fine-tune                          F1 0.185±0.028  F 0.268  BWT -0.242
+   EWC (ewc_lam10000)                 F1 0.447±0.021  F 0.107  BWT -0.107
+   Replay m=200                       F1 0.596±0.039  F 0.022  BWT -0.010
+   Full retraining                    F1 0.595±0.021  F 0.037  BWT -0.033
+-- paired tests, same seeds: mean diff [95% CI], t p, Wilcoxon p
+  LwF − finetune: +0.153 [+0.116,+0.190]  t p=0.0000  W p=0.0020
+  LwF − ewc_lam10000: -0.110 [-0.151,-0.068]  t p=0.0002  W p=0.0020
+  LwF − replay_m200: -0.258 [-0.305,-0.211]  t p=0.0000  W p=0.0020
+  LwF − joint: -0.257 [-0.291,-0.223]  t p=0.0000  W p=0.0020
+-- per-class final P/R/F1 (mean over seeds)
+  LwF                        | Normal 0.79/0.71/0.74 | DoS 0.99/0.18/0.30 | Probe 0.23/0.97/0.37 | R2L 0.46/0.23/0.28 | U2R 0.00/0.00/0.00
+
+===== LR  LwF (setting chosen on validation data)
+LwF grid, validation macro-F1: {'lwf_alpha1': 0.588, 'lwf_alpha10': 0.596, 'lwf_alpha100': 0.589, 'lwf_alpha1000': 0.461}
+LwF grid, test macro-F1      : {'lwf_alpha1': 0.513, 'lwf_alpha10': 0.43, 'lwf_alpha100': 0.43, 'lwf_alpha1000': 0.433}
+chosen on validation: lwf_alpha10 | the test-best strength would be lwf_alpha1 (test 0.513 against 0.430)
+LwF (lwf_alpha10)  F1 0.430±0.036  F 0.154  BWT -0.153  samples 0.57M  buf 0 rec  params 615  teacher copy 2 KB
+-- the other strategies, same seeds (for reference)
+   Fine-tune                          F1 0.508±0.001  F 0.115  BWT -0.115
+   EWC (ewc_lam100000_prox1)          F1 0.600±0.019  F 0.030  BWT -0.030
+   Replay m=200                       F1 0.674±0.017  F 0.045  BWT -0.027
+   Full retraining                    F1 0.503±0.016  F 0.030  BWT -0.030
+-- paired tests, same seeds: mean diff [95% CI], t p, Wilcoxon p
+  LwF − finetune: -0.078 [-0.105,-0.051]  t p=0.0001  W p=0.0020
+  LwF − ewc_lam100000_prox1: -0.170 [-0.201,-0.139]  t p=0.0000  W p=0.0020
+  LwF − replay_m200: -0.244 [-0.270,-0.219]  t p=0.0000  W p=0.0020
+  LwF − joint: -0.073 [-0.102,-0.043]  t p=0.0004  W p=0.0020
+-- per-class final P/R/F1 (mean over seeds)
+  LwF                        | Normal 0.72/0.90/0.80 | DoS 0.96/0.41/0.57 | Probe 0.35/0.85/0.49 | R2L 0.78/0.17/0.27 | U2R 0.01/0.05/0.02
+
+######## PART C: LwF, CICIoT2023
+
+===== NN  LwF (setting chosen on validation data)
+LwF grid, validation macro-F1: {'lwf_alpha1': 0.045, 'lwf_alpha10': 0.031, 'lwf_alpha100': 0.04, 'lwf_alpha1000': 0.05}
+LwF grid, test macro-F1      : {'lwf_alpha1': 0.045, 'lwf_alpha10': 0.032, 'lwf_alpha100': 0.041, 'lwf_alpha1000': 0.05}
+chosen on validation: lwf_alpha1000 | the test-best strength would be lwf_alpha1000 (test 0.050 against 0.050)
+LwF (lwf_alpha1000)  F1 0.050±0.012  F 0.622  BWT -0.622  samples 0.49M  buf 0 rec  params 4770  teacher copy 19 KB
+-- the other strategies, same seeds (for reference)
+   Fine-tune                          F1 0.078±0.021  F 0.620  BWT -0.620
+   EWC (ewc_lam100000)                F1 0.144±0.041  F 0.545  BWT -0.542
+   Replay m=200                       F1 0.491±0.007  F 0.213  BWT -0.210
+   Full retraining                    F1 0.542±0.011  F 0.147  BWT -0.141
+-- paired tests, same seeds: mean diff [95% CI], t p, Wilcoxon p
+  LwF − finetune: -0.028 [-0.045,-0.011]  t p=0.0043  W p=0.0039
+  LwF − ewc_lam100000: -0.094 [-0.127,-0.060]  t p=0.0001  W p=0.0039
+  LwF − replay_m200: -0.441 [-0.449,-0.432]  t p=0.0000  W p=0.0020
+  LwF − joint: -0.492 [-0.507,-0.477]  t p=0.0000  W p=0.0020
+-- per-class final P/R/F1 (mean over seeds)
+  LwF                        | Benign_Final 0.00/0.00/0.00 | DDoS-ICMP_Flood 0.00/0.00/0.00 | DDoS-UDP_Flood 0.00/0.00/0.00 | DDoS-SYN_Flood 0.00/0.00/0.00 | DDoS-TCP_Flood 0.00/0.00/0.00 | DDoS-ACK_Fragmentation 0.70/0.17/0.23 | DDoS-HTTP_Flood 0.00/0.00/0.00 | DDoS-ICMP_Fragmentation 0.10/0.00/0.01 | DDoS-PSHACK_FLOOD 0.10/0.00/0.00 | DDoS-RSTFINFLOOD 0.00/0.00/0.00 | DDoS-SlowLoris 0.00/0.00/0.00 | DDoS-SynonymousIP_Flood 0.00/0.00/0.00 | DDoS-UDP_Fragmentation 0.10/0.00/0.00 | DoS-HTTP_Flood 0.48/0.62/0.52 | DoS-SYN_Flood 0.09/0.00/0.00 | DoS-TCP_Flood 0.00/0.00/0.00 | DoS-UDP_Flood 0.00/0.00/0.00 | Mirai-greeth_flood 0.00/0.00/0.00 | Mirai-greip_flood 0.05/0.01/0.02 | Mirai-udpplain 0.09/0.15/0.10 | Recon-HostDiscovery 0.07/0.01/0.01 | Recon-OSScan 0.00/0.00/0.00 | Recon-PingSweep 0.00/0.00/0.00 | Recon-PortScan 0.00/0.00/0.00 | VulnerabilityScan 0.00/0.00/0.00 | MITM-ArpSpoofing 0.00/0.00/0.00 | DNS_Spoofing 0.00/0.00/0.00 | BrowserHijacking 0.10/0.55/0.17 | CommandInjection 0.11/0.36/0.16 | DictionaryBruteForce 0.06/0.43/0.10 | SqlInjection 0.14/0.65/0.23 | Uploading_Attack 0.04/0.00/0.01 | XSS 0.09/0.18/0.12 | Backdoor_Malware 0.05/0.06/0.04
+
+===== LR  LwF (setting chosen on validation data)
+LwF grid, validation macro-F1: {'lwf_alpha1': 0.286, 'lwf_alpha10': 0.304, 'lwf_alpha100': 0.287, 'lwf_alpha1000': 0.087}
+LwF grid, test macro-F1      : {'lwf_alpha1': 0.286, 'lwf_alpha10': 0.305, 'lwf_alpha100': 0.288, 'lwf_alpha1000': 0.087}
+chosen on validation: lwf_alpha10 | the test-best strength would be lwf_alpha10 (test 0.305 against 0.305)
+LwF (lwf_alpha10)  F1 0.305±0.005  F 0.393  BWT -0.393  samples 0.49M  buf 0 rec  params 1360  teacher copy 5 KB
+-- the other strategies, same seeds (for reference)
+   Fine-tune                          F1 0.274±0.005  F 0.431  BWT -0.431
+   EWC (ewc_lam10000_prox1)           F1 0.346±0.007  F 0.329  BWT -0.329
+   Replay m=200                       F1 0.465±0.003  F 0.209  BWT -0.202
+   Full retraining                    F1 0.509±0.002  F 0.151  BWT -0.148
+-- paired tests, same seeds: mean diff [95% CI], t p, Wilcoxon p
+  LwF − finetune: +0.031 [+0.027,+0.035]  t p=0.0000  W p=0.0020
+  LwF − ewc_lam10000_prox1: -0.041 [-0.048,-0.034]  t p=0.0000  W p=0.0020
+  LwF − replay_m200: -0.160 [-0.163,-0.157]  t p=0.0000  W p=0.0020
+  LwF − joint: -0.204 [-0.208,-0.199]  t p=0.0000  W p=0.0020
+-- per-class final P/R/F1 (mean over seeds)
+  LwF                        | Benign_Final 0.00/0.00/0.00 | DDoS-ICMP_Flood 0.99/0.02/0.04 | DDoS-UDP_Flood 0.00/0.00/0.00 | DDoS-SYN_Flood 0.00/0.00/0.00 | DDoS-TCP_Flood 0.00/0.00/0.00 | DDoS-ACK_Fragmentation 1.00/0.95/0.97 | DDoS-HTTP_Flood 0.00/0.00/0.00 | DDoS-ICMP_Fragmentation 0.51/0.98/0.67 | DDoS-PSHACK_FLOOD 0.99/0.97/0.98 | DDoS-RSTFINFLOOD 1.00/1.00/1.00 | DDoS-SlowLoris 0.85/0.29/0.43 | DDoS-SynonymousIP_Flood 0.00/0.00/0.00 | DDoS-UDP_Fragmentation 0.65/0.00/0.01 | DoS-HTTP_Flood 0.35/0.93/0.51 | DoS-SYN_Flood 0.32/0.95/0.48 | DoS-TCP_Flood 0.50/0.99/0.66 | DoS-UDP_Flood 0.46/1.00/0.63 | Mirai-greeth_flood 0.60/0.31/0.34 | Mirai-greip_flood 0.52/0.75/0.60 | Mirai-udpplain 0.49/0.99/0.65 | Recon-HostDiscovery 0.58/0.48/0.52 | Recon-OSScan 0.42/0.00/0.00 | Recon-PingSweep 0.00/0.00/0.00 | Recon-PortScan 0.55/0.12/0.20 | VulnerabilityScan 0.00/0.00/0.00 | MITM-ArpSpoofing 0.51/0.04/0.07 | DNS_Spoofing 0.37/0.12/0.19 | BrowserHijacking 0.17/0.56/0.26 | CommandInjection 0.26/0.40/0.31 | DictionaryBruteForce 0.28/0.44/0.34 | SqlInjection 0.19/0.67/0.30 | Uploading_Attack 0.00/0.00/0.00 | XSS 0.13/0.17/0.14 | Backdoor_Malware 0.07/0.04/0.05
+
+######## PART D: Expansion baseline, NSL-KDD
+
+===== NN  Expand (setting chosen on validation data)
+Expand grid, validation macro-F1: {'expand_u16': 0.298, 'expand_u64': 0.284}
+Expand grid, test macro-F1      : {'expand_u16': 0.231, 'expand_u64': 0.216}
+chosen on validation: expand_u16 | the test-best strength would be expand_u16 (test 0.231 against 0.231)
+Expand (expand_u16)  F1 0.231±0.032  F 0.232  BWT -0.229  samples 0.57M  buf 0 rec  params 14341  dense parameter count (network: units added per stage; linear model: one head per stage, allocated from the start)
+-- the other strategies, same seeds (for reference)
+   Fine-tune                          F1 0.185±0.028  F 0.268  BWT -0.242
+   EWC (ewc_lam10000)                 F1 0.447±0.021  F 0.107  BWT -0.107
+   Replay m=200                       F1 0.596±0.039  F 0.022  BWT -0.010
+   Full retraining                    F1 0.595±0.021  F 0.037  BWT -0.033
+-- paired tests, same seeds: mean diff [95% CI], t p, Wilcoxon p
+  Expand − finetune: +0.046 [+0.026,+0.066]  t p=0.0006  W p=0.0020
+  Expand − ewc_lam10000: -0.217 [-0.243,-0.190]  t p=0.0000  W p=0.0020
+  Expand − replay_m200: -0.365 [-0.389,-0.341]  t p=0.0000  W p=0.0020
+  Expand − joint: -0.364 [-0.389,-0.339]  t p=0.0000  W p=0.0020
+-- per-class final P/R/F1 (mean over seeds)
+  Expand                     | Normal 0.85/0.15/0.25 | DoS 0.99/0.17/0.29 | Probe 0.23/0.91/0.36 | R2L 0.17/0.56/0.25 | U2R 0.00/0.00/0.00
+
+===== LR  Expand (setting chosen on validation data)
+Expand grid, validation macro-F1: {'expand_u16': 0.602, 'expand_u64': 0.602}
+Expand grid, test macro-F1      : {'expand_u16': 0.615, 'expand_u64': 0.615}
+chosen on validation: expand_u16 | the test-best strength would be expand_u16 (test 0.615 against 0.615)
+Expand (expand_u16)  F1 0.615±0.004  F 0.053  BWT -0.053  samples 0.57M  buf 0 rec  params 615  dense parameter count (network: units added per stage; linear model: one head per stage, allocated from the start)
+-- the other strategies, same seeds (for reference)
+   Fine-tune                          F1 0.508±0.001  F 0.115  BWT -0.115
+   EWC (ewc_lam100000_prox1)          F1 0.600±0.019  F 0.030  BWT -0.030
+   Replay m=200                       F1 0.674±0.017  F 0.045  BWT -0.027
+   Full retraining                    F1 0.503±0.016  F 0.030  BWT -0.030
+-- paired tests, same seeds: mean diff [95% CI], t p, Wilcoxon p
+  Expand − finetune: +0.107 [+0.103,+0.110]  t p=0.0000  W p=0.0020
+  Expand − ewc_lam100000_prox1: +0.015 [+0.000,+0.029]  t p=0.0474  W p=0.0488
+  Expand − replay_m200: -0.060 [-0.072,-0.047]  t p=0.0000  W p=0.0020
+  Expand − joint: +0.112 [+0.100,+0.124]  t p=0.0000  W p=0.0020
+-- per-class final P/R/F1 (mean over seeds)
+  Expand                     | Normal 0.72/0.89/0.80 | DoS 0.96/0.59/0.73 | Probe 0.43/0.83/0.56 | R2L 0.81/0.36/0.50 | U2R 0.47/0.51/0.49
+
+######## PART D: Expansion baseline, CICIoT2023
+
+===== NN  Expand (setting chosen on validation data)
+Expand grid, validation macro-F1: {'expand_u16': 0.034, 'expand_u64': 0.029}
+Expand grid, test macro-F1      : {'expand_u16': 0.034, 'expand_u64': 0.029}
+chosen on validation: expand_u16 | the test-best strength would be expand_u16 (test 0.034 against 0.034)
+Expand (expand_u16)  F1 0.034±0.003  F 0.650  BWT -0.650  samples 0.49M  buf 0 rec  params 9506  dense parameter count (network: units added per stage; linear model: one head per stage, allocated from the start)
+-- the other strategies, same seeds (for reference)
+   Fine-tune                          F1 0.078±0.021  F 0.620  BWT -0.620
+   EWC (ewc_lam100000)                F1 0.144±0.041  F 0.545  BWT -0.542
+   Replay m=200                       F1 0.491±0.007  F 0.213  BWT -0.210
+   Full retraining                    F1 0.542±0.011  F 0.147  BWT -0.141
+-- paired tests, same seeds: mean diff [95% CI], t p, Wilcoxon p
+  Expand − finetune: -0.044 [-0.060,-0.028]  t p=0.0002  W p=0.0020
+  Expand − ewc_lam100000: -0.110 [-0.140,-0.080]  t p=0.0000  W p=0.0020
+  Expand − replay_m200: -0.457 [-0.462,-0.452]  t p=0.0000  W p=0.0020
+  Expand − joint: -0.508 [-0.517,-0.499]  t p=0.0000  W p=0.0020
+-- per-class final P/R/F1 (mean over seeds)
+  Expand                     | Benign_Final 0.00/0.00/0.00 | DDoS-ICMP_Flood 0.00/0.00/0.00 | DDoS-UDP_Flood 0.00/0.00/0.00 | DDoS-SYN_Flood 0.00/0.00/0.00 | DDoS-TCP_Flood 0.00/0.00/0.00 | DDoS-ACK_Fragmentation 0.20/0.00/0.00 | DDoS-HTTP_Flood 0.00/0.00/0.00 | DDoS-ICMP_Fragmentation 0.00/0.00/0.00 | DDoS-PSHACK_FLOOD 0.00/0.00/0.00 | DDoS-RSTFINFLOOD 0.00/0.00/0.00 | DDoS-SlowLoris 0.00/0.00/0.00 | DDoS-SynonymousIP_Flood 0.00/0.00/0.00 | DDoS-UDP_Fragmentation 0.00/0.00/0.00 | DoS-HTTP_Flood 0.35/0.17/0.21 | DoS-SYN_Flood 0.03/0.01/0.01 | DoS-TCP_Flood 0.00/0.00/0.00 | DoS-UDP_Flood 0.00/0.00/0.00 | Mirai-greeth_flood 0.00/0.00/0.00 | Mirai-greip_flood 0.00/0.00/0.00 | Mirai-udpplain 0.20/0.01/0.01 | Recon-HostDiscovery 0.10/0.00/0.00 | Recon-OSScan 0.00/0.00/0.00 | Recon-PingSweep 0.00/0.00/0.00 | Recon-PortScan 0.00/0.00/0.00 | VulnerabilityScan 0.00/0.00/0.00 | MITM-ArpSpoofing 0.00/0.00/0.00 | DNS_Spoofing 0.00/0.00/0.00 | BrowserHijacking 0.08/0.56/0.13 | CommandInjection 0.11/0.43/0.17 | DictionaryBruteForce 0.05/0.52/0.09 | SqlInjection 0.18/0.67/0.29 | Uploading_Attack 0.03/0.00/0.00 | XSS 0.12/0.19/0.14 | Backdoor_Malware 0.08/0.11/0.09
+
+===== LR  Expand (setting chosen on validation data)
+Expand grid, validation macro-F1: {'expand_u16': 0.321, 'expand_u64': 0.321}
+Expand grid, test macro-F1      : {'expand_u16': 0.321, 'expand_u64': 0.321}
+chosen on validation: expand_u16 | the test-best strength would be expand_u16 (test 0.321 against 0.321)
+Expand (expand_u16)  F1 0.321±0.005  F 0.368  BWT -0.368  samples 0.49M  buf 0 rec  params 1360  dense parameter count (network: units added per stage; linear model: one head per stage, allocated from the start)
+-- the other strategies, same seeds (for reference)
+   Fine-tune                          F1 0.274±0.005  F 0.431  BWT -0.431
+   EWC (ewc_lam10000_prox1)           F1 0.346±0.007  F 0.329  BWT -0.329
+   Replay m=200                       F1 0.465±0.003  F 0.209  BWT -0.202
+   Full retraining                    F1 0.509±0.002  F 0.151  BWT -0.148
+-- paired tests, same seeds: mean diff [95% CI], t p, Wilcoxon p
+  Expand − finetune: +0.047 [+0.042,+0.052]  t p=0.0000  W p=0.0020
+  Expand − ewc_lam10000_prox1: -0.025 [-0.031,-0.019]  t p=0.0000  W p=0.0020
+  Expand − replay_m200: -0.144 [-0.148,-0.141]  t p=0.0000  W p=0.0020
+  Expand − joint: -0.188 [-0.192,-0.184]  t p=0.0000  W p=0.0020
+-- per-class final P/R/F1 (mean over seeds)
+  Expand                     | Benign_Final 0.00/0.00/0.00 | DDoS-ICMP_Flood 1.00/0.35/0.51 | DDoS-UDP_Flood 0.00/0.00/0.00 | DDoS-SYN_Flood 0.00/0.00/0.00 | DDoS-TCP_Flood 0.00/0.00/0.00 | DDoS-ACK_Fragmentation 1.00/0.96/0.98 | DDoS-HTTP_Flood 0.00/0.00/0.00 | DDoS-ICMP_Fragmentation 0.62/0.98/0.76 | DDoS-PSHACK_FLOOD 0.99/0.97/0.98 | DDoS-RSTFINFLOOD 1.00/1.00/1.00 | DDoS-SlowLoris 0.80/0.20/0.32 | DDoS-SynonymousIP_Flood 0.00/0.00/0.00 | DDoS-UDP_Fragmentation 0.44/0.01/0.01 | DoS-HTTP_Flood 0.34/0.94/0.49 | DoS-SYN_Flood 0.32/0.95/0.48 | DoS-TCP_Flood 0.50/0.99/0.66 | DoS-UDP_Flood 0.43/1.00/0.60 | Mirai-greeth_flood 0.68/0.37/0.39 | Mirai-greip_flood 0.54/0.73/0.61 | Mirai-udpplain 0.48/0.99/0.65 | Recon-HostDiscovery 0.57/0.48/0.52 | Recon-OSScan 0.30/0.00/0.00 | Recon-PingSweep 0.00/0.00/0.00 | Recon-PortScan 0.52/0.13/0.21 | VulnerabilityScan 0.10/0.00/0.00 | MITM-ArpSpoofing 0.52/0.08/0.14 | DNS_Spoofing 0.22/0.13/0.16 | BrowserHijacking 0.17/0.53/0.26 | CommandInjection 0.26/0.38/0.31 | DictionaryBruteForce 0.30/0.43/0.35 | SqlInjection 0.19/0.64/0.30 | Uploading_Attack 0.03/0.01/0.02 | XSS 0.14/0.16/0.15 | Backdoor_Malware 0.07/0.05/0.06
